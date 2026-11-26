@@ -740,3 +740,30 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
 .release-highlights strong{display:block;margin-bottom:6px}
 .release-highlights ul{margin:0;padding-left:18px;display:grid;gap:6px}
 .release-highlights b{color:var(--accent,#4ea3ff)}
+
+/* Lista completa de cambios de la versión, plegada bajo las novedades */
+.changelog { margin-top: 14px; border: 1px solid var(--border-soft); border-radius: 10px; background: #141e30cc; }
+.changelog > summary { display: flex; align-items: center; gap: 10px; padding: 14px 18px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--text-strong); }
+.changelog > summary::-webkit-details-marker { display: none; }
+.changelog > summary .icon { margin-left: auto; width: 15px; height: 15px; color: var(--accent); transform: rotate(90deg); transition: transform .2s ease; }
+.changelog[open] > summary .icon { transform: rotate(-90deg); }
+.changelog > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.changelog-hint { font-size: 11px; font-weight: 400; color: var(--text-muted); }
+.changelog-body { padding: 4px 18px 18px; columns: 2 380px; column-gap: 32px; }
+.changelog-group { break-inside: avoid; margin-bottom: 18px; }
+.changelog-group h3 { margin: 10px 0 6px; font-size: 13px; color: var(--accent); }
+.changelog-group p, .changelog-group li, .changelog-note { font-size: 12.5px; line-height: 1.6; color: var(--text-muted); }
+.changelog-group p { margin: 0 0 6px; }
+.changelog-group ul { margin: 0; padding-left: 18px; }
+.changelog-group li { margin: 3px 0; }
+.changelog-group strong { color: var(--text-strong); font-weight: 600; }
+.changelog-note { column-span: all; margin: 6px 0 0; }
+.changelog code { font-size: 11.5px; }
+@media (max-width: 720px) { .changelog-body { columns: 1; padding-inline: 14px; } .changelog > summary { padding-inline: 14px; } }
+/* la lista de cambios vive dentro de .hero-news: no hereda sus tarjetas */
+.hero-news .changelog ul { display: block; list-style: disc; margin: 0; padding-left: 18px; }
+.hero-news .changelog ul ul { list-style: circle; margin-top: 2px; }
+.hero-news .changelog li { display: list-item; padding: 0; border: 0; border-radius: 0; background: none; margin: 3px 0; }
+.hero-news .changelog strong { display: inline; font-size: inherit; }
+.hero-news .changelog > summary { font-size: 13px; }
+.hero-news .changelog p { margin: 0 0 6px; font-size: 12.5px; }

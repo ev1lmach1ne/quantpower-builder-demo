@@ -7,6 +7,28 @@
     "QuantPowerSystems_Windows_x64.zip"
   ],
   "highlights": {
+    "v0.8.2": [
+      {
+        "title": "Pestaña Eventos",
+        "text": "Qué suele pasar tras un gap, en el Initial Balance, en el perfil de volumen o en Fibonacci, con su probabilidad frente al azar."
+      },
+      {
+        "title": "Cartera de sistemas",
+        "text": "Varios sistemas a la vez con su propio riesgo: curva conjunta, correlaciones y comparación con el índice al mismo riesgo."
+      },
+      {
+        "title": "Pruebas de ventaja",
+        "text": "Falsar la señal con entradas al azar, ruina con Kelly, resultados por régimen de mercado y pausa cuando el sistema se tuerce."
+      },
+      {
+        "title": "60 indicadores y 18 plantillas",
+        "text": "Ehlers, Katsanos, huecos, pivotes y canal de regresión, y sistemas de autor como el RSI de Sweeney o el estocástico de Lane."
+      },
+      {
+        "title": "NinjaTrader y costes reales",
+        "text": "Exportación a NinjaTrader 8, comisiones de CME de cada fecha, roll de futuros y el backtest en la divisa del activo."
+      }
+    ],
     "v0.8": [
       {
         "title": "Perfil de volumen",
