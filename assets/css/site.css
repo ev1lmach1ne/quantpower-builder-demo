@@ -749,9 +749,9 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
 .changelog[open] > summary .icon { transform: rotate(-90deg); }
 .changelog > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
 .changelog-hint { font-size: 11px; font-weight: 400; color: var(--text-muted); }
-.changelog-body { padding: 4px 18px 18px; columns: 2 380px; column-gap: 32px; }
+.changelog-body { padding: 4px 18px 18px; }
 .changelog-group { break-inside: avoid; margin-bottom: 18px; }
-.changelog-group h3 { margin: 10px 0 6px; font-size: 13px; color: var(--accent); }
+.changelog-group h4 { margin: 10px 0 6px; font-size: 13px; color: var(--accent); }
 .changelog-group p, .changelog-group li, .changelog-note { font-size: 12.5px; line-height: 1.6; color: var(--text-muted); }
 .changelog-group p { margin: 0 0 6px; }
 .changelog-group ul { margin: 0; padding-left: 18px; }
@@ -759,7 +759,7 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
 .changelog-group strong { color: var(--text-strong); font-weight: 600; }
 .changelog-note { column-span: all; margin: 6px 0 0; }
 .changelog code { font-size: 11.5px; }
-@media (max-width: 720px) { .changelog-body { columns: 1; padding-inline: 14px; } .changelog > summary { padding-inline: 14px; } }
+@media (max-width: 720px) { .changelog-cols { columns: 1; } .changelog-body { padding-inline: 14px; } .changelog > summary { padding-inline: 14px; } }
 /* la lista de cambios vive dentro de .hero-news: no hereda sus tarjetas */
 .hero-news .changelog ul { display: block; list-style: disc; margin: 0; padding-left: 18px; }
 .hero-news .changelog ul ul { list-style: circle; margin-top: 2px; }
@@ -767,3 +767,11 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
 .hero-news .changelog strong { display: inline; font-size: inherit; }
 .hero-news .changelog > summary { font-size: 13px; }
 .hero-news .changelog p { margin: 0 0 6px; font-size: 12.5px; }
+/* tres bloques: analizador, motor y creador de sistemas, análisis de resultados */
+.changelog-area { padding: 14px 0 4px; border-top: 1px solid var(--border-soft); }
+.changelog-area:first-child { border-top: 0; }
+.changelog-area > h3 { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; font-size: 15px; color: var(--text-strong); }
+.changelog-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: #4fc3f71f; color: var(--accent); font-size: 12px; font-weight: 700; }
+.changelog-cols { columns: 2 380px; column-gap: 32px; }
+.changelog-extra { margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--border-soft); font-size: 12.5px; line-height: 1.6; color: var(--text-muted); }
+.hero-news .changelog p.changelog-extra { margin: 6px 0 0; }
