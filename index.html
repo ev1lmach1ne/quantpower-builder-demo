@@ -106,10 +106,54 @@
       </div>
       <div id="novedades" class="container hero-news" aria-labelledby="hero-news-title">
         <span class="eyebrow" id="hero-news-title"><span class="status-dot"></span> Novedades de la v0.8.2</span>
+        <section class="edge-lab" id="ventaja" aria-labelledby="edge-title">
+          <div class="edge-head">
+            <div>
+              <span class="label">LO MÁS NUEVO · PRUÉBALO AQUÍ CON DATOS REALES</span>
+              <h3 id="edge-title">¿Ventaja <span class="text-accent">o suerte?</span></h3>
+              <p>La v0.8.2 repite tu sistema cientos de veces con las entradas movidas a velas al azar y la misma gestión. Si el azar gana lo mismo, la ventaja no está en la señal. Elige un sistema y lánzalo.</p>
+            </div>
+            <div class="edge-systems" role="radiogroup" aria-label="Sistema que se prueba">
+              <button type="button" role="radio" aria-checked="true" data-edge-system="kaufman"><strong>Reversión en el canal</strong><span>Kaufman · AMD diario</span></button>
+              <button type="button" role="radio" aria-checked="false" data-edge-system="lane"><strong>Estocástico de Lane</strong><span>Lane · AMD diario</span></button>
+            </div>
+          </div>
+          <div class="edge-grid">
+            <div class="edge-panel edge-falsar">
+              <div class="edge-panel-title"><span class="label">FALSAR LA SEÑAL · RENTABILIDAD DE CADA COPIA</span><button type="button" class="button button-primary button-small" id="edge-run"><span>Lanzar <span data-edge-copies>300</span> copias al azar</span></button></div>
+              <svg id="edge-hist" viewBox="0 0 480 230" role="img" aria-labelledby="edge-hist-desc"><desc id="edge-hist-desc">Histograma de la rentabilidad de las copias al azar y la del sistema.</desc></svg>
+              <div class="edge-readout" aria-live="polite">
+                <div><span class="label">SISTEMA</span><strong id="edge-real">—</strong></div>
+                <div><span class="label">MEDIA DEL AZAR</span><strong id="edge-mean">—</strong></div>
+                <div><span class="label">SUPERA AL</span><strong id="edge-pct">—</strong></div>
+                <div><span class="label">P-VALOR</span><strong id="edge-p">—</strong></div>
+              </div>
+              <p class="edge-verdict" id="edge-verdict">Pulsa «Lanzar» para ver dónde cae el sistema entre las copias al azar.</p>
+              <p class="edge-where"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> En la app: Backtester → Resultados → «Análisis avanzado» → «Falsar la señal».</p>
+            </div>
+            <div class="edge-panel edge-ruina">
+              <div class="edge-panel-title"><span class="label">RUINA CON KELLY · ¿CUÁNTO ARRIESGAR?</span></div>
+              <label class="edge-slider" for="edge-risk"><span>Riesgo por operación</span><output id="edge-risk-out" for="edge-risk">1,0 %</output></label>
+              <input type="range" id="edge-risk" min="0" max="1" step="1" value="0" aria-describedby="edge-risk-help">
+              <div class="edge-marks" id="edge-marks" aria-hidden="true"></div>
+              <div class="edge-thresholds" role="radiogroup" aria-label="Caída que se considera ruina">
+                <span>Probabilidad de caer un</span>
+                <button type="button" role="radio" aria-checked="false" data-edge-u="0.2">20 %</button>
+                <button type="button" role="radio" aria-checked="true" data-edge-u="0.3">30 %</button>
+                <button type="button" role="radio" aria-checked="false" data-edge-u="0.5">50 %</button>
+              </div>
+              <div class="edge-bars" id="edge-bars"></div>
+              <p class="edge-verdict" id="edge-risk-help">—</p>
+              <p class="edge-where"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> En la app: Resultados → Montecarlo → «Calcular ruina por horizonte».</p>
+            </div>
+          </div>
+          <p class="edge-note" id="edge-note">Backtests reales del motor de QuantPower Builder en AMD diario (1980-2026), solo largos, parámetros por defecto, con comisión y deslizamiento. Ejemplos con fines ilustrativos: los resultados pasados no garantizan resultados futuros y no son una recomendación de inversión.</p>
+        </section>
+        <span class="label edge-more">Y ADEMÁS EN LA v0.8.2</span>
         <ul>
           <li><span class="news-icon"><svg class="icon"><use href="#i-chart"/></svg></span><div><strong>Pestaña Eventos</strong><p>Qué suele pasar tras un gap, en el Initial Balance, en el perfil de volumen o en Fibonacci, con su probabilidad y comparado con el azar.</p></div></li>
           <li><span class="news-icon"><svg class="icon"><use href="#i-layers"/></svg></span><div><strong>Cartera de sistemas</strong><p>Varios sistemas a la vez, cada uno con su riesgo: curva conjunta, correlaciones y comparación con el índice al mismo riesgo.</p></div></li>
-          <li><span class="news-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>¿Tiene ventaja de verdad?</strong><p>Falsa la señal frente a entradas al azar, mide la ruina, mira el resultado por régimen de mercado y prueba a pausar cuando se tuerce.</p></div></li>
+          <li><span class="news-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>Régimen de mercado y pausa</strong><p>Cómo rinde el sistema en tendencia, en lateral o según la volatilidad, con un botón que crea el filtro, y qué pasa si lo pausas cuando se tuerce.</p></div></li>
           <li><span class="news-icon"><svg class="icon"><use href="#i-sliders"/></svg></span><div><strong>60 indicadores y 18 plantillas</strong><p>Ehlers, Katsanos, huecos, pivotes, canal de regresión… y sistemas de autor como el RSI de Sweeney o el estocástico de Lane.</p></div></li>
           <li><span class="news-icon"><svg class="icon"><use href="#i-code"/></svg></span><div><strong>Exportación a NinjaTrader</strong><p>Tu sistema como estrategia de NinjaTrader 8, además de TradingView y MT5, que ahora compilan sin errores.</p></div></li>
           <li><span class="news-icon"><svg class="icon"><use href="#i-database"/></svg></span><div><strong>Costes más reales</strong><p>Comisiones de CME de cada fecha, roll de los futuros, financiación de los CFD y el backtest en la divisa del activo.</p></div></li>
