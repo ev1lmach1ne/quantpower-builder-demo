@@ -104,3 +104,19 @@
 @media print {
   .article-body a { color: inherit; text-decoration: underline; }
 }
+
+/* Calculadora de contratos por Kelly (articulos/criterio-de-kelly-en-el-e-mini, assets/js/kelly-calc.js) */
+.kelly-calc { margin: 26px 0; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+.kelly-calc h3 { margin: 0 0 16px; font-size: 18px; color: var(--text-strong); }
+.kelly-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kelly-fields label { display: grid; gap: 6px; font-size: 12.5px; color: var(--text-muted); }
+.kelly-fields input, .kelly-fields select { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-deep); color: var(--text-strong); font: inherit; font-size: 15px; }
+.kelly-fields input:focus-visible, .kelly-fields select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.kelly-out { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.kelly-out > div { display: grid; gap: 4px; align-content: start; padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--bg-deep); }
+.kelly-out span { font-size: 12px; color: var(--text-muted); }
+.kelly-out strong { font-size: 20px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.kelly-out small { font-size: 12px; line-height: 1.45; color: var(--text-soft); }
+.kelly-msg { margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: var(--text); }
+@media (max-width: 760px) { .kelly-fields, .kelly-out { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .kelly-fields, .kelly-out { grid-template-columns: 1fr; } .kelly-calc { padding: 16px; } }

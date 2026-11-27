@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111828">
+  <meta name="description" content="Cómo pasar del criterio de Kelly a un número de contratos del E-mini S&amp;P 500 en cada operación: la fórmula, el stop en puntos, el redondeo, los micros y por qué casi nadie opera Kelly completo. Con datos reales de un backtest.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="El criterio de Kelly en el E-mini, operación a operación — QuantPower Builder">
+  <meta property="og:description" content="De la fracción de Kelly al número de contratos del ES y del MES, con el stop de cada operación y datos reales de 26 años.">
+  <meta property="og:url" content="https://quantpowerbuilder.com/articulos/criterio-de-kelly-en-el-e-mini/">
+  <meta property="og:image" content="https://quantpowerbuilder.com/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://quantpowerbuilder.com/articulos/criterio-de-kelly-en-el-e-mini/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png" sizes="256x256" type="image/png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/articles.css">
+  <script type="module" src="../../assets/js/articles.js"></script>
+  <script type="module" src="../../assets/js/kelly-calc.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "El criterio de Kelly en el E-mini, operación a operación",
+    "description": "Cómo pasar del criterio de Kelly a un número de contratos del E-mini S&P 500 en cada operación, con datos reales de un backtest.",
+    "datePublished": "2026-11-27",
+    "inLanguage": "es",
+    "author": { "@type": "Organization", "name": "QuantPower Systems" },
+    "publisher": { "@type": "Organization", "name": "QuantPower Systems" },
+    "mainEntityOfPage": "https://quantpowerbuilder.com/articulos/criterio-de-kelly-en-el-e-mini/"
+  }
+  </script>
+  <title>El criterio de Kelly en el E-mini, operación a operación — QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="QuantPower Builder, inicio">
+        <img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="54" height="54" alt="Logo de QuantPower Systems">
+        <span><strong>QuantPower<span class="brand-light"> Builder</span></strong><small>by QuantPower Systems</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir navegación"><span></span><span></span><span></span></button>
+      <nav id="navegacion" class="main-nav" aria-label="Navegación principal">
+        <a href="../../#plataforma">Plataforma</a>
+        <a href="../../#analizador">Analizador</a>
+        <a href="../../#constructor">Constructor</a>
+        <a href="../../#backtesting">Backtesting</a>
+        <a href="../../#proyecto">Proyecto</a>
+        <a href="../" aria-current="page">Artículos</a>
+        <a class="button button-small button-outline nav-demo" href="../../#demo">Probar la demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="articles-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../../">Inicio</a><span aria-hidden="true">/</span><a href="../">Artículos</a></nav>
+      <article class="article" id="inicio">
+        <span class="eyebrow">Gestión del riesgo</span>
+        <h1 class="article-title">El criterio de Kelly en el E-mini, operación a operación</h1>
+        <p class="article-meta">Publicado el <time datetime="2026-11-27">27 de noviembre de 2026</time> <span class="reading-time">· 8 min de lectura</span></p>
+        <div class="article-body">
+          <p class="lead">El criterio de Kelly responde a una pregunta muy concreta: qué parte del capital conviene arriesgar en cada operación para que la cuenta crezca lo más rápido posible a largo plazo. En un futuro como el E-mini S&amp;P 500 esa respuesta es un porcentaje, y hay que convertirla en un número entero de contratos. Además, el stop cambia de tamaño en cada operación.</p>
+          <p>Este artículo recorre ese camino con un ejemplo real. La plantilla «Canal de regresión: reversión», basada en Kaufman, solo opera largos y lleva un stop de 2 ATR. La hemos probado sobre la serie continua diaria del ES entre septiembre de 2000 y septiembre de 2026, con comisión y deslizamiento, usando el motor de QuantPower Builder: 127 operaciones, 48 de ellas cerradas por el stop. No es una recomendación de este sistema: es el material para hacer las cuentas con datos de verdad.</p>
+
+          <h2 id="formula">1. Qué calcula Kelly</h2>
+          <p>Kelly necesita tres datos del sistema, medidos en <strong>R</strong>, es decir, en múltiplos de lo que arriesgas hasta el stop:</p>
+          <ul>
+            <li><strong>p</strong>, la proporción de operaciones ganadoras: 48,0 %;</li>
+            <li>la <strong>ganancia media</strong> de las ganadoras: +1,27 R;</li>
+            <li>la <strong>pérdida media</strong> de las perdedoras: −0,86 R. Es menor que 1 R porque muchas operaciones salen por la señal antes de llegar al stop.</li>
+          </ul>
+          <p>Con la relación entre ganancia y pérdida media, <em>b</em> = 1,27 / 0,86 = 1,48, la versión binaria de Kelly es:</p>
+          <aside class="callout"><strong>f* = [ p − (1 − p) / b ] / pérdida media en R</strong><br>f* = [ 0,480 − 0,520 / 1,483 ] / 0,856 = 0,130 / 0,856 ≈ <strong>15,2 %</strong> del capital arriesgado hasta el stop en cada operación.</aside>
+          <p>Ese 15,2 % no es el tamaño de la posición ni el margen que deja el bróker: es lo que perderías si el precio tocara el stop. Y es el máximo teórico. A partir de ahí, arriesgar más no hace crecer más la cuenta: la hace crecer menos y con caídas más profundas. Es la misma cifra que da QuantPower Builder en Resultados → Montecarlo → «Calcular ruina por horizonte».</p>
+
+          <h2 id="contratos">2. Del porcentaje al número de contratos</h2>
+          <p>El ES vale 50 $ por punto, y el micro (MES), 5 $. Con un stop a una distancia de <em>d</em> puntos, cada contrato arriesga <em>d</em> × 50 $ en el ES y <em>d</em> × 5 $ en el MES. El número de contratos sale de dividir el riesgo que permite Kelly entre el riesgo de un contrato, redondeando siempre a la baja:</p>
+          <aside class="callout"><strong>contratos = ⌊ capital × fracción de Kelly / (distancia del stop en puntos × valor del punto) ⌋</strong><br>Si añades comisión y deslizamiento al riesgo de cada contrato, el cálculo queda del lado prudente.</aside>
+          <p>Redondear a la baja es importante. Si redondeas al alza, cada contrato de más se suma al riesgo, y en el ES un solo contrato es mucho dinero.</p>
+
+          <h2 id="operacion">3. Por qué hay que recalcularlo en cada operación</h2>
+          <p>El stop de 2 ATR se mide en puntos, y el ATR crece con la volatilidad y con el nivel del índice. En este backtest, la mediana de la distancia al stop es de 46 puntos, pero las últimas operaciones piden entre 124 y 188. La tabla muestra esas ocho últimas entradas con una cuenta de 100.000 $:</p>
+          <div class="table-wrap" role="region" aria-label="Contratos por operación en las últimas ocho entradas" tabindex="0">
+            <table>
+              <thead><tr><th>Entrada</th><th>Stop (puntos)</th><th>Riesgo de 1 ES</th><th>½ Kelly (7.580 $)</th><th>¼ Kelly (3.790 $)</th><th>Capital para 1 ES a ¼ Kelly</th></tr></thead>
+              <tbody>
+                <tr><td>01/11/2024</td><td>124</td><td>6.209 $</td><td>1 ES · 12 MES</td><td>0 ES · 6 MES</td><td>163.800 $</td></tr>
+                <tr><td>19/12/2024</td><td>125</td><td>6.236 $</td><td>1 ES · 12 MES</td><td>0 ES · 6 MES</td><td>164.500 $</td></tr>
+                <tr><td>28/02/2025</td><td>158</td><td>7.892 $</td><td>0 ES · 9 MES</td><td>0 ES · 4 MES</td><td>208.200 $</td></tr>
+                <tr><td>04/08/2025</td><td>129</td><td>6.453 $</td><td>1 ES · 11 MES</td><td>0 ES · 5 MES</td><td>170.300 $</td></tr>
+                <tr><td>13/10/2025</td><td>140</td><td>7.003 $</td><td>1 ES · 10 MES</td><td>0 ES · 5 MES</td><td>184.800 $</td></tr>
+                <tr><td>18/11/2025</td><td>188</td><td>9.396 $</td><td>0 ES · 8 MES</td><td>0 ES · 4 MES</td><td>247.900 $</td></tr>
+                <tr><td>06/02/2026</td><td>184</td><td>9.216 $</td><td>0 ES · 8 MES</td><td>0 ES · 4 MES</td><td>243.100 $</td></tr>
+                <tr><td>08/06/2026</td><td>180</td><td>9.016 $</td><td>0 ES · 8 MES</td><td>0 ES · 4 MES</td><td>237.900 $</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Con 100.000 $ y un cuarto de Kelly, ninguna de esas ocho entradas permite un contrato del ES. Si lo tomaras igualmente en la última, arriesgarías 9.016 $, un 9,0 % de la cuenta: 2,4 veces lo que querías arriesgar. Eso es lo que significa operar «un mini por operación» con una cuenta que no da para ello.</p>
+          <p>El micro resuelve el problema de la granularidad. Con 4 a 6 MES el riesgo real queda entre el 3,2 % y el 3,8 %, cerca del 3,79 % buscado y nunca por encima. Un contrato del ES equivale a 10 MES, así que el micro te permite ajustar el riesgo en pasos diez veces más finos.</p>
+
+          <h2 id="calculadora">4. Calcúlalo para tu operación</h2>
+          <p>Introduce tu capital, la distancia del stop en puntos y la Kelly de tu sistema. La calculadora redondea a la baja y te dice cuánto arriesgarías de verdad con el ES y con el MES.</p>
+          <form class="kelly-calc" id="kelly-calc" aria-labelledby="kelly-calc-title" onsubmit="return false">
+            <h3 id="kelly-calc-title">Contratos por operación</h3>
+            <div class="kelly-fields">
+              <label>Capital de la cuenta ($)<input type="number" id="kc-capital" min="1000" step="1000" value="100000" inputmode="numeric"></label>
+              <label>Distancia del stop (puntos)<input type="number" id="kc-stop" min="0.25" step="0.25" value="180" inputmode="decimal"></label>
+              <label>Kelly del sistema (%)<input type="number" id="kc-kelly" min="0.1" max="100" step="0.1" value="15.2" inputmode="decimal"></label>
+              <label>Fracción de Kelly
+                <select id="kc-frac"><option value="0.25">¼ Kelly</option><option value="0.5" selected>½ Kelly</option><option value="1">Kelly completo</option></select>
+              </label>
+            </div>
+            <div class="kelly-out" aria-live="polite">
+              <div><span>Riesgo objetivo</span><strong id="kc-budget">—</strong><small id="kc-budget-pct"></small></div>
+              <div><span>E-mini (ES, 50 $/punto)</span><strong id="kc-es">—</strong><small id="kc-es-real"></small></div>
+              <div><span>Micro (MES, 5 $/punto)</span><strong id="kc-mes">—</strong><small id="kc-mes-real"></small></div>
+              <div><span>Capital para 1 ES</span><strong id="kc-min">—</strong></div>
+            </div>
+            <p class="kelly-msg" id="kc-msg"></p>
+          </form>
+
+          <h2 id="fraccion">5. Por qué casi nadie opera Kelly completo</h2>
+          <p>Kelly maximiza el crecimiento <em>a largo plazo</em>, pero el camino es muy duro. Para verlo, remuestreamos las 127 operaciones reales en 5.000 secuencias de 100 operaciones y aplicamos cada tamaño:</p>
+          <div class="table-wrap" role="region" aria-label="Crecimiento y caídas según la fracción de Kelly" tabindex="0">
+            <table>
+              <thead><tr><th>Riesgo por operación</th><th>Crecimiento mediano en 100 operaciones</th><th>Caída máxima mediana</th><th>Probabilidad de caer un 30 %</th><th>Probabilidad de caer un 50 %</th></tr></thead>
+              <tbody>
+                <tr><td>1 % (fijo)</td><td>+17 %</td><td>−7,7 %</td><td>0,02 %</td><td>0 %</td></tr>
+                <tr><td>¼ Kelly · 3,8 %</td><td>+67 %</td><td>−27 %</td><td>10 %</td><td>1,1 %</td></tr>
+                <tr><td>½ Kelly · 7,6 %</td><td>+128 %</td><td>−49 %</td><td>37 %</td><td>14 %</td></tr>
+                <tr><td>Kelly completo · 15,2 %</td><td>+141 %</td><td>−78 %</td><td>69 %</td><td>50 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Medio Kelly consigue casi todo el crecimiento de Kelly completo (+128 % frente a +141 %) con una caída mediana de −49 % en lugar de −78 %. Kelly completo pierde la mitad de la cuenta en una de cada dos secuencias. Y estas cifras suponen que el sistema seguirá comportándose exactamente como en el backtest, que es el supuesto más optimista posible.</p>
+          <aside class="callout"><strong>La Kelly del backtest está inflada.</strong> Sale de 127 operaciones, en la muestra en la que se diseñó el sistema y con un acierto y unos pagos que el futuro probablemente empeorará. Una pequeña sobreestimación de la ventaja te lleva a arriesgar más allá de Kelly, y ahí el crecimiento cae. Por eso las fracciones de un cuarto o de medio Kelly son la práctica habitual.</aside>
+
+          <h2 id="errores">6. Lo que la fórmula no ve en el E-mini</h2>
+          <ol>
+            <li><strong>Huecos sobre el stop.</strong> En un sistema diario, el precio puede abrir más allá del stop y la pérdida superar 1 R. La pérdida media del backtest ya lo recoge, pero un hueco extremo puede no estar en la muestra.</li>
+            <li><strong>Margen.</strong> Lo que pide el bróker por contrato no es el riesgo, pero limita cuántos puedes abrir. Comprueba que tu tamaño cabe en el margen disponible, con holgura.</li>
+            <li><strong>Varios sistemas a la vez.</strong> La Kelly de cada sistema supone que es el único. Si operas varios sobre el mismo índice y entran juntos, el riesgo se suma. La fracción de cada uno debe bajar tanto más cuanto más correlacionados estén.</li>
+            <li><strong>Riesgo de ruina, no solo crecimiento.</strong> Antes de fijar la fracción, decide cuánta caída estás dispuesto a soportar y mira con qué probabilidad la tocarías en las próximas 50, 100 o 250 operaciones.</li>
+          </ol>
+
+          <h2 id="app">7. Cómo hacerlo en QuantPower Builder</h2>
+          <ol>
+            <li>En <strong>Backtester</strong>, define el sistema con su stop (por ejemplo, en ATR) y el riesgo por operación del setup. El motor calcula cada operación en R.</li>
+            <li>En <strong>Resultados → Montecarlo</strong>, pulsa <strong>«Calcular ruina por horizonte»</strong>. Verás la Kelly del sistema y la probabilidad de caer un 20, 30 o 50 % en 50, 100 y 250 operaciones con tu riesgo, con ¼, con ½ y con Kelly completo.</li>
+            <li>En <strong>Análisis avanzado → «Falsar la señal»</strong>, comprueba antes que la ventaja que alimenta a Kelly no es casualidad. Si la señal no supera al azar, su Kelly no significa nada.</li>
+            <li>Si operas varios sistemas, ábrelos juntos en la <strong>Cartera de sistemas</strong> para ver la caída y las correlaciones conjuntas con el riesgo que has asignado a cada uno.</li>
+          </ol>
+          <p>En la portada puedes probar la falsación y la ruina con Kelly de forma interactiva, con dos sistemas reales: <a href="../../#ventaja">¿ventaja o suerte?</a>. QuantPower Builder es gratuito actualmente.</p>
+          <p class="note">Las cifras proceden de un backtest de la plantilla «Canal de regresión: reversión» (solo largos, stop de 2 ATR, comisión del 0,03 % y deslizamiento del 0,05 %) sobre la serie continua diaria del ES, de 2000 a 2026. Las probabilidades se obtienen remuestreando esas operaciones. Son ejemplos con fines divulgativos: los resultados pasados no garantizan resultados futuros, y este artículo no constituye una recomendación de inversión. Operar futuros apalancados puede suponer pérdidas superiores al capital depositado.</p>
+        </div>
+        <div class="article-end">
+          <a class="button button-quiet" href="../">← Todos los artículos</a>
+          <a class="button button-outline" href="../../#demo">Probar la demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="48" height="48" loading="lazy" alt="Logo de QuantPower Systems"><span><strong>QuantPower<span class="brand-light"> Systems</span></strong><small>Construyendo herramientas para investigar.</small></span></a><nav aria-label="Navegación del pie"><a href="../../#analizador">Analizador</a><a href="../../#constructor">Constructor</a><a href="../../#backtesting">Backtesting</a><a href="../">Artículos</a><a href="../../#demo">Demo</a><a href="mailto:info@quantpowerbuilder.com">Contacto</a><a href="https://github.com/ev1lmach1ne/quantpower-builder-demo" target="_blank" rel="noopener noreferrer">Proyecto web <svg class="icon"><use href="#i-external"/></svg></a></nav></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> QuantPower Systems</span><span>QuantPower Builder · Portfolio de producto</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body>
+</html>
