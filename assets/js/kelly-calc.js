@@ -1,8 +1,10 @@
-// Calculadora del artículo «El criterio de Kelly en el E-mini»: contratos del ES
-// y del MES para un capital, una distancia de stop y una fracción de Kelly.
-const PUNTO = { es: 50, mes: 5 };
+// Calculadora del artículo «El criterio de Kelly, operación a operación»:
+// unidades (acciones o contratos) para un capital, una distancia de stop, un
+// valor del punto por unidad y una fracción de Kelly.
 const usd = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
 const pct = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const veces = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const entero = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
 
 function init() {
   const form = document.getElementById("kelly-calc");
@@ -10,32 +12,42 @@ function init() {
   const $ = (id) => document.getElementById(id);
   const leer = (id) => Number(String($(id).value).replace(",", "."));
 
+  function valorPunto() {
+    const otro = $("kc-preset").value === "otro";
+    $("kc-pv-label").hidden = !otro;
+    return otro ? leer("kc-pv") : Number($("kc-preset").value);
+  }
+
   function calcular() {
     const capital = leer("kc-capital");
     const stop = leer("kc-stop");
+    const pv = valorPunto();
     const kelly = leer("kc-kelly") / 100;
     const frac = Number($("kc-frac").value);
     const msg = $("kc-msg");
-    if (!(capital > 0 && stop > 0 && kelly > 0)) {
-      msg.textContent = "Introduce un capital, una distancia de stop y una Kelly mayores que cero.";
+    if (!(capital > 0 && stop > 0 && pv > 0 && kelly > 0)) {
+      msg.textContent = "Introduce valores mayores que cero.";
       return;
     }
     const objetivo = kelly * frac;
     const presupuesto = capital * objetivo;
-    const riesgoEs = stop * PUNTO.es;
-    const riesgoMes = stop * PUNTO.mes;
-    const es = Math.floor(presupuesto / riesgoEs);
-    const mes = Math.floor(presupuesto / riesgoMes);
+    const riesgoUnidad = stop * pv;
+    const n = Math.floor(presupuesto / riesgoUnidad);
+    const real = n * riesgoUnidad;
     $("kc-budget").textContent = `${usd.format(presupuesto)} $`;
     $("kc-budget-pct").textContent = `${pct.format(objetivo * 100)} % del capital`;
-    $("kc-es").textContent = `${es} contrato${es === 1 ? "" : "s"}`;
-    $("kc-es-real").textContent = es ? `Riesgo real: ${usd.format(es * riesgoEs)} $ (${pct.format(es * riesgoEs / capital * 100)} %)` : `1 contrato arriesgaría ${usd.format(riesgoEs)} $ (${pct.format(riesgoEs / capital * 100)} %)`;
-    $("kc-mes").textContent = `${mes} contrato${mes === 1 ? "" : "s"}`;
-    $("kc-mes-real").textContent = mes ? `Riesgo real: ${usd.format(mes * riesgoMes)} $ (${pct.format(mes * riesgoMes / capital * 100)} %)` : `1 contrato arriesgaría ${usd.format(riesgoMes)} $`;
-    $("kc-min").textContent = `${usd.format(riesgoEs / objetivo)} $`;
-    if (es === 0 && mes === 0) msg.textContent = "Ni siquiera un micro cabe en esta fracción de Kelly: con este stop, la operación es demasiado grande para la cuenta.";
-    else if (es === 0) msg.textContent = `El ES no cabe: un contrato supone ${pct.format(riesgoEs / presupuesto)} veces el riesgo buscado. Con micros te quedas por debajo del objetivo.`;
-    else msg.textContent = `Con ${es} ES más ${mes - es * 10} MES llegarías a ${mes} micros equivalentes sin pasar del objetivo.`;
+    $("kc-unit").textContent = `${usd.format(riesgoUnidad)} $`;
+    $("kc-unit-pct").textContent = `${pct.format(riesgoUnidad / capital * 100)} % del capital`;
+    $("kc-n").textContent = `${usd.format(n)}`;
+    $("kc-real").textContent = n ? `Riesgo real: ${usd.format(real)} $ (${pct.format(real / capital * 100)} %)` : "No cabe ninguna";
+    $("kc-min").textContent = `${usd.format(riesgoUnidad / objetivo)} $`;
+    if (n === 0) {
+      msg.textContent = `Una sola unidad arriesga ${veces.format(riesgoUnidad / presupuesto)} veces lo que permite tu fracción de Kelly. Con esta cuenta y este stop, busca una unidad más pequeña o no tomes la operación.`;
+    } else if (n < 5) {
+      msg.textContent = `Con ${n === 1 ? "una sola unidad" : `solo ${n} unidades`}, el redondeo pesa: el riesgo real se queda en el ${entero.format(real / presupuesto * 100)} % del objetivo y cambiará mucho con el stop de cada operación. Una unidad más pequeña lo ajustaría mejor.`;
+    } else {
+      msg.textContent = `El riesgo real queda en el ${entero.format(real / presupuesto * 100)} % del objetivo, sin pasarlo.`;
+    }
   }
 
   form.addEventListener("input", calcular);
