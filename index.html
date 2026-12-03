@@ -66,7 +66,7 @@
         <a href="#constructor">Constructor</a>
         <a href="#backtesting">Backtesting</a>
         <a href="#proyecto">Proyecto</a>
-        <a class="nav-articulos" href="./articulos/">Artículos <span class="nav-nuevo" aria-label="con artículos nuevos">Nuevo</span></a>
+        <a href="./articulos/">Artículos</a>
         <a href="./ayuda/">Ayuda</a>
         <a href="./soporte/">Soporte</a>
         <a class="button button-small button-outline nav-demo" href="#demo">Descargar <svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -75,6 +75,24 @@
   </header>
 
   <main id="contenido">
+    <section class="articulos-pasarela" aria-labelledby="pasarela-titulo" aria-roledescription="carrusel">
+      <div class="container pasarela-inner">
+        <a class="pasarela-etiqueta" href="./articulos/" id="pasarela-titulo"><span class="status-dot"></span> Nuevos artículos</a>
+        <div class="pasarela-vista" id="pasarela-vista" aria-live="polite">
+          <a class="pasarela-slide is-activa" href="./articulos/como-investigar-la-mejor-entrada-execution-alpha/">
+            <time datetime="2026-12-03">3 dic 2026</time>
+            <strong>Execution Alpha: cómo investigar la mejor forma de entrar al mercado</strong>
+            <span class="pasarela-leer">Leer <svg class="icon"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+        <div class="pasarela-controles" id="pasarela-controles" hidden>
+          <button type="button" class="pasarela-btn" data-dir="-1" aria-label="Artículo anterior">‹</button>
+          <span class="pasarela-puntos" id="pasarela-puntos"></span>
+          <button type="button" class="pasarela-btn" data-dir="1" aria-label="Artículo siguiente">›</button>
+        </div>
+        <a class="pasarela-todos" href="./articulos/">Ver todos</a>
+      </div>
+    </section>
     <section id="inicio" class="hero section">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="container hero-layout">
