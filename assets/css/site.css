@@ -819,6 +819,9 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
 .edge-bar { display: grid; grid-template-columns: 112px minmax(0, 1fr) 62px; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-muted); }
 .edge-track { height: 14px; border-radius: 7px; background: #141e30; border: 1px solid var(--border-soft); overflow: hidden; }
 .edge-track i { display: block; height: 100%; border-radius: 7px; transition: width .25s ease; }
+.edge-bar span small { display: block; font-size: 11px; color: var(--text-muted); opacity: .8; }
+.edge-freq { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
+.edge-freq a { color: var(--accent); }
 .edge-bar strong { text-align: right; font-size: 15px; font-variant-numeric: tabular-nums; }
 .edge-track i.is-good { background: var(--green); } .edge-bar strong.is-good { color: var(--green); }
 .edge-track i.is-amber { background: var(--amber); } .edge-bar strong.is-amber { color: var(--amber); }

@@ -68,7 +68,7 @@
       <article class="article" id="inicio">
         <span class="eyebrow">Guía práctica · Gestión del riesgo</span>
         <h1 class="article-title">Cómo usar el criterio de Kelly para calcular el tamaño de cada operación</h1>
-        <p class="article-meta">Publicado el <time datetime="2026-11-27">27 de noviembre de 2026</time> <span class="reading-time">· 8 min de lectura</span></p>
+        <p class="article-meta">Publicado el <time datetime="2026-11-27">27 de noviembre de 2026</time> <span class="reading-time">· 12 min de lectura</span> · Actualizado: cuántas operaciones necesita tu Kelly</p>
         <div class="article-body">
           <p class="lead">El criterio de Kelly responde a una pregunta muy concreta: qué parte del capital conviene arriesgar en cada operación para que la cuenta crezca lo más rápido posible a largo plazo. La respuesta es un porcentaje. Para operar hay que convertirlo en un número entero de acciones o contratos, con un stop que cambia de tamaño en cada operación y con una cuenta que no siempre da para la unidad mínima.</p>
           <p>Este artículo recorre ese camino con un ejemplo real. La plantilla «Canal de regresión: reversión», basada en Kaufman, solo opera largos y lleva un stop de 2 ATR. La hemos probado sobre la serie continua diaria del futuro del S&amp;P 500 entre septiembre de 2000 y septiembre de 2026, con comisión y deslizamiento, usando el motor de QuantPower Builder: 127 operaciones, 48 de ellas cerradas por el stop. El método vale igual para acciones, CFD o cualquier otro futuro; el S&amp;P 500 es solo el ejemplo, y no es una recomendación de este sistema.</p>
@@ -168,18 +168,67 @@
           <p>Medio Kelly consigue casi todo el crecimiento de Kelly completo (+128 % frente a +141 %) con una caída mediana de −49 % en lugar de −78 %. Kelly completo pierde la mitad de la cuenta en una de cada dos secuencias. Y estas cifras suponen que el sistema seguirá comportándose exactamente como en el backtest, que es el supuesto más optimista posible.</p>
           <aside class="callout"><strong>La Kelly del backtest está inflada.</strong> Sale de 127 operaciones, en la muestra en la que se diseñó el sistema y con un acierto y unos pagos que el futuro probablemente empeorará. Una pequeña sobreestimación de la ventaja te lleva a arriesgar más allá de Kelly, y ahí el crecimiento cae. Por eso las fracciones de un cuarto o de medio Kelly son la práctica habitual.</aside>
 
-          <h2 id="errores">6. Lo que la fórmula no ve</h2>
+          <h2 id="muestra">6. Cuántas operaciones necesita tu Kelly</h2>
+          <p>Kelly se calcula con el acierto y los pagos del backtest, pero esos datos son estimaciones, no valores exactos. Con pocas operaciones, el margen de error es tan grande que la fracción de Kelly casi no dice nada. Y en un sistema intradía o de scalping, pocas operaciones son muchas menos de las que parece.</p>
+          <p>Un ejemplo sencillo: un sistema de scalping con el stop y el objetivo a la misma distancia, que gana +1 R o pierde −1 R. Su acierto real es del 52 %. Con esos pagos, Kelly vale 2p − 1 = <strong>4 %</strong>. Es una ventaja pequeña, de 0,04 R por operación, como suelen tener estos sistemas. Medimos un 52 % en el backtest y calculamos el intervalo de confianza del 95 % según el número de operaciones:</p>
+          <div class="table-wrap" role="region" aria-label="Intervalo de confianza del acierto y de Kelly según el número de operaciones" tabindex="0">
+            <table>
+              <thead><tr><th>Operaciones del backtest</th><th>Acierto (IC 95 %)</th><th>Kelly (IC 95 %)</th><th>En scalping, a 20 operaciones al día</th></tr></thead>
+              <tbody>
+                <tr><td>100</td><td>42,3 % – 61,5 %</td><td>−15,4 % a +23,1 %</td><td>1 semana</td></tr>
+                <tr><td>250</td><td>45,8 % – 58,1 %</td><td>−8,4 % a +16,2 %</td><td>2,5 semanas</td></tr>
+                <tr><td>1.000</td><td>48,9 % – 55,1 %</td><td>−2,2 % a +10,2 %</td><td>2,5 meses</td></tr>
+                <tr><td>5.000</td><td>50,6 % – 53,4 %</td><td>+1,2 % a +6,8 %</td><td>1 año</td></tr>
+                <tr><td>20.000</td><td>51,3 % – 52,7 %</td><td>+2,6 % a +5,4 %</td><td>4 años</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Con 250 operaciones, el intervalo de Kelly va de −8 % a +16 %: no permite saber ni siquiera si el sistema tiene ventaja. Con ese tamaño de muestra, en un 28 % de los backtests el acierto medido no pasaría del 50 % y el sistema parecería no tener ventaja. En un 11 % saldría un 56 % o más, y Kelly marcaría un 12 % cuando la real es un 4 %, es decir, tres veces más. Arriesgar el doble de Kelly deja el crecimiento a largo plazo en cero, y por encima del doble la cuenta tiende a perderlo todo, aunque el sistema tenga ventaja. En los sistemas reales la ganancia y la pérdida medias también varían de una operación a otra, así que el intervalo es todavía más ancho.</p>
+
+          <h3>250 operaciones de scalping son dos semanas y un solo régimen</h3>
+          <p>El intervalo anterior supone que las operaciones son independientes y que el mercado no cambia. En la realidad, un sistema de scalping que hace 20 operaciones al día completa 250 en unas 12 sesiones. Son dos semanas y media, normalmente con la misma volatilidad, el mismo calendario de noticias y la misma tendencia. Esa muestra solo enseña un régimen de mercado.</p>
+          <p>Supongamos que el mismo sistema alterna meses buenos, con un 55 % de acierto (Kelly del 10 %), y meses malos, con un 49 % (sin ventaja). En el conjunto del año acierta un 52 % y su Kelly real es del 4 %. Si las dos semanas del backtest caen en un mes bueno, Kelly sale en un 10 %, 2,5 veces la real. Simulamos 4.000 años de 5.000 operaciones con esa alternancia:</p>
+          <div class="table-wrap" role="region" aria-label="Resultado de un año de scalping según el tamaño elegido" tabindex="0">
+            <table>
+              <thead><tr><th>Riesgo por operación</th><th>Probabilidad de caer un 30 % en un año</th><th>Probabilidad de caer un 50 % en un año</th><th>Caída máxima mediana</th></tr></thead>
+              <tbody>
+                <tr><td>10 % · la Kelly de las dos semanas buenas</td><td>96 %</td><td>93 %</td><td>−99 %</td></tr>
+                <tr><td>5 % · la mitad de esa Kelly</td><td>61 %</td><td>47 %</td><td>−96 %</td></tr>
+                <tr><td>4 % · Kelly real del año</td><td>48 %</td><td>32 %</td><td>−91 %</td></tr>
+                <tr><td>2 % · ½ Kelly real</td><td>18 %</td><td>7 %</td><td>−67 %</td></tr>
+                <tr><td>1 % · ¼ Kelly real</td><td>4 %</td><td>0 %</td><td>−40 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Medio Kelly calculado sobre dos semanas buenas arriesga más que el Kelly completo real. La fracción solo protege si el error es menor que el margen que deja: con ½ Kelly toleras sobrestimar la ventaja hasta el doble; con ¼, hasta cuatro veces.</p>
+
+          <h3>Mide la muestra en tiempo y en regímenes, no solo en operaciones</h3>
+          <p>Cuantas más operaciones, más estrecho es el intervalo; pero no conviene contar solo operaciones. Para que el intervalo de Kelly quede en ±50 % de su valor hacen falta unas (2 × 1,96 × σ / E)² operaciones, donde E es la esperanza en R y σ la dispersión de las R. Cuanto más pequeña es la ventaja por operación, más operaciones hacen falta. Además, la muestra tiene que cubrir varios regímenes: volatilidad alta y baja, tendencia y lateral, y para el intradía también días de noticias (FOMC, empleo), vencimientos y periodos de vacaciones.</p>
+          <div class="table-wrap" role="region" aria-label="Muestra orientativa por frecuencia de operación" tabindex="0">
+            <table>
+              <thead><tr><th>Estilo</th><th>Operaciones típicas</th><th>Ventaja típica</th><th>Operaciones para fijar Kelly ±50 %</th><th>Muestra mínima recomendada</th><th>Horizontes de ruina razonables</th></tr></thead>
+              <tbody>
+                <tr><td>Swing (días o semanas)</td><td>~100 al año</td><td>0,25 R</td><td>~400</td><td>400 operaciones y 5 años o más</td><td>50 · 100 · 250 operaciones (de 6 meses a 2,5 años)</td></tr>
+                <tr><td>Intradía (1-5 al día)</td><td>~750 al año</td><td>0,10 R</td><td>~1.900</td><td>2.000 operaciones y 3 años</td><td>1 mes · 3 meses · 1 año (60 · 190 · 750 operaciones)</td></tr>
+                <tr><td>Scalping (10-50 al día)</td><td>~5.000 al año</td><td>0,04 R</td><td>~9.600</td><td>10.000 operaciones y 2-3 años</td><td>1 semana · 1 mes · 1 año (100 · 420 · 5.000 operaciones)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>El horizonte de la ruina también cambia con la frecuencia. Con el sistema del ejemplo y un 1 % por operación, la probabilidad de caer un 30 % en 250 operaciones es del 0,5 %. En un año de scalping (5.000 operaciones) es del 8,9 %, unas 18 veces mayor. Con un 2 %, pasa del 15 % al 36 %. Para un scalper, 250 operaciones son dos semanas y no sirven para decidir el tamaño. Para un sistema swing de 3 operaciones al año, como el de la portada, las mismas 250 operaciones son más de 70 años.</p>
+          <aside class="callout"><strong>La regla práctica:</strong> calcula Kelly con todas las operaciones de varios años, no con las últimas semanas. Fíjate en el extremo bajo del intervalo, no en el valor central. Elige la fracción (¼ o ½) pensando en cuánto puedes estar sobrestimando la ventaja. Y mide la ruina en meses o años de calendario, no en un número fijo de operaciones.</aside>
+
+          <h2 id="errores">7. Lo que la fórmula no ve</h2>
           <ol>
             <li><strong>Huecos sobre el stop.</strong> Si el precio abre más allá del stop, la pérdida supera 1 R. La pérdida media del backtest ya lo recoge, pero un hueco extremo puede no estar en la muestra.</li>
             <li><strong>Margen y apalancamiento.</strong> Lo que pide el bróker no es el riesgo, pero limita cuántas unidades puedes abrir. Comprueba que tu tamaño cabe en el margen disponible, con holgura.</li>
             <li><strong>Varios sistemas a la vez.</strong> La Kelly de cada sistema supone que es el único. Si operas varios sobre el mismo mercado y entran juntos, el riesgo se suma. La fracción de cada uno debe bajar tanto más cuanto más correlacionados estén.</li>
-            <li><strong>Riesgo de ruina, no solo crecimiento.</strong> Antes de fijar la fracción, decide cuánta caída estás dispuesto a soportar y mira con qué probabilidad la tocarías en las próximas 50, 100 o 250 operaciones.</li>
+            <li><strong>Riesgo de ruina, no solo crecimiento.</strong> Antes de fijar la fracción, decide cuánta caída estás dispuesto a soportar y mira con qué probabilidad la tocarías en un horizonte acorde con la frecuencia de tu sistema: 250 operaciones son años en un sistema swing y dos semanas en uno de scalping.</li>
           </ol>
 
-          <h2 id="app">7. Cómo hacerlo en QuantPower Builder</h2>
+          <h2 id="app">8. Cómo hacerlo en QuantPower Builder</h2>
           <ol>
             <li>En <strong>Backtester</strong>, define el sistema con su stop (por ejemplo, en ATR) y el riesgo por operación del setup. El motor calcula cada operación en R.</li>
-            <li>En <strong>Resultados → Montecarlo</strong>, pulsa <strong>«Calcular ruina por horizonte»</strong>. Verás la Kelly del sistema y la probabilidad de caer un 20, 30 o 50 % en 50, 100 y 250 operaciones con tu riesgo, con ¼, con ½ y con Kelly completo.</li>
+            <li>En <strong>Resultados → Montecarlo</strong>, pulsa <strong>«Calcular ruina por horizonte»</strong>. Verás la Kelly del sistema y la probabilidad de caer un 20, 30 o 50 % en 50, 100 y 250 operaciones con tu riesgo, con ¼, con ½ y con Kelly completo. Si tu sistema es intradía o de scalping, mira también la frontera retorno/ruina con el horizonte de 6 o 12 meses, que convierte el tiempo en operaciones según la frecuencia de tu backtest.</li>
             <li>En <strong>Análisis avanzado → «Falsar la señal»</strong>, comprueba antes que la ventaja que alimenta a Kelly no es casualidad. Si la señal no supera al azar, su Kelly no significa nada.</li>
             <li>Si operas varios sistemas, ábrelos juntos en la <strong>Cartera de sistemas</strong> para ver la caída y las correlaciones conjuntas con el riesgo que has asignado a cada uno.</li>
           </ol>

@@ -46,6 +46,17 @@ export async function initVentaja() {
   const bars = root.querySelector("#edge-bars");
   const marks = root.querySelector("#edge-marks");
   const help = root.querySelector("#edge-risk-help");
+  const freqNote = root.querySelector("#edge-freq");
+  // Las operaciones no son un horizonte universal: su equivalencia en tiempo
+  // depende de la frecuencia del sistema (años en swing, semanas en scalping).
+  const aniosMuestra = (new Date(data.hasta) - new Date(data.desde)) / (365.2425 * 864e5);
+  const opsAnio = () => sys.operaciones / aniosMuestra;
+  const duracion = (ops) => {
+    const anios = ops / opsAnio();
+    if (anios >= 100) return "más de un siglo";
+    if (anios >= 2) return `≈ ${num(anios, 0)} años`;
+    return `≈ ${num(anios * 12, 0)} meses`;
+  };
   const riesgos = data.riesgos;
   root.querySelectorAll("[data-edge-copies]").forEach((n) => (n.textContent = data.n_copias));
   slider.max = String(riesgos.length - 1);
@@ -173,8 +184,11 @@ export async function initVentaja() {
       const row = document.createElement("div");
       row.className = "edge-bar";
       const tone = p < 0.05 ? "is-good" : p < 0.3 ? "is-amber" : "is-bad";
-      row.innerHTML = `<span>${hz} operaciones</span><div class="edge-track"><i class="${tone}" style="width:${Math.max(p * 100, p > 0 ? 1.5 : 0)}%"></i></div><strong class="${tone}">${pct(p)}</strong>`;
+      row.innerHTML = `<span>${hz} operaciones<small>${duracion(hz)}</small></span><div class="edge-track"><i class="${tone}" style="width:${Math.max(p * 100, p > 0 ? 1.5 : 0)}%"></i></div><strong class="${tone}">${pct(p)}</strong>`;
       bars.append(row);
+    }
+    if (freqNote) {
+      freqNote.textContent = `Este sistema hace unas ${num(opsAnio(), 1)} operaciones al año: 250 operaciones son ${duracion(250).replace("≈ ", "unos ")}. El número de operaciones no es un horizonte universal. En un sistema intradía de 3 operaciones al día, 250 son unos 4 meses; en uno de scalping de 20 al día, unas 2,5 semanas y casi siempre un solo régimen de mercado. Ahí la ruina hay que medirla en meses y Kelly necesita varios años de muestra.`;
     }
     const p100 = sys.ruina[`${umbral}|100`][i];
     const u = num(umbral * 100, 0);
