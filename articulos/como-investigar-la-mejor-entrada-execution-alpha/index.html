@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111828">
+  <meta name="description" content="Misma señal, misma gestión, distinta entrada: cómo medir si una orden límite o una orden stop mejoran a la entrada a mercado, con datos reales de dos sistemas en el S&amp;P 500.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Execution Alpha: cómo investigar la mejor forma de entrar al mercado — QuantPower Builder">
+  <meta property="og:description" content="La misma señal con ocho formas de entrar: qué gana una orden límite, qué cuesta una orden stop y qué operaciones te pierdes. Con datos reales.">
+  <meta property="og:url" content="https://quantpowerbuilder.com/articulos/como-investigar-la-mejor-entrada-execution-alpha/">
+  <meta property="og:image" content="https://quantpowerbuilder.com/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://quantpowerbuilder.com/articulos/como-investigar-la-mejor-entrada-execution-alpha/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png" sizes="256x256" type="image/png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/articles.css">
+  <script type="module" src="../../assets/js/articles.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Execution Alpha: cómo investigar la mejor forma de entrar al mercado",
+    "description": "Misma señal, misma gestión, distinta entrada: cómo medir si una orden límite o una orden stop mejoran a la entrada a mercado, con datos reales de dos sistemas en el S&P 500.",
+    "datePublished": "2026-12-03",
+    "inLanguage": "es",
+    "author": { "@type": "Organization", "name": "QuantPower Systems" },
+    "publisher": { "@type": "Organization", "name": "QuantPower Systems" },
+    "mainEntityOfPage": "https://quantpowerbuilder.com/articulos/como-investigar-la-mejor-entrada-execution-alpha/"
+  }
+  </script>
+  <title>Execution Alpha: cómo investigar la mejor forma de entrar al mercado — QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="QuantPower Builder, inicio">
+        <img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="54" height="54" alt="Logo de QuantPower Systems">
+        <span><strong>QuantPower<span class="brand-light"> Builder</span></strong><small>by QuantPower Systems</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir navegación"><span></span><span></span><span></span></button>
+      <nav id="navegacion" class="main-nav" aria-label="Navegación principal">
+        <a href="../../#plataforma">Plataforma</a>
+        <a href="../../#analizador">Analizador</a>
+        <a href="../../#constructor">Constructor</a>
+        <a href="../../#backtesting">Backtesting</a>
+        <a href="../../#proyecto">Proyecto</a>
+        <a href="../" aria-current="page">Artículos</a>
+        <a class="button button-small button-outline nav-demo" href="../../#demo">Probar la demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="articles-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../../">Inicio</a><span aria-hidden="true">/</span><a href="../">Artículos</a></nav>
+      <article class="article" id="inicio">
+        <span class="eyebrow">Guía práctica · Ejecución</span>
+        <h1 class="article-title">Execution Alpha: cómo investigar la mejor forma de entrar al mercado</h1>
+        <p class="article-meta">Publicado el <time datetime="2026-12-03">3 de diciembre de 2026</time> <span class="reading-time">· 10 min de lectura</span></p>
+        <div class="article-body">
+          <p class="lead">Dos personas pueden operar exactamente el mismo sistema y obtener resultados distintos solo por cómo entran: una compra a mercado en cuanto salta la señal, otra deja una orden límite un poco más abajo y otra espera a que el precio confirme con una orden stop. La diferencia de resultado que se debe solo a la forma de entrar es el <em>execution alpha</em>. Y, como cualquier ventaja, se investiga y se mide: no se supone.</p>
+          <p>En esta guía aplicamos el método con datos reales sobre la serie continua diaria del futuro del S&amp;P 500, de 2000 a 2026, con el motor de QuantPower Builder. Usamos dos sistemas: uno muy conocido, la <strong>ruptura del canal de Donchian</strong> de 20 velas que popularizaron las Tortugas, y otro menos conocido, el <strong>canal MIDAS</strong>, que compra cuando el precio toca un VWAP anclado al último mínimo. Los dos operan solo largos, con un stop de 2 ATR y sus parámetros por defecto.</p>
+
+          <h2 id="que-es">1. Qué es el execution alpha</h2>
+          <p>Para medirlo hace falta una <strong>referencia</strong>. La nuestra es la entrada más simple: comprar a mercado en la apertura de la vela siguiente a la señal, pagando el deslizamiento. Cualquier otra forma de entrar se compara con ella sobre las mismas señales y con la misma salida. La diferencia tiene dos componentes que tiran en sentidos opuestos:</p>
+          <ul>
+            <li><strong>Precio.</strong> Una orden límite compra más barato; una orden stop, más caro. Es la parte visible.</li>
+            <li><strong>Qué operaciones te llevas.</strong> La límite solo se llena si el precio vuelve, y la stop solo si sigue avanzando. Cambian las operaciones que acabas haciendo, y esa parte casi nunca se ve en una sola operación.</li>
+          </ul>
+          <aside class="callout"><strong>Alpha por señal = (R total con la entrada nueva − R total a mercado) / operaciones de la referencia.</strong><br>Medimos en R, lo que se arriesga hasta el stop, para que el resultado no dependa del tamaño de la cuenta. Un alpha de +0,05 R por señal son cinco centésimas de lo que arriesgas, ganadas solo por entrar mejor.</aside>
+
+          <h2 id="metodo">2. El método en seis pasos</h2>
+          <ol>
+            <li><strong>Fija la señal y la salida.</strong> Solo cambia la entrada. Si cambias dos cosas a la vez, no sabrás cuál explica la diferencia.</li>
+            <li><strong>Define la referencia.</strong> A mercado en la apertura siguiente, con su deslizamiento y su comisión.</li>
+            <li><strong>Elige una rejilla pequeña de alternativas.</strong> Aquí: límites a 0,25, 0,5 y 1 ATR por debajo del cierre de la señal, válidas 1 o 3 velas, y una orden stop en el máximo de la vela de señal, válida 1 vela.</li>
+            <li><strong>Mide el sistema completo</strong> (operaciones, acierto, R medio, factor de beneficio) <strong>y cada señal por separado</strong>: si se llenó, a qué precio y qué pasó después.</li>
+            <li><strong>Mira las señales que no se llenan.</strong> Lo que habrían ganado es el coste oculto de esperar un precio mejor.</li>
+            <li><strong>Separa dentro y fuera de muestra.</strong> Elegimos con el 70 % inicial (IS, hasta 2018) y comprobamos en el 30 % final (OOS). Un alpha que solo aparece en una mitad no es fiable.</li>
+          </ol>
+          <p>Los costes cuentan: aquí la entrada a mercado y la stop pagan un 0,03 % de comisión más un 0,05 % de deslizamiento, y la límite paga la comisión sin deslizamiento porque se llena a su precio.</p>
+
+          <h2 id="donchian">3. Sistema conocido: la ruptura de Donchian</h2>
+          <p>A mercado, el sistema hace 109 operaciones con un 43,1 % de acierto, +0,25 R de media y un factor de beneficio de 1,59. Esto es lo que pasa al cambiar solo la entrada:</p>
+          <div class="table-wrap" role="region" aria-label="Resultados por tipo de entrada: Breakout de canal (Donchian)" tabindex="0"><table><thead><tr><th>Entrada</th><th>Operaciones</th><th>Acierto</th><th>R medio</th><th>Factor de beneficio</th><th>R total</th><th>Alpha por señal (R)</th><th>IS</th><th>OOS</th></tr></thead><tbody><tr><td>A mercado (referencia)</td><td>109</td><td>43,1 %</td><td>+0,250</td><td>1,59</td><td>+27,2</td><td>0,000</td><td>0,000</td><td>0,000</td></tr><tr><td>Límite a 0,25 ATR · 1 vela</td><td>104</td><td>42,3 %</td><td>+0,227</td><td>1,50</td><td>+23,6</td><td>−0,033</td><td>−0,050</td><td>+0,003</td></tr><tr><td>Límite a 0,25 ATR · 3 velas</td><td>106</td><td>42,5 %</td><td>+0,233</td><td>1,51</td><td>+24,7</td><td>−0,023</td><td>−0,031</td><td>−0,006</td></tr><tr><td>Límite a 0,5 ATR · 1 vela</td><td>86</td><td>40,7 %</td><td>+0,288</td><td>1,65</td><td>+24,8</td><td>−0,023</td><td>−0,014</td><td>−0,039</td></tr><tr><td>Límite a 0,5 ATR · 3 velas</td><td>95</td><td>45,3 %</td><td>+0,317</td><td>1,76</td><td>+30,1</td><td><strong>+0,026</strong></td><td>+0,039</td><td>+0,001</td></tr><tr><td>Límite a 1 ATR · 1 vela</td><td>49</td><td>32,7 %</td><td>+0,113</td><td>1,18</td><td>+5,5</td><td>−0,199</td><td>−0,192</td><td>−0,212</td></tr><tr><td>Límite a 1 ATR · 3 velas</td><td>82</td><td>39,0 %</td><td>+0,202</td><td>1,46</td><td>+16,6</td><td>−0,098</td><td>−0,166</td><td>+0,046</td></tr><tr><td>Stop en el máximo · 1 vela</td><td>101</td><td>41,6 %</td><td>+0,191</td><td>1,41</td><td>+19,3</td><td>−0,073</td><td>−0,071</td><td>−0,077</td></tr></tbody></table></div>
+          <p>Ninguna alternativa mejora a mercado de forma fiable. La límite a 0,5 ATR durante 3 velas sube el R medio a +0,32 y el factor de beneficio a 1,76, pero su alpha es de solo +0,026 R por señal y en el tramo fuera de muestra se queda en +0,001. La límite a 1 ATR válida 1 vela solo se llena en 49 operaciones y pierde 0,20 R por señal. La stop de confirmación cuesta 0,073 R por señal: en una ruptura, pedir más confirmación es pagar más caro algo que ya estaba confirmado.</p>
+
+          <h2 id="midas">4. Sistema menos conocido: el canal MIDAS</h2>
+          <p>A mercado hace 216 operaciones con un 56,5 % de acierto, pero su ventaja es fina: +0,045 R de media y un factor de beneficio de 1,13. Aquí la entrada sí importa:</p>
+          <div class="table-wrap" role="region" aria-label="Resultados por tipo de entrada: Canal MIDAS" tabindex="0"><table><thead><tr><th>Entrada</th><th>Operaciones</th><th>Acierto</th><th>R medio</th><th>Factor de beneficio</th><th>R total</th><th>Alpha por señal (R)</th><th>IS</th><th>OOS</th></tr></thead><tbody><tr><td>A mercado (referencia)</td><td>216</td><td>56,5 %</td><td>+0,045</td><td>1,13</td><td>+9,6</td><td>0,000</td><td>0,000</td><td>0,000</td></tr><tr><td>Límite a 0,25 ATR · 1 vela</td><td>154</td><td>53,9 %</td><td>+0,078</td><td>1,20</td><td>+12,1</td><td><strong>+0,011</strong></td><td>+0,043</td><td>−0,030</td></tr><tr><td>Límite a 0,25 ATR · 3 velas</td><td>170</td><td>55,9 %</td><td>+0,116</td><td>1,34</td><td>+19,7</td><td><strong>+0,046</strong></td><td>+0,074</td><td>+0,010</td></tr><tr><td>Límite a 0,5 ATR · 1 vela</td><td>109</td><td>52,3 %</td><td>+0,115</td><td>1,30</td><td>+12,6</td><td><strong>+0,013</strong></td><td>+0,024</td><td>0,000</td></tr><tr><td>Límite a 0,5 ATR · 3 velas</td><td>131</td><td>55,0 %</td><td>+0,124</td><td>1,32</td><td>+16,2</td><td><strong>+0,030</strong></td><td>+0,113</td><td>−0,078</td></tr><tr><td>Límite a 1 ATR · 1 vela</td><td>59</td><td>59,3 %</td><td>+0,182</td><td>1,47</td><td>+10,8</td><td><strong>+0,005</strong></td><td>+0,034</td><td>−0,032</td></tr><tr><td>Límite a 1 ATR · 3 velas</td><td>89</td><td>53,9 %</td><td>+0,069</td><td>1,15</td><td>+6,1</td><td>−0,017</td><td>+0,039</td><td>−0,089</td></tr><tr><td>Stop en el máximo · 1 vela</td><td>169</td><td>55,6 %</td><td>−0,028</td><td>0,89</td><td>−4,8</td><td>−0,067</td><td>−0,073</td><td>−0,058</td></tr></tbody></table></div>
+          <p>La límite más cercana, a 0,25 ATR y válida 3 velas, se llena en 170 de las 216 operaciones, sube el R medio de +0,045 a +0,116 y el factor de beneficio de 1,13 a 1,34. Su alpha es de +0,046 R por señal y, a diferencia del resto, es positivo dentro (+0,074) y fuera de muestra (+0,010), aunque fuera es pequeño. Las límites más profundas ganan dentro de muestra y pierden fuera: el patrón típico de algo ajustado al pasado. La stop vuelve a ser la peor: convierte un sistema ganador en uno perdedor (factor de beneficio 0,89).</p>
+          <figure>
+            <svg viewBox="0 0 760 518" role="img" aria-label="Alpha por señal de cada tipo de entrada en Donchian y MIDAS">
+<text x="230" y="26" fill="#9aaec7" font-size="13" font-family="Segoe UI, Arial, sans-serif">Alpha por señal frente a la entrada a mercado, en R</text>
+<rect x="230" y="34" width="12" height="12" rx="2" fill="#4fc3f7"/><text x="248" y="44" fill="#c8d6e5" font-size="12" font-family="Segoe UI, Arial, sans-serif">Donchian</text>
+<rect x="330" y="34" width="12" height="12" rx="2" fill="#b38af6"/><text x="348" y="44" fill="#c8d6e5" font-size="12" font-family="Segoe UI, Arial, sans-serif">MIDAS</text>
+<text x="218" y="86" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">Límite a 0,25 ATR · 1 vela</text>
+<rect x="444.0" y="60" width="36.0" height="20" rx="3" fill="#4fc3f7" opacity="0.55"/>
+<text x="438.0" y="75" fill="#e6edf3" font-size="12" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">−0,033</text>
+<rect x="480.0" y="84" width="12.0" height="20" rx="3" fill="#b38af6" opacity="1"/>
+<text x="498.0" y="99" fill="#e6edf3" font-size="12" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">+0,011</text>
+<text x="218" y="146" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">Límite a 0,25 ATR · 3 velas</text>
+<rect x="454.9" y="120" width="25.1" height="20" rx="3" fill="#4fc3f7" opacity="0.55"/>
+<text x="448.9" y="135" fill="#e6edf3" font-size="12" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">−0,023</text>
+<rect x="480.0" y="144" width="50.3" height="20" rx="3" fill="#b38af6" opacity="1"/>
+<text x="536.3" y="159" fill="#e6edf3" font-size="12" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">+0,046</text>
+<text x="218" y="206" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">Límite a 0,5 ATR · 1 vela</text>
+<rect x="454.9" y="180" width="25.1" height="20" rx="3" fill="#4fc3f7" opacity="0.55"/>
+<text x="448.9" y="195" fill="#e6edf3" font-size="12" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">−0,023</text>
+<rect x="480.0" y="204" width="14.2" height="20" rx="3" fill="#b38af6" opacity="1"/>
+<text x="500.2" y="219" fill="#e6edf3" font-size="12" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">+0,013</text>
+<text x="218" y="266" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">Límite a 0,5 ATR · 3 velas</text>
+<rect x="480.0" y="240" width="28.4" height="20" rx="3" fill="#4fc3f7" opacity="1"/>
+<text x="514.4" y="255" fill="#e6edf3" font-size="12" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">+0,026</text>
+<rect x="480.0" y="264" width="32.8" height="20" rx="3" fill="#b38af6" opacity="1"/>
+<text x="518.8" y="279" fill="#e6edf3" font-size="12" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">+0,030</text>
+<text x="218" y="326" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">Límite a 1 ATR · 1 vela</text>
+<rect x="262.6" y="300" width="217.4" height="20" rx="3" fill="#4fc3f7" opacity="0.55"/>
+<text x="256.6" y="315" fill="#e6edf3" font-size="12" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">−0,199</text>
+<rect x="480.0" y="324" width="5.5" height="20" rx="3" fill="#b38af6" opacity="1"/>
+<text x="491.5" y="339" fill="#e6edf3" font-size="12" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">+0,005</text>
+<text x="218" y="386" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">Límite a 1 ATR · 3 velas</text>
+<rect x="372.9" y="360" width="107.1" height="20" rx="3" fill="#4fc3f7" opacity="0.55"/>
+<text x="366.9" y="375" fill="#e6edf3" font-size="12" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">−0,098</text>
+<rect x="461.4" y="384" width="18.6" height="20" rx="3" fill="#b38af6" opacity="0.55"/>
+<text x="455.4" y="399" fill="#e6edf3" font-size="12" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">−0,017</text>
+<text x="218" y="446" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">Stop en el máximo · 1 vela</text>
+<rect x="400.3" y="420" width="79.7" height="20" rx="3" fill="#4fc3f7" opacity="0.55"/>
+<text x="394.3" y="435" fill="#e6edf3" font-size="12" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">−0,073</text>
+<rect x="406.8" y="444" width="73.2" height="20" rx="3" fill="#b38af6" opacity="0.55"/>
+<text x="400.8" y="459" fill="#e6edf3" font-size="12" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">−0,067</text>
+<line x1="480.0" x2="480.0" y1="52" y2="488" stroke="#9aaec7" stroke-dasharray="4 4"/>
+<text x="480.0" y="506" fill="#9aaec7" font-size="12" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">0 = igual que a mercado</text>
+</svg>
+            <figcaption>Alpha por señal de cada entrada frente a la entrada a mercado, en R. Por encima de cero mejora a la referencia; por debajo, empeora.</figcaption>
+          </figure>
+          <p>Que una misma rejilla dé resultados opuestos en los dos sistemas es la lección principal. Un sistema que compra un retroceso hasta un nivel (MIDAS) tolera esperar un poco más de precio; uno que compra la fuerza de una ruptura (Donchian), casi nunca.</p>
+
+          <h2 id="seleccion-adversa">5. Las operaciones que no se llenan son las mejores</h2>
+          <p>Para ver por qué, estudiamos cada señal por separado, sin posiciones: 267 señales de Donchian y 122 de MIDAS. Medimos el precio que consigue cada entrada y el resultado 10 velas después, en ATR:</p>
+          <h3>Donchian</h3>
+          <div class="table-wrap" role="region" aria-label="Estudio por señal: Breakout de canal (Donchian)" tabindex="0"><table><thead><tr><th>Entrada</th><th>Señales llenadas</th><th>Precio frente a mercado (ATR)</th><th>Resultado de las llenadas</th><th>Resultado a mercado de las no llenadas</th><th>Resultado por señal</th></tr></thead><tbody><tr><td>A mercado (referencia)</td><td>100 %</td><td>—</td><td>+0,22</td><td>—</td><td>+0,22</td></tr><tr><td>Límite a 0,25 ATR · 1 vela</td><td>54 %</td><td>+0,29</td><td>+0,39</td><td>+0,35 (67 % positivas)</td><td>+0,21</td></tr><tr><td>Límite a 0,25 ATR · 3 velas</td><td>73 %</td><td>+0,29</td><td>+0,34</td><td>+0,69 (80 % positivas)</td><td>+0,24</td></tr><tr><td>Límite a 0,5 ATR · 1 vela</td><td>22 %</td><td>+0,53</td><td>+0,26</td><td>+0,35 (65 % positivas)</td><td>+0,06</td></tr><tr><td>Límite a 0,5 ATR · 3 velas</td><td>49 %</td><td>+0,54</td><td>+0,21</td><td>+0,74 (76 % positivas)</td><td>+0,10</td></tr><tr><td>Límite a 1 ATR · 1 vela</td><td>7 %</td><td>+1,02</td><td>+0,11</td><td>+0,30 (64 % positivas)</td><td>+0,01</td></tr><tr><td>Límite a 1 ATR · 3 velas</td><td>26 %</td><td>+1,03</td><td>+0,18</td><td>+0,59 (72 % positivas)</td><td>+0,05</td></tr><tr><td>Stop en el máximo · 1 vela</td><td>62 %</td><td>−0,18</td><td>+0,02</td><td>+0,25 (62 % positivas)</td><td>+0,01</td></tr></tbody></table></div>
+          <h3>MIDAS</h3>
+          <div class="table-wrap" role="region" aria-label="Estudio por señal: Canal MIDAS" tabindex="0"><table><thead><tr><th>Entrada</th><th>Señales llenadas</th><th>Precio frente a mercado (ATR)</th><th>Resultado de las llenadas</th><th>Resultado a mercado de las no llenadas</th><th>Resultado por señal</th></tr></thead><tbody><tr><td>A mercado (referencia)</td><td>100 %</td><td>—</td><td>+0,51</td><td>—</td><td>+0,51</td></tr><tr><td>Límite a 0,25 ATR · 1 vela</td><td>70 %</td><td>+0,28</td><td>+0,66</td><td>+0,82 (70 % positivas)</td><td>+0,46</td></tr><tr><td>Límite a 0,25 ATR · 3 velas</td><td>84 %</td><td>+0,29</td><td>+0,69</td><td>+1,12 (74 % positivas)</td><td>+0,58</td></tr><tr><td>Límite a 0,5 ATR · 1 vela</td><td>43 %</td><td>+0,51</td><td>+0,82</td><td>+0,67 (72 % positivas)</td><td>+0,36</td></tr><tr><td>Límite a 0,5 ATR · 3 velas</td><td>68 %</td><td>+0,53</td><td>+0,69</td><td>+1,27 (87 % positivas)</td><td>+0,47</td></tr><tr><td>Límite a 1 ATR · 1 vela</td><td>16 %</td><td>+0,98</td><td>+0,55</td><td>+0,69 (71 % positivas)</td><td>+0,09</td></tr><tr><td>Límite a 1 ATR · 3 velas</td><td>35 %</td><td>+1,02</td><td>+0,32</td><td>+1,17 (78 % positivas)</td><td>+0,11</td></tr><tr><td>Stop en el máximo · 1 vela</td><td>43 %</td><td>−0,26</td><td>+0,54</td><td>+0,30 (61 % positivas)</td><td>+0,23</td></tr></tbody></table></div>
+          <p>La límite siempre consigue mejor precio: a 0,5 ATR, compra de media 0,54 ATR más barato que a mercado. Pero las señales que no se llenan son las que se van sin volver, y esas son las mejores. En Donchian, las que la límite a 0,5 ATR durante 3 velas deja escapar habrían ganado +0,74 ATR a mercado, y el 76 % habrían sido positivas, frente a +0,22 ATR de media de todas las señales. Es la <strong>selección adversa</strong>: el mercado te da tu precio sobre todo cuando la idea iba a salir peor.</p>
+          <p>En MIDAS pasa lo mismo, pero la límite a 0,25 ATR se llena en el 84 % de las señales. Pierde pocas y la mejora de precio compensa: +0,58 ATR por señal frente a +0,51 a mercado. Ese equilibrio entre el precio que ganas y las operaciones que pierdes es exactamente lo que hay que medir.</p>
+
+          <h2 id="eficiencia">6. Calidad de la entrada: la eficiencia de Sweeney</h2>
+          <p>Una forma rápida de saber si tu entrada es buena es la <strong>eficiencia de entrada</strong> de John Sweeney: de todo el recorrido de la operación, qué parte fue a favor y qué parte en contra. Si compras justo en el mínimo, es del 100 %; si compras en el máximo, del 0 %. En estos datos, la eficiencia media de Donchian a mercado es del 60,2 %, y de MIDAS, del 52,2 %. La límite de 0,25 ATR la sube en MIDAS al 59,1 % y la stop la baja al 44,5 %.</p>
+          <p>Una eficiencia baja no siempre es mala: los sistemas de ruptura compran fuerza a propósito. Lo que delata un problema es una eficiencia baja en un sistema que debería comprar retrocesos.</p>
+
+          <h2 id="app">7. Cómo hacerlo en QuantPower Builder</h2>
+          <ol>
+            <li>Ejecuta el sistema en <strong>Backtester</strong> con la entrada a mercado: es tu referencia.</li>
+            <li>En <strong>Resultados</strong>, revisa la sección <strong>«Eficiencia de ejecución»</strong> y la columna <strong>«Ent. Ef %»</strong> de la tabla de operaciones, que da la eficiencia de Sweeney de cada entrada.</li>
+            <li>En el panel <strong>MFE/MAE</strong> («Eficiencia MFE/MAE» y «Diagnóstico de stop por MAE») verás cuánto se mueve en contra el precio tras entrar. Si casi todas las ganadoras pasan por una excursión adversa parecida, hay margen para una orden límite.</li>
+            <li>Antes de afinar la entrada, comprueba con <strong>Análisis avanzado → «Falsar la señal»</strong> que la señal tiene ventaja. Afinar la ejecución de una señal sin ventaja solo optimiza ruido.</li>
+          </ol>
+          <p>La comparación de tipos de orden de esta guía está hecha con el motor de la aplicación. Hoy el Backtester entra a mercado; las órdenes límite y stop, y la plantilla del canal MIDAS, llegan en próximas versiones. QuantPower Builder es gratuito actualmente.</p>
+
+          <h2 id="checklist">8. Lista de comprobación</h2>
+          <ul>
+            <li>Una sola variable cambia: la entrada.</li>
+            <li>La referencia paga costes reales y las límites solo se llenan si el precio toca su nivel.</li>
+            <li>Mides el alpha por señal, no solo el R medio de las operaciones que se llenan.</li>
+            <li>Miras qué habrían hecho las señales que no se llenan.</li>
+            <li>El alpha aparece dentro y fuera de muestra, y su tamaño compensa la complejidad.</li>
+            <li>La rejilla es pequeña: probar cien variantes de entrada garantiza encontrar una que funcionó por azar.</li>
+          </ul>
+          <p class="note">Las cifras proceden de backtests de las plantillas «Breakout de canal (Donchian)» y «Canal MIDAS» (solo largos, stop de 2 ATR, parámetros por defecto) sobre la serie continua diaria del futuro del S&amp;P 500, de 2000 a 2026, con comisión del 0,03 % y deslizamiento del 0,05 % en las entradas a mercado y stop. El estudio por señal descarta las señales a menos de 5 velas de la anterior. Son ejemplos con fines divulgativos: los resultados pasados no garantizan resultados futuros y este artículo no constituye una recomendación de inversión.</p>
+        </div>
+        <div class="article-end">
+          <a class="button button-quiet" href="../">← Todos los artículos</a>
+          <a class="button button-outline" href="../../#demo">Probar la demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="48" height="48" loading="lazy" alt="Logo de QuantPower Systems"><span><strong>QuantPower<span class="brand-light"> Systems</span></strong><small>Construyendo herramientas para investigar.</small></span></a><nav aria-label="Navegación del pie"><a href="../../#analizador">Analizador</a><a href="../../#constructor">Constructor</a><a href="../../#backtesting">Backtesting</a><a href="../">Artículos</a><a href="../../#demo">Demo</a><a href="mailto:info@quantpowerbuilder.com">Contacto</a><a href="https://github.com/ev1lmach1ne/quantpower-builder-demo" target="_blank" rel="noopener noreferrer">Proyecto web <svg class="icon"><use href="#i-external"/></svg></a></nav></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> QuantPower Systems</span><span>QuantPower Builder · Portfolio de producto</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body>
+</html>
