@@ -1,0 +1,74 @@
+{
+  "articulos": [
+    {
+      "slug": "como-investigar-la-mejor-entrada-execution-alpha",
+      "fecha": "2026-12-03",
+      "titulo": "Execution Alpha: cómo investigar la mejor forma de entrar al mercado",
+      "resumen": "La misma señal con distintas entradas: qué gana una orden límite, qué cuesta una orden stop y qué operaciones te pierdes, con datos reales de Donchian y MIDAS.",
+      "url": "https://quantpowerbuilder.com/articulos/como-investigar-la-mejor-entrada-execution-alpha/"
+    },
+    {
+      "slug": "como-calcular-el-tamano-de-cada-operacion-con-kelly",
+      "fecha": "2026-11-27",
+      "titulo": "Cómo usar el criterio de Kelly para calcular el tamaño de cada operación",
+      "resumen": "De la fracción de Kelly al número de acciones o contratos de cada operación, con el stop de cada una, el efecto del tamaño de la cuenta y una calculadora.",
+      "url": "https://quantpowerbuilder.com/articulos/como-calcular-el-tamano-de-cada-operacion-con-kelly/"
+    },
+    {
+      "slug": "soluciones-cartera-sistemas-descorrelacionada",
+      "fecha": "2026-11-12",
+      "titulo": "Soluciones para una cartera de sistemas descorrelacionada",
+      "resumen": "Cómo detectar riesgos compartidos, medir correlaciones y construir una cartera que pueda resistir distintos regímenes de mercado.",
+      "url": "https://quantpowerbuilder.com/articulos/soluciones-cartera-sistemas-descorrelacionada/"
+    },
+    {
+      "slug": "como-encontrar-una-ventaja-y-validarla",
+      "fecha": "2026-11-01",
+      "titulo": "Cómo encontrar una ventaja y validarla",
+      "resumen": "De la primera anomalía a la prueba fuera de muestra: cómo encontrar una pauta repetible y comprobar si sobrevive a los costes y la ejecución.",
+      "url": "https://quantpowerbuilder.com/articulos/como-encontrar-una-ventaja-y-validarla/"
+    },
+    {
+      "slug": "alpha-decay-degradacion-ventaja",
+      "fecha": "2026-10-28",
+      "titulo": "Alpha Decay - Cómo se degrada una ventaja y cómo gestionarla",
+      "resumen": "Por qué una regla estática puede sobreajustarse a un régimen o diluir su ventaja, y cómo separar ejecución, detección de entorno y asignación de capital.",
+      "url": "https://quantpowerbuilder.com/articulos/alpha-decay-degradacion-ventaja/"
+    },
+    {
+      "slug": "l2-forward-testing-y-retencion-por-ventana",
+      "fecha": "2026-10-23",
+      "titulo": "Order flow sin terabytes - Forward testing en vivo y retención por ventana rodante",
+      "resumen": "Cómo guardan el order flow las grandes corporaciones, por qué el backtest L2 de horizonte largo no encaja en el retail y cómo sustituirlo por forward testing en vivo con retención por ventana rodante.",
+      "url": "https://quantpowerbuilder.com/articulos/l2-forward-testing-y-retencion-por-ventana/"
+    },
+    {
+      "slug": "niveles-de-datos-de-mercado-l1-l2-l3",
+      "fecha": "2026-10-21",
+      "titulo": "Level 1, Level 2 y Level 3 - Qué datos ofrece el mercado y de dónde salen",
+      "resumen": "Qué tipos de datos produce un mercado, qué contiene cada nivel del libro de órdenes (L1, L2 y L3) y dónde se obtiene cada uno: bolsas, consolidadores, proveedores de datos y brokers.",
+      "url": "https://quantpowerbuilder.com/articulos/niveles-de-datos-de-mercado-l1-l2-l3/"
+    },
+    {
+      "slug": "backtesting-mae-mfe-walk-forward-montecarlo",
+      "fecha": "2026-10-15",
+      "titulo": "Más allá del backtest - MAE, MFE, walk-forward y Montecarlo en la práctica",
+      "resumen": "Cómo usar la excursión máxima adversa y favorable, el walk-forward y el Montecarlo para validar un sistema de trading, con un ejemplo calculado paso a paso.",
+      "url": "https://quantpowerbuilder.com/articulos/backtesting-mae-mfe-walk-forward-montecarlo/"
+    },
+    {
+      "slug": "vortex-indicator-frente-al-dmi-de-wilder",
+      "fecha": "2026-10-11",
+      "titulo": "El Vortex Indicator a examen - ¿Mejora de verdad al DMI de Wilder?",
+      "resumen": "Fórmula, reglas, la polémica de los huecos y las pruebas publicadas del Vortex Indicator de 2010 contra el DMI de Wilder, y qué falta por medir.",
+      "url": "https://quantpowerbuilder.com/articulos/vortex-indicator-frente-al-dmi-de-wilder/"
+    },
+    {
+      "slug": "profundidad-de-mercado-l2-en-local",
+      "fecha": "2026-10-07",
+      "titulo": "Profundidad de mercado - La segunda capa del análisis cuantitativo y sus costes de infraestructura",
+      "resumen": "Qué datos genera el libro de órdenes, qué aporta a un motor de decisiones, cómo se ingiere y se almacena, y qué disco y hardware necesitas para hacerlo evento a evento.",
+      "url": "https://quantpowerbuilder.com/articulos/profundidad-de-mercado-l2-en-local/"
+    }
+  ]
+}

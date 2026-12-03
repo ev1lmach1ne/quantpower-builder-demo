@@ -45,6 +45,8 @@ jobs:
             git commit -m "docs: sync public demo release $VERSION"
             git push origin main
           fi
+      - name: Generar la lista de artículos para la newsletter
+        run: python deployment/generar_articulos_json.py
       - name: Subir el sitio estático
         uses: actions/upload-pages-artifact@v3
         with:

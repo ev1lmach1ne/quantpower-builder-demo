@@ -120,3 +120,26 @@
 .kelly-msg { margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: var(--text); }
 @media (max-width: 760px) { .kelly-fields, .kelly-out { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .kelly-fields, .kelly-out { grid-template-columns: 1fr; } .kelly-calc { padding: 16px; } }
+
+/* Newsletter (assets/js/newsletter.js) */
+.newsletter-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; margin-top: 64px; padding: 28px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(180deg, #16223acc, #111828cc); }
+.articles-main .article-list + .newsletter-box { max-width: 900px; }
+.newsletter-box .eyebrow { margin-bottom: 10px; }
+.newsletter-box h2 { margin: 0 0 10px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; color: var(--text-strong); }
+.newsletter-box p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text-muted); }
+.newsletter-row { display: flex; gap: 10px; }
+.newsletter-row input { flex: 1; min-width: 0; min-height: 50px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-deep); color: var(--text-strong); font: inherit; font-size: 15px; }
+.newsletter-row input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.newsletter-row .button:disabled { opacity: .6; cursor: progress; transform: none; }
+.newsletter-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); cursor: pointer; }
+.newsletter-consent input { margin-top: 3px; accent-color: var(--accent); flex: 0 0 auto; }
+.newsletter-consent a { color: var(--accent); }
+.newsletter-msg { min-height: 1.4em; margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
+.newsletter-msg.is-ok { color: var(--green); }
+.newsletter-msg.is-error { color: #ff8a7a; }
+@media (max-width: 760px) { .newsletter-box { grid-template-columns: 1fr; gap: 18px; padding: 20px; } }
+@media (max-width: 420px) { .newsletter-row { flex-direction: column; } .newsletter-row .button { width: 100%; } }
+.newsletter-page { max-width: 640px; }
+.newsletter-page h1 { margin: 10px 0 14px; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; color: var(--text-strong); }
+.newsletter-page .newsletter-msg { font-size: 16px; }
+.newsletter-page .button { margin-top: 22px; }
