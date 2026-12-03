@@ -10,7 +10,7 @@
     {
       "slug": "como-calcular-el-tamano-de-cada-operacion-con-kelly",
       "fecha": "2026-11-27",
-      "titulo": "Cómo usar el criterio de Kelly para calcular el tamaño de cada operación",
+      "titulo": "El criterio de Kelly, paso a paso: el tamaño justo para cada operación",
       "resumen": "De la fracción de Kelly al número de acciones o contratos de cada operación, con el stop de cada una, el efecto del tamaño de la cuenta y una calculadora.",
       "url": "https://quantpowerbuilder.com/articulos/como-calcular-el-tamano-de-cada-operacion-con-kelly/"
     },
@@ -24,7 +24,7 @@
     {
       "slug": "como-encontrar-una-ventaja-y-validarla",
       "fecha": "2026-11-01",
-      "titulo": "Cómo encontrar una ventaja y validarla",
+      "titulo": "Ventaja real o casualidad: de la primera anomalía a la prueba fuera de muestra",
       "resumen": "De la primera anomalía a la prueba fuera de muestra: cómo encontrar una pauta repetible y comprobar si sobrevive a los costes y la ejecución.",
       "url": "https://quantpowerbuilder.com/articulos/como-encontrar-una-ventaja-y-validarla/"
     },

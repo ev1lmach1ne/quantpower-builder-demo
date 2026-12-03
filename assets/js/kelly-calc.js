@@ -1,4 +1,4 @@
-// Calculadora del artículo «Cómo usar el criterio de Kelly para calcular el tamaño de cada operación»:
+// Calculadora del artículo «El criterio de Kelly, paso a paso: el tamaño justo para cada operación»:
 // unidades (acciones o contratos) para un capital, una distancia de stop, un
 // valor del punto por unidad y una fracción de Kelly.
 const usd = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
