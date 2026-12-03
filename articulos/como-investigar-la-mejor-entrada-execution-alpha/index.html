@@ -67,10 +67,12 @@
       <article class="article" id="inicio">
         <span class="eyebrow">Guía práctica · Ejecución</span>
         <h1 class="article-title">Execution Alpha: cómo investigar la mejor forma de entrar al mercado</h1>
-        <p class="article-meta">Publicado el <time datetime="2026-12-03">3 de diciembre de 2026</time> <span class="reading-time">· 10 min de lectura</span></p>
+        <p class="article-meta">Publicado el <time datetime="2026-12-03">3 de diciembre de 2026</time> <span class="reading-time">· 12 min de lectura</span></p>
         <div class="article-body">
           <p class="lead">Dos personas pueden operar exactamente el mismo sistema y obtener resultados distintos solo por cómo entran: una compra a mercado en cuanto salta la señal, otra deja una orden límite un poco más abajo y otra espera a que el precio confirme con una orden stop. La diferencia de resultado que se debe solo a la forma de entrar es el <em>execution alpha</em>. Y, como cualquier ventaja, se investiga y se mide: no se supone.</p>
           <p>En esta guía aplicamos el método con datos reales sobre la serie continua diaria del futuro del S&amp;P 500, de 2000 a 2026, con el motor de QuantPower Builder. Usamos dos sistemas: uno muy conocido, la <strong>ruptura del canal de Donchian</strong> de 20 velas que popularizaron las Tortugas, y otro menos conocido, el <strong>canal MIDAS</strong>, que compra cuando el precio toca un VWAP anclado al último mínimo. Los dos operan solo largos, con un stop de 2 ATR y sus parámetros por defecto.</p>
+
+          <aside class="callout"><strong>En pocas palabras.</strong> Tener una buena señal no basta: también importa cómo compras. Esperar a un precio un poco mejor puede ayudar en un sistema que compra caídas, pero hace que te pierdas operaciones, y a menudo las mejores. En nuestro ejemplo de un sistema que compra rupturas, comprar directamente fue lo mejor. La única forma de saberlo en tu sistema es medirlo, y esta guía explica cómo.</aside>
 
           <h2 id="que-es">1. Qué es el execution alpha</h2>
           <p>Para medirlo hace falta una <strong>referencia</strong>. La nuestra es la entrada más simple: comprar a mercado en la apertura de la vela siguiente a la señal, pagando el deslizamiento. Cualquier otra forma de entrar se compara con ella sobre las mismas señales y con la misma salida. La diferencia tiene dos componentes que tiran en sentidos opuestos:</p>
@@ -80,7 +82,79 @@
           </ul>
           <aside class="callout"><strong>Alpha por señal = (R total con la entrada nueva − R total a mercado) / operaciones de la referencia.</strong><br>Medimos en R, lo que se arriesga hasta el stop, para que el resultado no dependa del tamaño de la cuenta. Un alpha de +0,05 R por señal son cinco centésimas de lo que arriesgas, ganadas solo por entrar mejor.</aside>
 
-          <h2 id="metodo">2. El método en seis pasos</h2>
+          <h2 id="ordenes">2. Cómo funcionan estas órdenes, en sencillo</h2>
+          <p>Antes de ver los datos, cuatro conceptos que aparecen en todas las tablas:</p>
+          <ul>
+            <li><strong>ATR.</strong> Es lo que se mueve el precio en una vela normal: el recorrido medio de las últimas 14. En el S&amp;P 500 diario de septiembre de 2026 era de unos 71 puntos. Usarlo como medida hace que la orden se adapte sola a la volatilidad: en días agitados se aleja y en días tranquilos se acerca.</li>
+            <li><strong>Orden límite a 0,25 ATR.</strong> En vez de comprar ya, dejas una orden de compra un poco por debajo del cierre de la vela de señal: a una cuarta parte de lo que se mueve una vela normal. Con 0,5 ATR la dejas a media vela, y con 1 ATR, a una vela entera. Cuanto más lejos, mejor precio, pero menos veces llega el mercado a tocarla.</li>
+            <li><strong>Válida 1 o 3 velas.</strong> Es cuánto tiempo espera la orden. Con 1 vela, si el precio no baja hasta tu nivel en la sesión siguiente, la orden se cancela y no entras. Con 3 velas le das tres sesiones. Esperar más llena más órdenes, pero algunas se llenan cuando el precio ya se ha dado la vuelta.</li>
+            <li><strong>Orden stop en el máximo.</strong> Es lo contrario: solo compras si el precio supera el máximo de la vela de señal, como confirmación de que sigue subiendo. Compras más caro a cambio de esa confirmación.</li>
+          </ul>
+          <p>Un ejemplo real del canal MIDAS. El 10 de septiembre de 2026 salta una señal de compra con el cierre en 7.598,50 y un ATR de 70,9 puntos. La orden límite a 0,25 ATR queda en 7.598,50 − 0,25 × 70,9 = <strong>7.580,78</strong>. Las dos primeras sesiones el precio no baja tanto; en la tercera, sí, y la orden se llena. A mercado habrías comprado en la apertura siguiente, a 7.599,50: la límite te ahorra 18,72 puntos. Si la orden solo hubiera sido válida 1 vela, se habría cancelado y no habrías entrado.</p>
+          <figure>
+            <svg viewBox="0 0 760 360" role="img" aria-label="Ejemplo real: orden límite a 0,25 ATR válida 3 velas que se llena en la tercera vela">
+<rect x="250.0" y="30" width="300.0" height="270" fill="#f1c40f" opacity=".07"/>
+<text x="400.0" y="24" fill="#f1c40f" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">La orden espera 3 velas</text>
+<line x1="200.0" x2="200.0" y1="99.0" y2="246.6" stroke="#e74c3c" stroke-width="2"/>
+<rect x="186.0" y="135.1" width="28" height="87.8" fill="#e74c3c" rx="2"/>
+<text x="200.0" y="312" fill="#c8d6e5" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Señal</text>
+<text x="200.0" y="330" fill="#9aaec7" font-size="11" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">10/09</text>
+<line x1="300.0" x2="300.0" y1="67.4" y2="230.6" stroke="#2ecc71" stroke-width="2"/>
+<rect x="286.0" y="111.3" width="28" height="109.7" fill="#2ecc71" rx="2"/>
+<text x="300.0" y="312" fill="#c8d6e5" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Vela 1</text>
+<text x="300.0" y="330" fill="#9aaec7" font-size="11" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">11/09</text>
+<line x1="400.0" x2="400.0" y1="125.0" y2="231.5" stroke="#2ecc71" stroke-width="2"/>
+<rect x="386.0" y="174.4" width="28" height="28.8" fill="#2ecc71" rx="2"/>
+<text x="400.0" y="312" fill="#c8d6e5" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Vela 2</text>
+<text x="400.0" y="330" fill="#9aaec7" font-size="11" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">14/09</text>
+<line x1="500.0" x2="500.0" y1="159.3" y2="262.6" stroke="#e74c3c" stroke-width="2"/>
+<rect x="486.0" y="163.4" width="28" height="76.3" fill="#e74c3c" rx="2"/>
+<text x="500.0" y="312" fill="#c8d6e5" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Vela 3</text>
+<text x="500.0" y="330" fill="#9aaec7" font-size="11" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">15/09</text>
+<line x1="140" x2="560" y1="222.8" y2="222.8" stroke="#9aaec7" stroke-dasharray="3 4" stroke-width="1.6"/>
+<text x="568" y="226.8" fill="#9aaec7" font-size="13" font-family="Segoe UI, Arial, sans-serif">Cierre de la señal: 7.598,50</text>
+<line x1="140" x2="560" y1="255.2" y2="255.2" stroke="#4fc3f7" stroke-dasharray="6 4" stroke-width="1.6"/>
+<text x="568" y="259.2" fill="#4fc3f7" font-size="13" font-family="Segoe UI, Arial, sans-serif">Orden límite: 7.580,78</text>
+<text x="568" y="277.2" fill="#9aaec7" font-size="12" font-family="Segoe UI, Arial, sans-serif">cierre − 0,25 × ATR (70,9)</text>
+<circle cx="500.0" cy="255.2" r="7" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<text x="500.0" y="281.2" fill="#4fc3f7" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Se llena aquí</text>
+<text x="14" y="44" fill="#9aaec7" font-size="12" font-family="Segoe UI, Arial, sans-serif">S&amp;P 500 diario</text>
+</svg>
+            <figcaption>Señal del 10/09/2026 en el S&amp;P 500 diario. La orden límite espera tres velas y se llena en la tercera.</figcaption>
+          </figure>
+          <p>Y la otra cara. El 16 de septiembre salta otra señal con el cierre en 7.556,50; la límite queda en 7.537,91. El precio no vuelve a bajar hasta ahí en tres sesiones, así que no hay operación, y 7 sesiones después el S&amp;P 500 cotiza en 7.803,75: 246,25 puntos por encima de la compra a mercado. Es la operación que te pierdes por esperar.</p>
+          <figure>
+            <svg viewBox="0 0 760 360" role="img" aria-label="Ejemplo real: orden límite que no se llena porque el precio sube sin volver">
+<rect x="250.0" y="30" width="300.0" height="270" fill="#f1c40f" opacity=".07"/>
+<text x="400.0" y="24" fill="#f1c40f" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">La orden espera 3 velas</text>
+<line x1="200.0" x2="200.0" y1="196.4" y2="279.8" stroke="#e74c3c" stroke-width="2"/>
+<rect x="186.0" y="220.5" width="28" height="27.2" fill="#e74c3c" rx="2"/>
+<text x="200.0" y="312" fill="#c8d6e5" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Señal</text>
+<text x="200.0" y="330" fill="#9aaec7" font-size="11" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">16/09</text>
+<line x1="300.0" x2="300.0" y1="181.1" y2="251.1" stroke="#2ecc71" stroke-width="2"/>
+<rect x="286.0" y="191.0" width="28" height="56.0" fill="#2ecc71" rx="2"/>
+<text x="300.0" y="312" fill="#c8d6e5" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Vela 1</text>
+<text x="300.0" y="330" fill="#9aaec7" font-size="11" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">17/09</text>
+<line x1="400.0" x2="400.0" y1="170.4" y2="201.0" stroke="#2ecc71" stroke-width="2"/>
+<rect x="386.0" y="179.2" width="28" height="13.8" fill="#2ecc71" rx="2"/>
+<text x="400.0" y="312" fill="#c8d6e5" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Vela 2</text>
+<text x="400.0" y="330" fill="#9aaec7" font-size="11" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">18/09</text>
+<line x1="500.0" x2="500.0" y1="50.2" y2="140.9" stroke="#2ecc71" stroke-width="2"/>
+<rect x="486.0" y="59.5" width="28" height="75.7" fill="#2ecc71" rx="2"/>
+<text x="500.0" y="312" fill="#c8d6e5" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Vela 3</text>
+<text x="500.0" y="330" fill="#9aaec7" font-size="11" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">21/09</text>
+<line x1="140" x2="560" y1="247.7" y2="247.7" stroke="#9aaec7" stroke-dasharray="3 4" stroke-width="1.6"/>
+<text x="568" y="242.3" fill="#9aaec7" font-size="13" font-family="Segoe UI, Arial, sans-serif">Cierre de la señal: 7.556,50</text>
+<line x1="140" x2="560" y1="260.3" y2="260.3" stroke="#4fc3f7" stroke-dasharray="6 4" stroke-width="1.6"/>
+<text x="568" y="268.3" fill="#4fc3f7" font-size="13" font-family="Segoe UI, Arial, sans-serif">Orden límite: 7.537,91</text>
+<text x="568" y="286.3" fill="#9aaec7" font-size="12" font-family="Segoe UI, Arial, sans-serif">cierre − 0,25 × ATR (74,4)</text>
+<text x="400.0" y="282" fill="#e74c3c" font-size="13" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">No llega a tocarla: no hay operación</text>
+<text x="14" y="44" fill="#9aaec7" font-size="12" font-family="Segoe UI, Arial, sans-serif">S&amp;P 500 diario</text>
+</svg>
+            <figcaption>Señal del 16/09/2026. El precio no vuelve a la orden límite y la operación se pierde.</figcaption>
+          </figure>
+
+          <h2 id="metodo">3. El método en seis pasos</h2>
           <ol>
             <li><strong>Fija la señal y la salida.</strong> Solo cambia la entrada. Si cambias dos cosas a la vez, no sabrás cuál explica la diferencia.</li>
             <li><strong>Define la referencia.</strong> A mercado en la apertura siguiente, con su deslizamiento y su comisión.</li>
@@ -91,12 +165,12 @@
           </ol>
           <p>Los costes cuentan: aquí la entrada a mercado y la stop pagan un 0,03 % de comisión más un 0,05 % de deslizamiento, y la límite paga la comisión sin deslizamiento porque se llena a su precio.</p>
 
-          <h2 id="donchian">3. Sistema conocido: la ruptura de Donchian</h2>
+          <h2 id="donchian">4. Sistema conocido: la ruptura de Donchian</h2>
           <p>A mercado, el sistema hace 109 operaciones con un 43,1 % de acierto, +0,25 R de media y un factor de beneficio de 1,59. Esto es lo que pasa al cambiar solo la entrada:</p>
           <div class="table-wrap" role="region" aria-label="Resultados por tipo de entrada: Breakout de canal (Donchian)" tabindex="0"><table><thead><tr><th>Entrada</th><th>Operaciones</th><th>Acierto</th><th>R medio</th><th>Factor de beneficio</th><th>R total</th><th>Alpha por señal (R)</th><th>IS</th><th>OOS</th></tr></thead><tbody><tr><td>A mercado (referencia)</td><td>109</td><td>43,1 %</td><td>+0,250</td><td>1,59</td><td>+27,2</td><td>0,000</td><td>0,000</td><td>0,000</td></tr><tr><td>Límite a 0,25 ATR · 1 vela</td><td>104</td><td>42,3 %</td><td>+0,227</td><td>1,50</td><td>+23,6</td><td>−0,033</td><td>−0,050</td><td>+0,003</td></tr><tr><td>Límite a 0,25 ATR · 3 velas</td><td>106</td><td>42,5 %</td><td>+0,233</td><td>1,51</td><td>+24,7</td><td>−0,023</td><td>−0,031</td><td>−0,006</td></tr><tr><td>Límite a 0,5 ATR · 1 vela</td><td>86</td><td>40,7 %</td><td>+0,288</td><td>1,65</td><td>+24,8</td><td>−0,023</td><td>−0,014</td><td>−0,039</td></tr><tr><td>Límite a 0,5 ATR · 3 velas</td><td>95</td><td>45,3 %</td><td>+0,317</td><td>1,76</td><td>+30,1</td><td><strong>+0,026</strong></td><td>+0,039</td><td>+0,001</td></tr><tr><td>Límite a 1 ATR · 1 vela</td><td>49</td><td>32,7 %</td><td>+0,113</td><td>1,18</td><td>+5,5</td><td>−0,199</td><td>−0,192</td><td>−0,212</td></tr><tr><td>Límite a 1 ATR · 3 velas</td><td>82</td><td>39,0 %</td><td>+0,202</td><td>1,46</td><td>+16,6</td><td>−0,098</td><td>−0,166</td><td>+0,046</td></tr><tr><td>Stop en el máximo · 1 vela</td><td>101</td><td>41,6 %</td><td>+0,191</td><td>1,41</td><td>+19,3</td><td>−0,073</td><td>−0,071</td><td>−0,077</td></tr></tbody></table></div>
           <p>Ninguna alternativa mejora a mercado de forma fiable. La límite a 0,5 ATR durante 3 velas sube el R medio a +0,32 y el factor de beneficio a 1,76, pero su alpha es de solo +0,026 R por señal y en el tramo fuera de muestra se queda en +0,001. La límite a 1 ATR válida 1 vela solo se llena en 49 operaciones y pierde 0,20 R por señal. La stop de confirmación cuesta 0,073 R por señal: en una ruptura, pedir más confirmación es pagar más caro algo que ya estaba confirmado.</p>
 
-          <h2 id="midas">4. Sistema menos conocido: el canal MIDAS</h2>
+          <h2 id="midas">5. Sistema menos conocido: el canal MIDAS</h2>
           <p>A mercado hace 216 operaciones con un 56,5 % de acierto, pero su ventaja es fina: +0,045 R de media y un factor de beneficio de 1,13. Aquí la entrada sí importa:</p>
           <div class="table-wrap" role="region" aria-label="Resultados por tipo de entrada: Canal MIDAS" tabindex="0"><table><thead><tr><th>Entrada</th><th>Operaciones</th><th>Acierto</th><th>R medio</th><th>Factor de beneficio</th><th>R total</th><th>Alpha por señal (R)</th><th>IS</th><th>OOS</th></tr></thead><tbody><tr><td>A mercado (referencia)</td><td>216</td><td>56,5 %</td><td>+0,045</td><td>1,13</td><td>+9,6</td><td>0,000</td><td>0,000</td><td>0,000</td></tr><tr><td>Límite a 0,25 ATR · 1 vela</td><td>154</td><td>53,9 %</td><td>+0,078</td><td>1,20</td><td>+12,1</td><td><strong>+0,011</strong></td><td>+0,043</td><td>−0,030</td></tr><tr><td>Límite a 0,25 ATR · 3 velas</td><td>170</td><td>55,9 %</td><td>+0,116</td><td>1,34</td><td>+19,7</td><td><strong>+0,046</strong></td><td>+0,074</td><td>+0,010</td></tr><tr><td>Límite a 0,5 ATR · 1 vela</td><td>109</td><td>52,3 %</td><td>+0,115</td><td>1,30</td><td>+12,6</td><td><strong>+0,013</strong></td><td>+0,024</td><td>0,000</td></tr><tr><td>Límite a 0,5 ATR · 3 velas</td><td>131</td><td>55,0 %</td><td>+0,124</td><td>1,32</td><td>+16,2</td><td><strong>+0,030</strong></td><td>+0,113</td><td>−0,078</td></tr><tr><td>Límite a 1 ATR · 1 vela</td><td>59</td><td>59,3 %</td><td>+0,182</td><td>1,47</td><td>+10,8</td><td><strong>+0,005</strong></td><td>+0,034</td><td>−0,032</td></tr><tr><td>Límite a 1 ATR · 3 velas</td><td>89</td><td>53,9 %</td><td>+0,069</td><td>1,15</td><td>+6,1</td><td>−0,017</td><td>+0,039</td><td>−0,089</td></tr><tr><td>Stop en el máximo · 1 vela</td><td>169</td><td>55,6 %</td><td>−0,028</td><td>0,89</td><td>−4,8</td><td>−0,067</td><td>−0,073</td><td>−0,058</td></tr></tbody></table></div>
           <p>La límite más cercana, a 0,25 ATR y válida 3 velas, se llena en 170 de las 216 operaciones, sube el R medio de +0,045 a +0,116 y el factor de beneficio de 1,13 a 1,34. Su alpha es de +0,046 R por señal y, a diferencia del resto, es positivo dentro (+0,074) y fuera de muestra (+0,010), aunque fuera es pequeño. Las límites más profundas ganan dentro de muestra y pierden fuera: el patrón típico de algo ajustado al pasado. La stop vuelve a ser la peor: convierte un sistema ganador en uno perdedor (factor de beneficio 0,89).</p>
@@ -147,7 +221,7 @@
           </figure>
           <p>Que una misma rejilla dé resultados opuestos en los dos sistemas es la lección principal. Un sistema que compra un retroceso hasta un nivel (MIDAS) tolera esperar un poco más de precio; uno que compra la fuerza de una ruptura (Donchian), casi nunca.</p>
 
-          <h2 id="seleccion-adversa">5. Las operaciones que no se llenan son las mejores</h2>
+          <h2 id="seleccion-adversa">6. Las operaciones que no se llenan son las mejores</h2>
           <p>Para ver por qué, estudiamos cada señal por separado, sin posiciones: 267 señales de Donchian y 122 de MIDAS. Medimos el precio que consigue cada entrada y el resultado 10 velas después, en ATR:</p>
           <h3>Donchian</h3>
           <div class="table-wrap" role="region" aria-label="Estudio por señal: Breakout de canal (Donchian)" tabindex="0"><table><thead><tr><th>Entrada</th><th>Señales llenadas</th><th>Precio frente a mercado (ATR)</th><th>Resultado de las llenadas</th><th>Resultado a mercado de las no llenadas</th><th>Resultado por señal</th></tr></thead><tbody><tr><td>A mercado (referencia)</td><td>100 %</td><td>—</td><td>+0,22</td><td>—</td><td>+0,22</td></tr><tr><td>Límite a 0,25 ATR · 1 vela</td><td>54 %</td><td>+0,29</td><td>+0,39</td><td>+0,35 (67 % positivas)</td><td>+0,21</td></tr><tr><td>Límite a 0,25 ATR · 3 velas</td><td>73 %</td><td>+0,29</td><td>+0,34</td><td>+0,69 (80 % positivas)</td><td>+0,24</td></tr><tr><td>Límite a 0,5 ATR · 1 vela</td><td>22 %</td><td>+0,53</td><td>+0,26</td><td>+0,35 (65 % positivas)</td><td>+0,06</td></tr><tr><td>Límite a 0,5 ATR · 3 velas</td><td>49 %</td><td>+0,54</td><td>+0,21</td><td>+0,74 (76 % positivas)</td><td>+0,10</td></tr><tr><td>Límite a 1 ATR · 1 vela</td><td>7 %</td><td>+1,02</td><td>+0,11</td><td>+0,30 (64 % positivas)</td><td>+0,01</td></tr><tr><td>Límite a 1 ATR · 3 velas</td><td>26 %</td><td>+1,03</td><td>+0,18</td><td>+0,59 (72 % positivas)</td><td>+0,05</td></tr><tr><td>Stop en el máximo · 1 vela</td><td>62 %</td><td>−0,18</td><td>+0,02</td><td>+0,25 (62 % positivas)</td><td>+0,01</td></tr></tbody></table></div>
@@ -156,11 +230,11 @@
           <p>La límite siempre consigue mejor precio: a 0,5 ATR, compra de media 0,54 ATR más barato que a mercado. Pero las señales que no se llenan son las que se van sin volver, y esas son las mejores. En Donchian, las que la límite a 0,5 ATR durante 3 velas deja escapar habrían ganado +0,74 ATR a mercado, y el 76 % habrían sido positivas, frente a +0,22 ATR de media de todas las señales. Es la <strong>selección adversa</strong>: el mercado te da tu precio sobre todo cuando la idea iba a salir peor.</p>
           <p>En MIDAS pasa lo mismo, pero la límite a 0,25 ATR se llena en el 84 % de las señales. Pierde pocas y la mejora de precio compensa: +0,58 ATR por señal frente a +0,51 a mercado. Ese equilibrio entre el precio que ganas y las operaciones que pierdes es exactamente lo que hay que medir.</p>
 
-          <h2 id="eficiencia">6. Calidad de la entrada: la eficiencia de Sweeney</h2>
+          <h2 id="eficiencia">7. Calidad de la entrada: la eficiencia de Sweeney</h2>
           <p>Una forma rápida de saber si tu entrada es buena es la <strong>eficiencia de entrada</strong> de John Sweeney: de todo el recorrido de la operación, qué parte fue a favor y qué parte en contra. Si compras justo en el mínimo, es del 100 %; si compras en el máximo, del 0 %. En estos datos, la eficiencia media de Donchian a mercado es del 60,2 %, y de MIDAS, del 52,2 %. La límite de 0,25 ATR la sube en MIDAS al 59,1 % y la stop la baja al 44,5 %.</p>
           <p>Una eficiencia baja no siempre es mala: los sistemas de ruptura compran fuerza a propósito. Lo que delata un problema es una eficiencia baja en un sistema que debería comprar retrocesos.</p>
 
-          <h2 id="app">7. Cómo hacerlo en QuantPower Builder</h2>
+          <h2 id="app">8. Cómo hacerlo en QuantPower Builder</h2>
           <ol>
             <li>Ejecuta el sistema en <strong>Backtester</strong> con la entrada a mercado: es tu referencia.</li>
             <li>En <strong>Resultados</strong>, revisa la sección <strong>«Eficiencia de ejecución»</strong> y la columna <strong>«Ent. Ef %»</strong> de la tabla de operaciones, que da la eficiencia de Sweeney de cada entrada.</li>
@@ -169,7 +243,7 @@
           </ol>
           <p>La comparación de tipos de orden de esta guía está hecha con el motor de la aplicación. Hoy el Backtester entra a mercado; las órdenes límite y stop, y la plantilla del canal MIDAS, llegan en próximas versiones. QuantPower Builder es gratuito actualmente.</p>
 
-          <h2 id="checklist">8. Lista de comprobación</h2>
+          <h2 id="checklist">9. Lista de comprobación</h2>
           <ul>
             <li>Una sola variable cambia: la entrada.</li>
             <li>La referencia paga costes reales y las límites solo se llenan si el precio toca su nivel.</li>
