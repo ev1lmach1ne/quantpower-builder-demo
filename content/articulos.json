@@ -1,6 +1,13 @@
 {
   "articulos": [
     {
+      "slug": "relanzar-un-backtest-sin-sobreajuste",
+      "fecha": "2026-12-09",
+      "titulo": "Relanzar un backtest sin sobreajustar: cómo reajustar tus filtros paso a paso",
+      "resumen": "Qué hacer tras la primera lanzada: leer MAE y MFE, convertirlos en pocas hipótesis, probarlas una a una y abrir el fuera de muestra una sola vez. Con datos reales.",
+      "url": "https://quantpowerbuilder.com/articulos/relanzar-un-backtest-sin-sobreajuste/"
+    },
+    {
       "slug": "como-investigar-la-mejor-entrada-execution-alpha",
       "fecha": "2026-12-03",
       "titulo": "Execution Alpha: cómo investigar la mejor forma de entrar al mercado",
