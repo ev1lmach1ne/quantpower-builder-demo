@@ -145,6 +145,13 @@ if (searchInput && searchResults && helpScript?.src) {
 
   searchInput.addEventListener('input', () => render(searchInput.value));
   searchInput.addEventListener('search', () => render(searchInput.value));
+  searchInput.addEventListener('focus', () => {
+    if (searchInput.value.trim()) render(searchInput.value);
+  });
+  document.addEventListener('click', event => {
+    const container = searchInput.closest('.help-search');
+    if (container && !container.contains(event.target)) hideResults();
+  });
   searchInput.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       searchInput.value = '';

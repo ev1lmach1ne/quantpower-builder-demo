@@ -14,11 +14,6 @@
   <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../">Volver a la web →</a></div></header>
   <div class="container help-shell">
     <aside class="help-sidebar">
-      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
-        <label class="help-search-label" for="help-search-input">Buscar en la ayuda</label>
-        <input id="help-search-input" class="help-search-input" type="search" placeholder="Ej.: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-controls="help-search-results" aria-expanded="false">
-        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
-      </div>
       <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
       <a href="../">Inicio de la ayuda</a>
       <span class="help-group">Primeros pasos</span>
@@ -58,6 +53,14 @@
       <div class="help-doc-meta" data-help-meta="analizador" aria-label="Versión de la aplicación y fecha de redacción">
         <span><strong>Versión:</strong> <span data-software-version>v0.8.3</span></span>
         <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-12-10">10 de diciembre de 2026</time></span>
+      </div>
+      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
+        <div class="help-search-field">
+          <svg class="help-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4.3-4.3"></path></svg>
+          <input id="help-search-input" class="help-search-input" type="search" placeholder="Buscar en la ayuda: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-label="Buscar en la ayuda" aria-controls="help-search-results" aria-expanded="false">
+          <kbd class="help-search-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
       </div>
       <div class="help-note"><p><strong>Antes de interpretar nada:</strong> revisa el tamaño de la muestra y el periodo real. Por debajo de unas 500 velas, muchos tests estadísticos pierden potencia y sus veredictos se vuelven ruido.</p></div>
 
