@@ -890,3 +890,27 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
   .pasarela-controles { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .pasarela-slide { transition: none; } .pasarela-nuevo { animation: none; } }
+
+/* Gráfico interactivo de resultados */
+.tc { position: relative; padding: 4px 0 6px; }
+.tc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 0 8px; font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); }
+.tc-buttons { display: inline-flex; gap: 4px; }
+.tc-buttons button { min-width: 32px; min-height: 30px; padding: 0 9px; border: 1px solid var(--border); border-radius: 5px; background: #111c30; color: var(--text); font-size: 12px; }
+.tc-buttons button:hover { border-color: var(--accent); color: var(--accent); }
+.tc-kind { margin-left: auto; color: var(--accent); }
+.tc-stage { position: relative; }
+.tc-canvas { display: block; cursor: crosshair; touch-action: pan-y; border-radius: 6px; outline-offset: 2px; }
+.tc-canvas.tc-grabbing { cursor: grabbing; }
+.tc-overview { display: block; margin-top: 8px; cursor: ew-resize; touch-action: none; }
+.tc-tip { position: absolute; z-index: 2; pointer-events: none; display: flex; flex-direction: column; gap: 2px; min-width: 190px; max-width: 280px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; background: #0b1426ee; font-family: var(--font-mono); font-size: 10px; line-height: 1.5; color: var(--text); box-shadow: 0 6px 22px #0006; }
+.tc-tip b { color: var(--text-strong); font-weight: 600; }
+.tc-up { color: var(--green); }
+.tc-down { color: var(--red); }
+.tc-ev { margin-top: 3px; padding-top: 4px; border-top: 1px solid var(--border); color: var(--amber); }
+.tc-help { padding: 6px 0 0; font-size: 9px; color: var(--text-muted); }
+.inspection-note { margin: 0; padding: 10px 14px 14px; font-size: 10px; line-height: 1.6; color: var(--text-muted); background: var(--bg-deep); }
+#trades-body tr { cursor: pointer; }
+#trades-body tr:hover td { background: #4fc3f70d; }
+.table-scroll { max-height: 520px; overflow-y: auto; }
+.table-scroll thead th { position: sticky; top: 0; background: #0f1a2e; z-index: 1; }
+@media (max-width: 640px) { .tc-kind { margin-left: 0; width: 100%; } .tc-help { font-size: 8px; } }

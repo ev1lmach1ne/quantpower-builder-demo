@@ -1,15 +1,16 @@
 import { selectButtons, wireTabs } from "./ui.js";
+import { TradeChart } from "./trade-chart.js";
 
 const numbers = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const prices = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 const compact = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 4 });
 const times = new Intl.DateTimeFormat("es-ES", { timeZone: "UTC", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-const imageUrl = (asset) => new URL(`../images/${asset}`, import.meta.url).href;
 const defaultPeriods = { trend: 20, reversion: 20, momentum: 12, profile: 60 };
 
 function fillTrades(trades) {
   document.getElementById("trades-body").replaceChildren(...trades.map((trade) => {
     const row = document.createElement("tr");
+    row.dataset.trade = trade.number;
     const cells = [String(trade.number).padStart(2, "0"), `V${trade.signalIndex + 1}`, `V${trade.start + 1}`,
       prices.format(trade.entry), `V${trade.end + 1} · ${trade.exitPhase}`, prices.format(trade.exit),
       `${trade.pnl > 0 ? "+" : ""}${numbers.format(trade.pnl)} u.m.`, trade.reason];
@@ -26,7 +27,7 @@ function fillTrades(trades) {
 export async function initGallery() {
   const sampleButtons = [...document.querySelectorAll("[data-sample]")];
   const viewButtons = [...document.querySelectorAll("[data-result-view]")];
-  const image = document.getElementById("sample-image");
+  let chart;
   const inspection = document.getElementById("inspection-trade");
   const settings = Object.fromEntries(Object.entries(defaultPeriods).map(([id, period]) => [id, { period, risk: 1 }]));
   let data;
@@ -36,12 +37,12 @@ export async function initGallery() {
     risk: Number(document.getElementById("builder-risk").value) };
   let view = "chart";
   let sample;
+  const selectTrade = (number) => { inspection.value = String(number); inspect(true); };
 
   const moment = (index, close = false) => times.format(new Date(Date.parse(data.timestamps[index]) + (close ? 3600000 : 0))) + " UTC";
-  const inspect = () => {
+  const inspect = (focus = false) => {
     const trade = sample.trades.find((item) => item.number === Number(inspection.value));
     document.getElementById("inspection-detail").hidden = !trade;
-    document.querySelector(".inspection-figure").hidden = !trade;
     if (!trade) return;
     document.getElementById("inspection-signal").textContent = `Cierre de V${trade.signalIndex + 1}`;
     document.getElementById("inspection-signal-time").textContent = moment(trade.signalIndex, true);
@@ -76,9 +77,7 @@ export async function initGallery() {
       item.append(strong);
       return item;
     }));
-    document.getElementById("inspection-image").src = imageUrl(trade.detailImage);
-    document.getElementById("inspection-open").href = imageUrl(trade.detailImage);
-    document.getElementById("inspection-image").alt = `Operación ${trade.number}: señal en V${trade.signalIndex + 1}, entrada en V${trade.start + 1} y salida en V${trade.end + 1} por ${trade.reason}.`;
+    if (focus && chart && view === "chart") chart.focusTrade(trade.number);
   };
 
   const render = () => {
@@ -95,17 +94,11 @@ export async function initGallery() {
     document.getElementById("sample-parameters").textContent = `${selected === "profile" ? `Letra TPO ${sample.period} min · Sesión diaria` : `Periodo ${sample.period}`} · Riesgo ${compact.format(sample.risk)} % · Solo largos · H1 UTC`;
     document.getElementById("result-chart").hidden = view === "trades";
     document.getElementById("result-trades").hidden = view !== "trades";
-    const asset = view === "equity" ? sample.equityImage : sample.image;
-    image.src = imageUrl(asset);
-    image.setAttribute("height", view === "equity" ? "520" : "600");
-    image.alt = view === "equity" ? `Capital y drawdown del motor: ${sample.title}. Datos sintéticos.`
-      : `${selected === "profile" ? "Mapas de calor TPO diarios consecutivos, señales y ejecuciones" : "Señales y ejecuciones"} del motor: ${sample.description}`;
-    document.getElementById("chart-open").href = image.src;
+    if (!chart) chart = new TradeChart(document.getElementById("trade-chart"), { onTradeClick: (n) => selectTrade(n) });
+    chart.setSample({ times: data.timestamps, candles: data.candles, indicators: data.indicators[sample.indicators], sample, mode: view === "equity" ? "equity" : "chart" });
     document.getElementById("sample-caption").textContent = view === "equity"
-      ? "Curva marcada a mercado y drawdown producidos por el mismo backtest de la tabla. Capital inicial: 10.000 u.m."
-      : selected === "profile"
-        ? "Mapas de calor al cierre de cada sesión UTC. POC rojo y VAH/VAL grises; niveles anteriores punteados. Las señales usan el perfil anterior cerrado. S: señal · E: entrada al open siguiente · X: salida."
-        : "S: señal al cierre de t. E: entrada en la apertura de t+1. X: salida al precio de llenado del motor. Serie sintética descargable.";
+      ? `Curva marcada a mercado y drawdown del mismo backtest de la tabla (${sample.trades.length} operaciones). Capital inicial: 10.000 u.m.`
+      : `${sample.trades.length} operaciones sobre ${data.timestamps.length.toLocaleString("es-ES")} velas H1 sintéticas. S: señal al cierre de t · E: entrada en la apertura de t+1 · X: salida al precio de llenado del motor. Velas japonesas normales, no Heikin Ashi.`;
     for (const element of document.querySelectorAll("[data-metric]")) {
       const key = element.dataset.metric;
       const value = sample.metrics[key];
@@ -115,6 +108,7 @@ export async function initGallery() {
       element.title = key === "profitFactor" && sample.metrics.profitFactorInfinite ? "Sin operaciones perdedoras en esta muestra sintética." : "";
     }
     fillTrades(sample.trades);
+    for (const row of document.querySelectorAll("#trades-body tr")) row.onclick = () => selectTrade(row.dataset.trade);
     const previousTrade = inspection.value;
     inspection.replaceChildren(...sample.trades.map((trade) => {
       const option = document.createElement("option");
@@ -142,12 +136,12 @@ export async function initGallery() {
   });
   wireTabs(sampleButtons, (button) => { selected = button.dataset.sample; render(); });
   for (const button of viewButtons) button.addEventListener("click", () => { view = button.dataset.resultView; render(); });
-  inspection.addEventListener("change", inspect);
+  inspection.addEventListener("change", () => inspect(true));
   try {
     const response = await fetch(new URL("../../content/examples.json", import.meta.url), { signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error("Ejemplos no disponibles");
     const manifest = await response.json();
-    if (manifest.schemaVersion !== 2 || !Array.isArray(manifest.variants) || !Array.isArray(manifest.timestamps)) throw new Error("Ejemplos incompletos");
+    if (manifest.schemaVersion !== 3 || !Array.isArray(manifest.variants) || !Array.isArray(manifest.timestamps)) throw new Error("Ejemplos incompletos");
     data = manifest;
     render();
   } catch {
