@@ -51,3 +51,19 @@
   .pricing-periods button { flex: 1 1 40%; padding: 9px 4px; font-size: 11px; }
   .pricing-amount strong { font-size: 40px; }
 }
+
+/* Hoy es gratis: el precio previsto tachado y «Gratis · actualmente» al lado */
+.pricing-amount { align-items: center; gap: 6px 16px; }
+.pricing-was { display: inline-flex; align-items: baseline; gap: 6px; }
+.pricing-was s { position: relative; font-size: 26px; font-weight: 600; color: var(--text-muted); text-decoration: none; font-variant-numeric: tabular-nums; }
+.pricing-was s::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 2px; border-radius: 2px; background: #ff5c5c; transform: rotate(-8deg); }
+.pricing-was > span { font-size: 12px; color: var(--text-muted); text-decoration: line-through; text-decoration-color: #ff5c5c99; }
+.pricing-now { display: inline-flex; align-items: center; gap: 8px; }
+.pricing-amount .pricing-now strong { font-size: 44px; color: var(--green); text-shadow: 0 0 24px #2ecc7140; }
+.pricing-now em { padding: 3px 8px; border: 1px solid #2ecc7155; border-radius: 999px; background: #2ecc7114; color: var(--green); font-family: var(--font-mono); font-size: 10px; font-style: normal; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.pricing-amount.is-pending .pricing-was s { font-size: 18px; }
+.pricing-amount.is-pending .pricing-was s::after { display: none; }
+@media (max-width: 640px) {
+  .pricing-was s { font-size: 22px; }
+  .pricing-amount .pricing-now strong { font-size: 38px; }
+}
