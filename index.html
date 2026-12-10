@@ -28,9 +28,13 @@
   <link rel="stylesheet" href="./assets/css/site.css">
   <link rel="stylesheet" href="./assets/css/analyzer.css">
   <link rel="stylesheet" href="./assets/css/articles.css">
+  <link rel="stylesheet" href="./assets/css/precios.css">
+  <link rel="stylesheet" href="./assets/css/descargas.css">
   <link rel="preload" href="./assets/images/logo-corporativo.png" as="image" type="image/png">
   <link rel="preload" href="./assets/images/trend.svg" as="image" type="image/svg+xml">
   <script type="module" src="./assets/js/main.js"></script>
+  <script type="module" src="./assets/js/precios.js"></script>
+  <script type="module" src="./assets/js/descargas.js"></script>
   <title>QuantPower Builder — Analiza y construye tu ventaja.</title>
 </head>
 <body>
@@ -66,6 +70,7 @@
         <a href="#constructor">Constructor</a>
         <a href="#backtesting">Backtesting</a>
         <a href="#proyecto">Proyecto</a>
+        <a href="#precios">Tarifas</a>
         <a href="./articulos/">Artículos</a>
         <a href="./ayuda/">Ayuda</a>
         <a href="./soporte/">Soporte</a>
@@ -337,12 +342,34 @@ if ta.crossover(fast, slow) and confirm
       <div class="container project-layout"><div><span class="eyebrow">09 / QuantPower Systems</span><h2>Investigación, diseño<br>y desarrollo.<br><span class="text-accent">Un proyecto conectado.</span></h2></div><div class="project-copy"><span class="pill"><span class="status-dot"></span> PORTFOLIO · DESARROLLO ACTIVO</span><p>QuantPower Builder nace para hacer más accesible la construcción de sistemas de negociación con reglas avanzadas. Reúne preparación de datos, generación de señales, gestión y evaluación en una aplicación de escritorio.</p><p>Este portfolio muestra el producto, su enfoque de investigación y su evolución técnica. La aplicación permite explorar el trabajo realizado a medida que se publican nuevas versiones.</p><div class="tech-stack" aria-label="Tecnologías del software"><span>Python</span><span>PyQt6</span><span>NumPy</span><span>pandas</span><span>Numba</span><span>QuestDB</span></div></div></div>
     </section>
 
+    <section id="precios" class="section pricing-section">
+      <div class="container">
+        <div class="section-heading heading-centered"><span class="eyebrow">10 / Tarifas</span><h2>Hoy, gratis.<br><span class="text-accent">Próximamente, dos tarifas.</span></h2><p>Ahora puedes usar QuantPower sin pagar nada, solo con tu cuenta. Estos son los precios previstos para cuando empiece el modo de pago.</p></div>
+        <div class="pricing-free" role="note"><div class="pricing-free-copy"><span class="card-icon"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>Ahora mismo es gratis.</strong><p>Crea tu cuenta y usa el programa sin coste. Los precios de abajo se aplicarán próximamente.</p></div></div><span class="pill">ACCESO GRATUITO CON CUENTA</span></div>
+        <div class="pricing-periods" role="group" aria-label="Periodo de facturación"><button type="button" data-pricing-period="mensual" aria-pressed="true">Mensual</button><button type="button" data-pricing-period="trimestral" aria-pressed="false">Trimestral</button><button type="button" data-pricing-period="anual" aria-pressed="false">Anual</button><button type="button" data-pricing-period="lifetime" aria-pressed="false">Lifetime</button></div>
+        <div class="pricing-grid" aria-live="polite">
+          <article class="feature-card pricing-card" data-pricing-card="pro" data-price-mensual="20" data-price-trimestral="55" data-price-anual="200" data-price-lifetime="250"><div class="pricing-card-head"><div class="pricing-title"><span class="pricing-icons" aria-hidden="true"><img src="./assets/images/logo-corporativo.png" width="44" height="44" loading="lazy" alt=""></span><div><h3>Pro</h3><p class="pricing-product">Quant Power Builder</p></div></div><span class="pill">PRÓXIMAMENTE</span></div><p>Construye, analiza y pon a prueba tus sistemas de trading.</p><div class="pricing-amount"><strong data-pricing-value>20 $</strong><span data-pricing-suffix>/ mes</span></div><span class="pricing-equivalent" data-pricing-equivalent></span><ul><li><svg class="icon"><use href="#i-check"/></svg><span>Constructor visual de sistemas</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Analizador y motor de backtesting</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Optimización In-Sample y Out-of-Sample</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Comparador y exportación de código</span></li></ul><a class="button button-outline button-full" href="./cuenta/">Crear cuenta gratis <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+          <article class="feature-card pricing-card is-featured" data-pricing-card="ultra" data-price-mensual="30" data-price-trimestral="80" data-price-anual="300" data-price-lifetime="375"><div class="pricing-card-head"><div class="pricing-title"><span class="pricing-icons" aria-hidden="true"><img src="./assets/images/logo-corporativo.png" width="44" height="44" loading="lazy" alt=""><img src="./assets/images/logo-manager.png" width="44" height="44" loading="lazy" alt=""></span><div><h3>Ultra</h3><p class="pricing-product">Quant Power Builder + Quant Power Manager</p></div></div><span class="pill pill-purple">PRÓXIMAMENTE</span></div><p>Todo lo de Pro y Quant Power Manager, el software de dashboard para monitorizar tus sistemas en vivo.</p><div class="pricing-amount"><strong data-pricing-value>30 $</strong><span data-pricing-suffix>/ mes</span></div><span class="pricing-equivalent" data-pricing-equivalent></span><ul><li><svg class="icon"><use href="#i-check"/></svg><span><strong>Todo lo incluido en Pro</strong></span></li><li><svg class="icon"><use href="#i-check"/></svg><span><strong>Quant Power Manager:</strong> dashboard de monitorización de sistemas en modo sombra</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Cuentas y carteras de sistemas</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Estudio de viabilidad de cada sistema</span></li></ul><a class="button button-primary button-full" href="./cuenta/">Crear cuenta gratis <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+        </div>
+        <p class="pricing-note">Precios en dólares estadounidenses. Mientras el acceso sea gratuito no se cobra nada. Lifetime es un pago único.</p>
+      </div>
+    </section>
+
     <section id="demo" class="section demo-section">
       <div class="container">
         <div class="download-panel">
           <div class="download-copy"><span class="eyebrow"><svg class="icon"><use href="#i-download"/></svg> Aplicación de escritorio</span><h2>Explora la plataforma.<br><span class="text-accent">Construye tu primer sistema.</span></h2><p>Un paquete portable para conocer el constructor y recorrer el flujo de investigación. Descarga el ZIP, descomprímelo y abre la aplicación.</p><ul class="download-highlights"><li><svg class="icon"><use href="#i-check"/></svg> Windows de 64 bits</li><li><svg class="icon"><use href="#i-check"/></svg> Sin instalar Python</li><li><svg class="icon"><use href="#i-check"/></svg> Configuración local</li></ul><div id="release-highlights" class="release-highlights" hidden></div><a class="text-link" href="#instalacion">Cómo empezar <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           <div class="download-card">
             <div class="mini-panel-title"><span>ÚLTIMA VERSIÓN PUBLICADA</span><svg class="icon"><use href="#i-download"/></svg></div>
+            <div id="download-product" class="product-switch" role="group" aria-label="Programa que quieres descargar"><button type="button" data-product="builder" aria-pressed="true"><img src="./assets/images/logo-corporativo.png" width="24" height="24" loading="lazy" alt=""><span>Builder</span></button><button type="button" data-product="manager" aria-pressed="false" aria-controls="manager-download"><img src="./assets/images/logo-manager.png" width="24" height="24" loading="lazy" alt=""><span>Manager</span></button></div>
+            <div id="manager-download" class="manager-download" hidden>
+              <div class="release-status manager-status" id="manager-status" role="status" aria-live="polite">Demo de Quant Power Manager · Dashboard de monitorización de sistemas.</div>
+              <label class="release-version-picker" for="manager-version-select">Elige una versión<select id="manager-version-select" aria-describedby="manager-version-help"><option>Cargando versiones…</option></select></label><span id="manager-version-help" class="release-version-help">La última versión aparece seleccionada.</span>
+              <div class="release-platform"><span class="platform-icon" aria-hidden="true">⊞</span><div><strong>Windows x64</strong><span>Demo · Incluido en la tarifa Ultra</span></div></div>
+              <dl class="release-facts"><div><dt>Versión</dt><dd id="manager-version">—</dd></div><div><dt>Publicación</dt><dd id="manager-date">—</dd></div><div><dt>Estado</dt><dd id="manager-state">—</dd></div></dl>
+              <a id="manager-download-button" class="button button-full manager-button" aria-disabled="true" aria-describedby="manager-note"><svg class="icon"><use href="#i-clock"/></svg><span>Demo próximamente</span></a>
+              <p id="manager-note" class="download-note" role="status" aria-live="polite">La demo del Manager para Windows se publicará aquí.</p>
+            </div>
             <div class="release-status" id="release-status" role="status" aria-live="polite">v0.8.2 disponible · Descarga directa.</div>
             <label class="release-version-picker" for="release-version-select">Elige una versión<select id="release-version-select" aria-describedby="release-version-help"><option value="v0.8.2" selected>v0.8.2 · Última Versión</option></select></label><span id="release-version-help" class="release-version-help">La última versión publicada aparece seleccionada.</span>
             <div class="release-platform"><span class="platform-icon" aria-hidden="true">⊞</span><div><strong>Windows 64 bits (x64)</strong><span>Paquete portable · ZIP</span></div></div>

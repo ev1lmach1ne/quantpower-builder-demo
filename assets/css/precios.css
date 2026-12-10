@@ -1,0 +1,53 @@
+/* Panel de precios: acceso gratuito ahora y tarifas previstas (Pro y Ultra). */
+.pricing-section { border-top: 1px solid var(--border-soft); }
+.pricing-free { display: flex; align-items: center; justify-content: space-between; gap: 28px; max-width: 980px; margin: 0 auto 34px; padding: 22px 26px; border: 1px solid #2ecc7140; border-radius: 12px; background: #2ecc710a; }
+.pricing-free-copy { display: flex; align-items: center; gap: 18px; }
+.pricing-free-copy .card-icon { margin: 0; color: var(--green); border-color: #2ecc7140; background: #2ecc710d; }
+.pricing-free strong { display: block; color: var(--text-strong); font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+.pricing-free p { margin: 0; font-size: 13px; line-height: 1.7; }
+.pricing-free .pill { color: var(--green); border-color: #2ecc7140; background: #2ecc710d; }
+.pricing-periods { display: flex; justify-content: center; gap: 5px; width: fit-content; margin: 0 auto 30px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 8px; background: var(--bg-deep); }
+.pricing-periods button { background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 9px 16px; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+.pricing-periods button:hover { color: var(--accent); }
+.pricing-periods button[aria-pressed="true"] { background: #4fc3f70c; border-color: #4fc3f731; color: var(--accent); }
+.pricing-periods button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 980px; margin-inline: auto; }
+.pricing-card { display: flex; flex-direction: column; position: relative; }
+/* Ultra lleva el morado de Quant Power Manager (el tono de su futura página). */
+.pricing-card.is-featured { border-color: #b38af660; background: linear-gradient(180deg, #241f45 0%, var(--panel) 62%); }
+.pricing-card.is-featured .pricing-product { color: var(--purple); }
+.pricing-card.is-featured li .icon { color: var(--purple); }
+.pricing-card.is-featured .button-primary { background: var(--purple); color: #0d1424; box-shadow: 0 4px 18px #b38af614; }
+.pricing-card.is-featured .button-primary:hover { background: #c9abf9; }
+.pill-purple { color: var(--purple); background: #b38af60c; border-color: #b38af640; }
+.pricing-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.pricing-title { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.pricing-icons { display: flex; flex: 0 0 auto; }
+.pricing-icons img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px var(--panel); }
+.pricing-icons img + img { margin-left: -12px; }
+.pricing-card h3 { font-size: 26px; color: var(--text-strong); font-weight: 600; margin: 0 0 6px; }
+.pricing-card .pricing-product { margin: 0; font-size: 13px; color: var(--text-soft); }
+.pricing-amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 18px 0 4px; }
+.pricing-amount strong { font-size: 46px; line-height: 1.1; font-weight: 600; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+.pricing-amount span { font-size: 13px; color: var(--text-muted); }
+.pricing-equivalent { display: block; min-height: 22px; font-size: 12px; color: var(--text-muted); }
+.pricing-saving { display: inline-flex; align-items: center; min-height: 26px; margin-top: 8px; padding: 4px 10px; border: 1px solid #2ecc7140; border-radius: 6px; background: #2ecc710d; color: var(--green); font-size: 12px; font-weight: 600; line-height: 1.5; }
+.pricing-saving:empty { display: none; }
+.pricing-saving.is-hint { border-style: dashed; background: transparent; font-weight: 500; }
+.pricing-badge { display: inline-block; margin-left: 7px; padding: 1px 6px; border-radius: 4px; background: #2ecc711a; color: var(--green); font-family: var(--font-mono); font-size: 10px; font-weight: 600; }
+.pricing-amount.is-pending strong { font-size: 26px; color: var(--text-soft); }
+.pricing-card ul { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; align-content: start; gap: 11px; flex: 1; }
+.pricing-card li { display: flex; gap: 11px; font-size: 13px; line-height: 1.6; }
+.pricing-card li .icon { width: 17px; height: 17px; margin-top: 2px; color: var(--accent); }
+.pricing-card li strong { color: var(--text-strong); font-weight: 600; }
+.pricing-note { max-width: 980px; margin: 24px auto 0; text-align: center; font-size: 11px; line-height: 1.7; color: var(--text-muted); }
+@media (max-width: 760px) {
+  .pricing-free { flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; }
+  .pricing-free-copy { align-items: flex-start; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-title { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .pricing-periods { width: 100%; }
+  .pricing-periods { flex-wrap: wrap; }
+  .pricing-periods button { flex: 1 1 40%; padding: 9px 4px; font-size: 11px; }
+  .pricing-amount strong { font-size: 40px; }
+}

@@ -1,0 +1,69 @@
+/* Selector de programa en la zona de descargas: Quant Power Builder o Quant Power Manager. */
+.product-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 14px 0 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 9px; background: var(--panel); }
+.product-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; padding: 7px 10px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text-muted); font: 600 13px var(--font-sans); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.product-switch button img { width: 24px; height: 24px; border-radius: 50%; opacity: .7; transition: opacity .2s; }
+.product-switch button:hover { color: var(--text-strong); }
+.product-switch button[aria-pressed="true"] img { opacity: 1; }
+.product-switch button[data-product="builder"][aria-pressed="true"] { background: #4fc3f70f; border-color: #4fc3f740; color: var(--accent); }
+.product-switch button[data-product="manager"][aria-pressed="true"] { background: #b38af612; border-color: #b38af655; color: var(--purple); }
+.product-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* En modo Manager se ocultan las piezas del Builder; el último enlace (contacto) se mantiene. */
+.download-panel[data-product="manager"] .download-card > :not(.mini-panel-title, .product-switch, .manager-download, :last-child) { display: none; }
+.download-panel[data-product="manager"] #release-highlights { display: none; }
+.download-card { display: flex; flex-direction: column; }
+.download-card > :last-child { margin-top: auto; }
+
+.manager-status { background: #b38af60c; border-color: #b38af626; color: var(--text); }
+.release-highlights.manager-changes { border-color: #b38af640; background: #b38af60a; }
+.manager-button { background: var(--purple); color: #0d1424; }
+.manager-button:hover { background: #c9abf9; }
+.manager-button[aria-disabled="true"] { background: transparent; color: var(--purple); border-color: #b38af650; cursor: default; }
+.manager-button[aria-disabled="true"]:hover { transform: none; background: #b38af60a; }
+
+/* Transición de color: al pasar al Manager, todo el panel cambia del azul al morado.
+   --accent se registra como color para que pueda animarse; dentro del panel, los
+   iconos, enlaces, títulos y marcas que usan var(--accent) cambian con él. */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #4fc3f7; }
+@property --manager-mix { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.download-panel {
+  --manager-mix: 0%;
+  border-color: color-mix(in srgb, var(--accent) 21%, transparent);
+  background: radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 65%), var(--panel);
+  transition: --accent .7s var(--ease), --manager-mix .7s var(--ease);
+}
+.download-panel[data-product="manager"] { --accent: var(--purple); --manager-mix: 32%; }
+.download-panel .download-card { border-color: color-mix(in srgb, var(--purple) var(--manager-mix), var(--border)); }
+.download-panel.is-switching .release-highlights,
+.download-panel.is-switching .manager-download,
+.download-panel.is-switching .download-copy > * { animation: product-fade .45s var(--ease); }
+@keyframes product-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .download-panel { transition: none; }
+  .download-panel.is-switching .release-highlights, .download-panel.is-switching .manager-download, .download-panel.is-switching .download-copy > * { animation: none; }
+}
+
+/* Desplegable de versiones con estilo propio (desplegable.js). Usa var(--accent),
+   así que también pasa del azul al morado con el resto del panel. */
+.qp-select-native { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.qp-select { position: relative; }
+.qp-select-button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--panel-raised); color: var(--text-strong); font: 500 11px var(--font-mono); text-align: left; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.qp-select-button:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.qp-select-button:focus-visible, .qp-select.is-open .qp-select-button { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+.qp-select-button:disabled { opacity: .6; cursor: default; }
+.qp-select-value { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+.qp-select-chevron { width: 16px; height: 16px; color: var(--accent); transition: transform .25s var(--ease); }
+.qp-select.is-open .qp-select-chevron { transform: rotate(180deg); }
+.qp-select-list { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; right: 0; max-height: 264px; overflow-y: auto; margin: 0; padding: 5px; list-style: none; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: 9px; background: var(--bg-deep); box-shadow: 0 18px 40px #0009, 0 0 0 1px #0004; animation: qp-select-in .18s var(--ease); scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.qp-select-list:focus { outline: none; }
+@keyframes qp-select-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.qp-select-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 9px 10px; border-radius: 6px; color: var(--text); font: 500 11px var(--font-mono); cursor: pointer; }
+.qp-select-list li + li { margin-top: 2px; }
+.qp-select-list li.is-active { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text-strong); }
+.qp-select-list li[aria-selected="true"] { color: var(--accent); }
+.qp-select-list li[aria-selected="true"]::after { content: ""; width: 7px; height: 7px; margin-left: auto; border-radius: 50%; background: var(--accent); }
+.qp-select-main { font-weight: 600; }
+.qp-select-tag { padding: 1px 6px; border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); font-size: 9px; letter-spacing: .03em; }
+.qp-select-tag.is-latest { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.qp-select-tag.is-soon { border-color: #f1c40f44; color: var(--amber); }
+@media (prefers-reduced-motion: reduce) { .qp-select-list { animation: none; } .qp-select-chevron { transition: none; } }

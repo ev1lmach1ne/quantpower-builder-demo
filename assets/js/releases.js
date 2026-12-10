@@ -60,16 +60,28 @@ export function initDownloadFeedback() {
 
 let releaseHighlights = {};
 
-function renderHighlights(release, latest) {
+// Puntos «- **Título:** texto» de la nota de la Release, para versiones sin destacadas.
+function highlightsFromBody(body) {
+  const items = [];
+  for (const line of String(body || "").split(/\r?\n/)) {
+    const match = line.match(/^\s*[-*]\s+\*\*(.+?)\*\*:?\s*(.*)$/);
+    if (!match) continue;
+    items.push({ title: match[1].replace(/:$/, "").trim(), text: match[2].replace(/[*_`]/g, "").trim() });
+    if (items.length === 5) break;
+  }
+  return items;
+}
+
+function renderHighlights(release) {
   const box = document.getElementById("release-highlights");
   if (!box) return;
-  const curated = latest && Array.isArray(releaseHighlights[release.version]) ? releaseHighlights[release.version] : [];
-  const items = curated;
+  const curated = Array.isArray(releaseHighlights[release.version]) ? releaseHighlights[release.version] : [];
+  const items = curated.length ? curated : highlightsFromBody(release.body);
   box.replaceChildren();
   box.hidden = !items.length;
   if (!items.length) return;
   const title = document.createElement("strong");
-  title.textContent = "Novedades destacadas";
+  title.textContent = `Novedades de la ${release.version}`;
   const list = document.createElement("ul");
   for (const item of items) {
     const li = document.createElement("li");
@@ -84,7 +96,7 @@ function renderHighlights(release, latest) {
 
 function displayRelease(release, { snapshot = false, latest = false, total = 1 } = {}) {
   document.getElementById("release-version").textContent = release.version;
-  renderHighlights(release, latest);
+  renderHighlights(release);
   document.getElementById("release-size").textContent = release.size
     ? `${new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 }).format(release.size / 1048576)} MiB` : "ZIP pendiente";
   const reqSize = document.getElementById("req-download-size");

@@ -108,5 +108,56 @@
       }
     ]
   },
-  "discordInvite": "https://discord.gg/Q62jf5ErGm"
+  "discordInvite": "https://discord.gg/Q62jf5ErGm",
+  "manager": {
+    "product": "Quant Power Manager",
+    "releaseRepository": "",
+    "assetNames": [
+      "QuantPowerManager_Windows_x64.zip"
+    ],
+    "versions": [
+      {
+        "version": "v1.1",
+        "publishedAt": "2026-12-10",
+        "downloadUrl": "",
+        "changes": [
+          {
+            "title": "Biblioteca de sistemas al añadir",
+            "text": "«Añadir sistema» abre la biblioteca: resultados agrupados por activo, buscador, capital que necesita cada sistema y plataformas exportadas."
+          },
+          {
+            "title": "Varios sistemas a la vez",
+            "text": "Añade varios de golpe; los que tu cuenta no puede ejecutar se avisan en un solo mensaje."
+          }
+        ]
+      },
+      {
+        "version": "v1.0",
+        "publishedAt": "2026-12-10",
+        "downloadUrl": "",
+        "changes": [
+          {
+            "title": "Modo sombra",
+            "text": "Tus sistemas deciden vela a vela con el motor del Builder y se comparan con su backtest, sin enviar órdenes al bróker."
+          },
+          {
+            "title": "Servicio en segundo plano",
+            "text": "La monitorización sigue aunque cierres la ventana, con diario de eventos, avisos y errores."
+          },
+          {
+            "title": "Cuentas y carteras",
+            "text": "Cuentas de distintos brókers y mercados, grupos de sistemas y métricas de conjunto con correlación."
+          },
+          {
+            "title": "Viabilidad",
+            "text": "Cada sistema solo decide si su cuenta cubre su riesgo, su margen y su stop."
+          },
+          {
+            "title": "Dashboard",
+            "text": "El mismo aspecto, la misma cuenta y la misma licencia que el Builder."
+          }
+        ]
+      }
+    ]
+  }
 }
