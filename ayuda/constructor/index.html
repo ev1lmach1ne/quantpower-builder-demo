@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Construir un sistema en QuantPower Builder: plantillas, condiciones, riesgo, stop, filtros, salidas parciales, ayuda guiada y guardado.">
+  <link rel="canonical" href="https://quantpowerbuilder.com/ayuda/constructor/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/help.css">
+  <script src="../../assets/js/help.js" defer></script>
+  <title>Constructor — Ayuda de QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../">Volver a la web →</a></div></header>
+  <div class="container help-shell">
+    <aside class="help-sidebar">
+      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
+        <label class="help-search-label" for="help-search-input">Buscar en la ayuda</label>
+        <input id="help-search-input" class="help-search-input" type="search" placeholder="Ej.: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-controls="help-search-results" aria-expanded="false">
+        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
+      </div>
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse">
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../analizador/">Analizador</a>
+      <a href="../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="./" aria-current="page">Constructor</a>
+      <a href="../backtester/">Backtester</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../soporte/">Soporte</a>
+      <a href="../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
+    <main id="contenido" class="help-content">
+      <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../">Ayuda</a><span>/</span><span>Constructor</span></nav>
+      <span class="eyebrow">QUANTPOWER BUILDER / AYUDA</span>
+      <h1>Tu criterio.<br><span class="text-accent">Tus reglas.</span></h1>
+      <p class="lead">El Constructor convierte una idea en un sistema ejecutable: señal, condiciones, riesgo, filtros y salidas. Sin escribir código.</p>
+      <div class="help-doc-meta" data-help-meta="constructor" aria-label="Versión de la aplicación y fecha de redacción">
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.3</span></span>
+        <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-12-10">10 de diciembre de 2026</time></span>
+      </div>
+      <div class="help-path">Backtester → Constructor</div>
+      <div class="help-note"><p><strong>Un sistema puede tener varios setups.</strong> Cada setup es una plantilla de entrada y salida con su propio riesgo, stop, objetivo y filtros. El backtest los ejecuta juntos sobre el mismo activo.</p></div>
+
+      <h2 id="plantilla">1. Elige una plantilla</h2>
+      <p>Una plantilla es una señal de entrada <em>y</em> de salida ya probada contra el motor. En el editor, el selector <strong>Plantilla</strong> cambia la señal del setup actual sin duplicarlo. Las tarjetas explican qué hace y cuándo entra; sus parámetros son los clásicos del indicador.</p>
+      <p>El selector <strong>Sistema</strong>, situado arriba, carga sistemas completos: plantillas predeterminadas, sistemas guardados o favoritos. Cargar un sistema reemplaza los setups actuales; cambiar una plantilla solo afecta al setup seleccionado.</p>
+
+      <h2 id="senal">2. Define la señal y las condiciones</h2>
+      <p>La fila superior del editor es la señal de la plantilla: el cruce, la ruptura o el patrón que dispara la entrada. Sus celdas activas editan los parámetros; las bloqueadas están fijas a propósito para conservar la lógica de la plantilla.</p>
+      <ul>
+        <li><strong>+ Condición</strong> añade reglas que se exigen <em>además</em> de la señal (AND).</li>
+        <li><strong>Fila manual</strong> permite escribir una condición con los indicadores del catálogo.</li>
+        <li><strong>Cumplimiento</strong> decide si deben cumplirse todas las condiciones o basta una (AND/OR) cuando la interfaz lo permita.</li>
+        <li>Puedes definir condiciones para largos y cortos por separado; una condición extra no cierra una posición ya abierta.</li>
+      </ul>
+      <p>Las condiciones se combinan con la señal de la plantilla, no la sustituyen. Si una condición deja el setup sin operaciones, revisa el histórico y los parámetros antes de añadir más reglas.</p>
+
+      <h2 id="riesgo">3. Ajusta riesgo, stop y objetivo</h2>
+      <div class="help-table-wrap"><table><thead><tr><th>Control</th><th>Qué hace</th></tr></thead><tbody>
+        <tr><td><strong>Riesgo por operación</strong></td><td>Porcentaje del capital que arriesgas en cada entrada. Un 1 % es un punto de partida prudente; no es una recomendación de inversión.</td></tr>
+        <tr><td><strong>Stop × ATR</strong></td><td>Distancia inicial del stop medida en múltiplos del ATR de la vela. Más ATR da más margen y reduce el tamaño de la posición para mantener el riesgo.</td></tr>
+        <tr><td><strong>TP × R</strong></td><td>Objetivo en múltiplos del riesgo inicial. <code>0</code> significa sin objetivo fijo: la salida la decide la señal o la gestión.</td></tr>
+        <tr><td><strong>Break-even</strong></td><td>Mueve el stop al precio de entrada cuando la operación alcanza un beneficio determinado.</td></tr>
+        <tr><td><strong>Trailing</strong></td><td>Sigue al precio con una distancia basada en ATR u otra referencia para asegurar parte del recorrido.</td></tr>
+      </tbody></table></div>
+      <p>El resumen del setup muestra el flujo de entrada, salida y gestión, y avisa de lo que falta por completar. Si un campo obligatorio está vacío, el backtest no se ejecutará.</p>
+
+      <h2 id="entrada-salida">4. Configura entrada y salida</h2>
+      <p>La entrada puede ser <strong>a mercado</strong> o mediante una <strong>orden límite</strong> que espera a que el precio retroceda hasta un nivel. Los niveles disponibles incluyen una media móvil, las bandas de Bollinger, el perfil de volumen (PoC o nodos), el máximo o mínimo de la vela, Fibonacci o un descuento según la volatilidad.</p>
+      <ul>
+        <li><strong>Seguir o congelar:</strong> la orden puede actualizar el nivel vela a vela o quedarse fija en el precio del momento de la señal.</li>
+        <li><strong>Caducidad:</strong> la orden puede expirar tras un número de velas o cancelarse si el precio se aleja demasiado a favor.</li>
+        <li><strong>Salidas parciales:</strong> cierra un porcentaje de la posición al alcanzar +N R o una condición. La suma de etapas no puede superar el 100 %.</li>
+        <li><strong>Entrada por promedio:</strong> añade tramos de entrada en retroceso o en avance. Cada tramo consume una parte del riesgo total.</li>
+      </ul>
+      <p>Las órdenes límite pasivas no pagan slippage de mercado. Los stops y objetivos se ejecutan según las reglas y los costes configurados en <strong>Datos y ejecución</strong>.</p>
+
+      <h2 id="filtros">5. Filtra cuándo puede entrar</h2>
+      <p>Los filtros restringen <em>nuevas entradas</em> sin tocar la señal. Una posición abierta siempre puede cerrarse.</p>
+      <ul>
+        <li><strong>Régimen:</strong> solo en tendencia o solo en ciertas condiciones de volatilidad.</li>
+        <li><strong>Volatilidad:</strong> exige un percentil de ATR o descarta entradas en compresión extrema.</li>
+        <li><strong>Sesiones y días:</strong> limita la operativa a horarios o días concretos, con la zona horaria de la plaza.</li>
+        <li><strong>Reentrada:</strong> espera un número de velas desde la última señal admitida.</li>
+        <li><strong>Pausa por drawdown:</strong> bloquea el setup durante un tramo y reinicia su referencia al recuperarse.</li>
+      </ul>
+
+      <h2 id="guardar">6. Revisa, guarda y exporta</h2>
+      <ol>
+        <li>Comprueba el <strong>resumen visual</strong> y los avisos de piezas que faltan.</li>
+        <li>Pulsa <strong>Guardar…</strong>. El sistema se escribe en <code>Sistemas/&lt;nombre&gt;/sistema.json</code>.</li>
+        <li>Recupéralo desde <strong>Guardados</strong>, márcalo como <strong>Favorito</strong> o consúltalo en el historial de sistemas.</li>
+        <li>Cuando esté validado, exporta el código desde Resultados: TradingView (Pine Script), MetaTrader 5 (MQL5) o NinjaTrader (NinjaScript).</li>
+      </ol>
+      <p>La exportación muestra un informe de fidelidad: qué se traduce de forma exacta, qué se aproxima y qué se omite en cada plataforma. Revisa ese informe antes de operar con el código generado.</p>
+
+      <h2 id="ayuda-guiada">7. Usa la ayuda guiada</h2>
+      <p>El botón <strong>Ayuda guiada ?</strong> abre distintos modos sobre el editor real:</p>
+      <ul>
+        <li><strong>Asistente paso a paso:</strong> resalta la sección que toca y explica qué hacer. Algunos pasos exigen una acción real para continuar; puedes saltarlos.</li>
+        <li><strong>Árbol de decisiones:</strong> te orienta hacia una familia de plantillas según tu hipótesis.</li>
+        <li><strong>Galería de ejemplos:</strong> carga un sistema de ejemplo y modifícalo.</li>
+        <li><strong>Referencia del constructor:</strong> explica las secciones sin exigir cambios.</li>
+        <li><strong>Guiado con prueba rápida:</strong> añade una ejecución de feedback para ver el efecto de lo montado.</li>
+      </ul>
+      <p>Los pasos principales son: elegir plantilla, revisar la señal, ajustar riesgo y stop, aplicar filtros, configurar salidas, guardar y ejecutar. La guía no crea un sistema paralelo: trabaja sobre el editor que luego vas a ejecutar.</p>
+
+      <h2 id="buenas-practicas">Buenas prácticas</h2>
+      <ul>
+        <li>Empieza con una señal sencilla y añade una sola cosa cada vez. Así sabes qué mejora el resultado.</li>
+        <li>No ajustes parámetros mirando el OOS. El OOS sirve para validar, no para elegir.</li>
+        <li>Si un filtro elimina casi todas las operaciones, probablemente no aporta información: reduce la muestra.</li>
+        <li>Guarda una versión antes de probar cambios grandes. Los favoritos y el historial te permiten volver.</li>
+        <li>Un sistema con muchas reglas puede parecer robusto y ser solo sobreajuste. La prueba de parametrización y el OOS lo ponen a prueba.</li>
+      </ul>
+      <div class="help-related"><a class="button button-outline" href="../analizador/">← Analizador</a><a class="button button-quiet" href="../backtester/">Ejecutar en el Backtester →</a></div>
+    </main>
+  </div>
+  <footer class="help-footer"><div class="container"><span>QuantPower Builder · Constructor</span><a href="../../">Volver a la web</a></div></footer>
+</body>
+</html>

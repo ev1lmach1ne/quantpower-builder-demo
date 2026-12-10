@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Usar el Analizador de QuantPower Builder: métricas descriptivas, ventanas de operativa, gráficos, análisis de patrones e informes PDF.">
+  <link rel="canonical" href="https://quantpowerbuilder.com/ayuda/analizador/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/help.css">
+  <script src="../../assets/js/help.js" defer></script>
+  <title>Analizador — Ayuda de QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../">Volver a la web →</a></div></header>
+  <div class="container help-shell">
+    <aside class="help-sidebar">
+      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
+        <label class="help-search-label" for="help-search-input">Buscar en la ayuda</label>
+        <input id="help-search-input" class="help-search-input" type="search" placeholder="Ej.: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-controls="help-search-results" aria-expanded="false">
+        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
+      </div>
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse">
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="./" aria-current="page">Analizador</a>
+      <a href="../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../constructor/">Constructor</a>
+      <a href="../backtester/">Backtester</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../soporte/">Soporte</a>
+      <a href="../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
+    <main id="contenido" class="help-content">
+      <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../">Ayuda</a><span>/</span><span>Analizador</span></nav>
+      <span class="eyebrow">QUANTPOWER BUILDER / AYUDA</span>
+      <h1>Entiende el activo<br><span class="text-accent">antes de construir.</span></h1>
+      <p class="lead">El Analizador describe cómo se comporta un histórico: su muestra, su volatilidad, sus regímenes, sus horarios y sus patrones. No genera señales por ti.</p>
+      <div class="help-doc-meta" data-help-meta="analizador" aria-label="Versión de la aplicación y fecha de redacción">
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.3</span></span>
+        <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-12-10">10 de diciembre de 2026</time></span>
+      </div>
+      <div class="help-note"><p><strong>Antes de interpretar nada:</strong> revisa el tamaño de la muestra y el periodo real. Por debajo de unas 500 velas, muchos tests estadísticos pierden potencia y sus veredictos se vuelven ruido.</p></div>
+
+      <h2 id="cargar">1. Carga el activo y el periodo</h2>
+      <p>Puedes llegar desde <strong>Limpiador → Analizar</strong> o abrir la pestaña <strong>Analizador</strong> y elegir un histórico limpio. El selector de rango permite usar todo el archivo o un tramo concreto.</p>
+      <ul>
+        <li><strong>Periodo analizado:</strong> el rango real que se está leyendo. Puede ser menor que el archivo si recortaste las fechas.</li>
+        <li><strong>Ventana:</strong> el perfil de operativa con el que se leen las métricas. No recorta los datos: reetiqueta el informe con los periodos propios de esa escala.</li>
+        <li><strong>Risk Free:</strong> la tasa anual de referencia para Sharpe, Sortino y otras métricas ajustadas.</li>
+      </ul>
+      <p>Las ventanas disponibles son <strong>General</strong>, <strong>Scalping</strong> (15m o menos), <strong>Daytrading</strong> (hasta 1h), <strong>Swingtrading</strong> (todas) y <strong>Position</strong> (4h o más). Las incompatibles con la temporalidad del activo aparecen desactivadas.</p>
+
+      <h2 id="metricas">2. Lee las métricas</h2>
+      <p>La pestaña <strong>Métricas</strong> agrupa el informe por categorías. Cada título tiene un icono <strong>?</strong> con cuatro pestañas: lógica, significado, uso y resultados. Es la forma más rápida de entender qué estás viendo sin salir de la aplicación.</p>
+      <div class="help-table-wrap"><table><thead><tr><th>Bloque</th><th>Qué responde</th></tr></thead><tbody>
+        <tr><td>Muestra y retorno</td><td>Periodo, número de velas, tipo de muestreo, CAGR, media y mediana de retornos, retornos positivos y alineación entre temporalidades.</td></tr>
+        <tr><td>Volatilidad y riesgo</td><td>Volatilidad histórica a 7, 30, 90 y 365 días, escalado fractal, VaR, CVaR, asimetría, curtosis y drawdowns.</td></tr>
+        <tr><td>Ratios ajustados</td><td>Sharpe, Sortino y Calmar, comparados con el riesgo y la caída real del activo.</td></tr>
+        <tr><td>Régimen y dependencia</td><td>Efficiency Ratio, Hurst, autocorrelación, agrupación de volatilidad, estacionariedad ADF/KPSS y reversión de Ornstein-Uhlenbeck.</td></tr>
+        <tr><td>Microestructura y sesiones</td><td>Estimadores de volatilidad OHLC, NATR, correlación retorno-volatilidad y comportamiento por sesiones de Tokio, Londres y Nueva York.</td></tr>
+        <tr><td>Multi-timeframe</td><td>NATR por temporalidad, z-score de volatilidad y ratios entre escalas.</td></tr>
+      </tbody></table></div>
+      <p>Los valores se actualizan al cambiar de ventana, pero la pestaña Métricas exige pulsar <strong>Aplicar</strong>. Las categorías afectadas añaden el nombre de la ventana al título para que veas qué cambió.</p>
+
+      <h2 id="graficos">3. Recorre los gráficos</h2>
+      <p>La pestaña <strong>Gráficos</strong> ofrece visualizaciones nativas del análisis: distribución de retornos, volatilidad, drawdown, correlaciones y mapas de calor, entre otras. Los informes generados antes de esta versión pueden mostrar el PDF original en un visor integrado; vuelve a analizar el activo para obtener los gráficos actuales.</p>
+      <p>Las tarjetas KPI de la parte superior resumen los valores principales. Úsalas como punto de entrada y baja a la categoría concreta cuando algo llame tu atención.</p>
+
+      <h2 id="patrones">4. Analiza patrones y eventos</h2>
+      <p>La pestaña <strong>Análisis de patrones</strong> estudia qué ocurre después de una vela o de un evento concreto. Incluye detección de patrones de velas y varios estudios de eventos marcados como <strong>BETA</strong>: aperturas, gaps, perfiles de volumen, VWAP, Initial Balance, Fibonacci, congestión, RSI en extremos y otros.</p>
+      <ul>
+        <li>Elige el periodo que quieres estudiar; no todos los estudios necesitan el mismo histórico.</li>
+        <li>La detección muestra su avance, por ejemplo «patrón 5 de 32».</li>
+        <li>Los resultados son descriptivos: frecuencias, retornos posteriores y comparaciones con una base. No son una predicción.</li>
+      </ul>
+
+      <h2 id="pdf">5. Exporta el informe</h2>
+      <p>Pulsa <strong>Exportar PDF</strong> para guardar el análisis en <code>Limpiados/Informes</code>. El nombre incluye el rango analizado cuando corresponde, de modo que puedes conservar varios informes del mismo activo sin sobrescribirlos.</p>
+      <p>El PDF sirve para documentar una decisión o compartir una revisión. Si cambias la tasa libre de riesgo o el periodo, vuelve a exportarlo para que el documento refleje los valores actuales.</p>
+
+      <h2 id="leer">Cómo leerlo sin engañarte</h2>
+      <ul>
+        <li><strong>Empieza por la muestra:</strong> un CAGR alto sobre 200 velas no es una ventaja estadística.</li>
+        <li><strong>Compara con comprar y mantener:</strong> un sistema tiene que batir al activo después de costes para aportar algo.</li>
+        <li><strong>Distingue dirección de volatilidad:</strong> que la volatilidad se agrupe no significa que la dirección sea predecible.</li>
+        <li><strong>Usa la ventana adecuada:</strong> un activo puede ser tendencial en Position y ruido en Scalping. Esa diferencia decide en qué escala operas.</li>
+        <li><strong>No conviertas una descripción en una regla:</strong> el Analizador te ayuda a formar una hipótesis; la validación se hace en el Backtester con IS/OOS.</li>
+      </ul>
+      <div class="help-related"><a class="button button-outline" href="../importar-limpiar/">← Importador y Limpiador</a><a class="button button-quiet" href="../constructor/">Construir un sistema →</a></div>
+    </main>
+  </div>
+  <footer class="help-footer"><div class="container"><span>QuantPower Builder · Analizador</span><a href="../../">Volver a la web</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preguntas frecuentes de QuantPower Builder: instalación, datos, licencia, actualizaciones, backtest, exportación, soporte y glosario.">
+  <link rel="canonical" href="https://quantpowerbuilder.com/ayuda/preguntas-frecuentes/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/help.css">
+  <script src="../../assets/js/help.js" defer></script>
+  <title>Preguntas frecuentes — Ayuda de QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../">Volver a la web →</a></div></header>
+  <div class="container help-shell">
+    <aside class="help-sidebar">
+      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
+        <label class="help-search-label" for="help-search-input">Buscar en la ayuda</label>
+        <input id="help-search-input" class="help-search-input" type="search" placeholder="Ej.: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-controls="help-search-results" aria-expanded="false">
+        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
+      </div>
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse">
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../analizador/">Analizador</a>
+      <a href="../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../constructor/">Constructor</a>
+      <a href="../backtester/">Backtester</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="./" aria-current="page">Preguntas frecuentes</a>
+      <a href="../../soporte/">Soporte</a>
+      <a href="../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
+    <main id="contenido" class="help-content">
+      <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../">Ayuda</a><span>/</span><span>Preguntas frecuentes</span></nav>
+      <span class="eyebrow">QUANTPOWER BUILDER / AYUDA</span>
+      <h1>Respuestas rápidas.<br><span class="text-accent">Sin rodeos.</span></h1>
+      <p class="lead">Las dudas que aparecen antes de descargar, durante la preparación de datos y al interpretar un backtest.</p>
+      <div class="help-doc-meta" data-help-meta="preguntas-frecuentes" aria-label="Versión de la aplicación y fecha de redacción">
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.3</span></span>
+        <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-12-10">10 de diciembre de 2026</time></span>
+      </div>
+
+      <h2 id="instalacion">Instalación y cuenta</h2>
+      <div class="faq-list">
+        <details><summary>¿La demo necesita instalar Python o una base de datos?<span aria-hidden="true">+</span></summary><p>No. La demo pública es un paquete portable para Windows de 64 bits. Descomprime la carpeta completa, conserva <code>_internal</code> y abre <code>QuantPowerBuilder.exe</code>. QuestDB se prepara sola la primera vez que limpias un archivo.</p></details>
+        <details><summary>¿Qué necesito para trabajar con históricos de 1 minuto?<span aria-hidden="true">+</span></summary><p>Cuanto más larga sea la serie y más fina la temporalidad, más memoria y disco necesitarás. Para históricos extensos de 1m se recomiendan 32 GB de RAM y unos 100 GB libres; para pruebas pequeñas, un equipo modesto puede ser suficiente.</p></details>
+        <details><summary>¿Dónde se guardan mis datos, sistemas y resultados?<span aria-hidden="true">+</span></summary><p>Los datos de mercado viven en la carpeta elegida en <strong>Ajustes → General</strong>: <code>Descargas</code>, <code>Importados</code>, <code>Limpiados</code> e <code>Informes</code>. Los sistemas, favoritos y resultados fijados se guardan junto al programa, en <code>Sistemas</code>, <code>Favoritos</code> y <code>Ejecuciones</code>. Haz copia de ambas ubicaciones antes de actualizar.</p></details>
+        <details><summary>¿Puedo trabajar sin conexión?<span aria-hidden="true">+</span></summary><p>El análisis y el backtest se ejecutan en local. El acceso y la licencia se validan contra el servidor y disponen de un periodo de gracia sin conexión; las descargas de proveedores y los contenedores OAuth sí necesitan internet. Si vas a trabajar offline, no cierres la sesión.</p></details>
+        <details><summary>He olvidado mi contraseña. ¿Qué hago?<span aria-hidden="true">+</span></summary><p>Usa <strong>¿Olvidaste tu contraseña?</strong> en la pantalla de acceso de la aplicación o en <a href="../../cuenta/">Mi cuenta</a>. Recibirás un enlace por correo para elegir una nueva; el enlace dura 30 minutos y solo se puede usar una vez. Cambiar la contraseña no borra la licencia ni los equipos autorizados.</p></details>
+      </div>
+
+      <h2 id="datos">Datos y archivos</h2>
+      <div class="faq-list">
+        <details><summary>¿Qué diferencia hay entre descargar, importar y limpiar?<span aria-hidden="true">+</span></summary><p><strong>Descargar</strong> obtiene el archivo del proveedor o contenedor. <strong>Importar</strong> lo selecciona, revisa sus metadatos y lo copia a <code>Importados</code>. <strong>Limpiar</strong> lo valida, lo incorpora a la base local y genera el histórico de <code>Limpiados</code>. Solo el histórico limpio está disponible para analizar y ejecutar.</p></details>
+        <details><summary>¿Puedo usar mis propios CSV?<span aria-hidden="true">+</span></summary><p>Sí. Usa <strong>Importador → Seleccionar archivo</strong> o añade una <a href="../contenedores/carpeta-local/">Carpeta local</a> como contenedor. El catálogo reconoce CSV y TXT con estructuras OHLC habituales, con o sin cabecera, y ZIP con miembros compatibles.</p></details>
+        <details><summary>¿Por qué un proveedor aparece desactivado o sin clave?<span aria-hidden="true">+</span></summary><p>Algunos proveedores necesitan una API key o un token; Google Drive y Dropbox necesitan el client ID OAuth público configurado en la instalación. Abre <strong>Configurar acceso</strong> y revisa el estado. Si la tarjeta de un contenedor OAuth sigue desactivada, solicita esa configuración al administrador.</p></details>
+        <details><summary>¿Por qué no veo un archivo en el catálogo?<span aria-hidden="true">+</span></summary><p>Comprueba que sea CSV, TXT o ZIP, que su estructura sea reconocible y que la cuenta o carpeta tenga permisos. Actualiza el catálogo después de añadir archivos nuevos. Un ZIP muestra sus miembros al hacer doble clic.</p></details>
+        <details><summary>¿Qué es un contenedor?<span aria-hidden="true">+</span></summary><p>Es un almacenamiento del que la aplicación obtiene archivos: una carpeta local, Google Drive, Dropbox, MEGA o SFTP. No descarga precios de mercado por sí mismo; solo accede a los archivos que ya existen allí. OneDrive está retirado para conexiones nuevas, pero su página conserva las instrucciones para archivos ya descargados. La guía completa está en <a href="../contenedores/">Contenedores</a>.</p></details>
+        <details><summary>¿Se modifican mis archivos originales?<span aria-hidden="true">+</span></summary><p>No. Al importar se trabaja sobre una copia en <code>Importados</code>; al obtener desde un contenedor se crea una copia local y el original permanece en su servicio. Limpiar genera un archivo nuevo en <code>Limpiados</code>.</p></details>
+      </div>
+
+      <h2 id="backtest">Análisis y backtest</h2>
+      <div class="faq-list">
+        <details><summary>¿Qué significan IS, OOS y WFA?<span aria-hidden="true">+</span></summary><p><strong>IS</strong> (In-Sample) es la parte del histórico donde ajustas el sistema. <strong>OOS</strong> (Out-of-Sample) es la parte reservada para comprobar si la ventaja se mantiene. <strong>WFA</strong> (Walk-Forward Analysis) repite el proceso en ventanas sucesivas para estudiar la estabilidad temporal.</p></details>
+        <details><summary>¿Por qué el OOS sale peor que el IS?<span aria-hidden="true">+</span></summary><p>Es lo habitual cuando hay sobreajuste: el sistema aprendió particularidades del IS que no se repiten. Simplifica reglas, reduce parámetros y vuelve a validar. Un OOS parecido al IS es más creíble que un IS espectacular con OOS mediocre.</p></details>
+        <details><summary>¿Los resultados de la web coinciden con la aplicación?<span aria-hidden="true">+</span></summary><p>La web muestra combinaciones precalculadas sobre una serie sintética y datos de ejemplo. La aplicación ejecuta el motor sobre tus datos, tu temporalidad, tus costes y tu muestra. Por eso los números pueden diferir: no son el mismo experimento. Usa la web para entender el flujo y la aplicación para validar tu sistema.</p></details>
+        <details><summary>¿Cómo interpreto el drawdown y el Sharpe?<span aria-hidden="true">+</span></summary><p>El drawdown mide la caída desde un máximo y responde a «¿cuánto tendría que aguantar?». El Sharpe compara el exceso de retorno con la volatilidad total; el Calmar lo compara con la peor caída. Ninguno basta por separado: un Sharpe alto con un drawdown enorme puede ser difícil de soportar.</p></details>
+        <details><summary>¿Puedo comparar sistemas de distintos activos?<span aria-hidden="true">+</span></summary><p>Sí, con cuidado. El <a href="../comparador-cartera/">Comparador y la Cartera</a> permiten combinar resultados de distintos activos y temporalidades, pero debes revisar que los periodos, los costes y los supuestos sean comparables.</p></details>
+      </div>
+
+      <h2 id="exportacion">Exportación y soporte</h2>
+      <div class="faq-list">
+        <details><summary>¿A qué plataformas puedo exportar?<span aria-hidden="true">+</span></summary><p>Actualmente hay emisores disponibles para TradingView (Pine Script), MetaTrader 5 (MQL5) y NinjaTrader (NinjaScript). Antes de exportar verás un informe de fidelidad con lo que se traduce de forma exacta, aproximada u omitida. Otras plataformas aparecen como próximamente.</p></details>
+        <details><summary>¿Por qué la exportación está bloqueada?<span aria-hidden="true">+</span></summary><p>El sistema usa una regla que la plataforma de destino no puede representar. El informe de fidelidad indica qué setup y qué característica lo provocan. Puedes revisar la regla, aceptar las limitaciones o exportar a otra plataforma.</p></details>
+        <details><summary>¿Cómo reporto un bug o pido una mejora?<span aria-hidden="true">+</span></summary><p>Usa el botón de reporte de la aplicación: permite elegir el tipo (bug, cambio, indicador, sistema o consulta) y adjuntar el contexto. También puedes escribir desde <a href="../../soporte/">Soporte</a> o unirte al Discord. Incluye versión, pasos para reproducirlo y, si puedes, el registro técnico del panel de actividad.</p></details>
+        <details><summary>¿Dónde veo las novedades de cada versión?<span aria-hidden="true">+</span></summary><p>En la sección <a href="../../#demo">Demo</a> de la web, en las notas de la Release y en la pantalla de acceso de la aplicación. Antes de actualizar, conserva tu carpeta de datos y tus sistemas.</p></details>
+        <details><summary>¿Qué hago si la aplicación no arranca?<span aria-hidden="true">+</span></summary><p>Comprueba que descomprimiste el paquete completo, que <code>_internal</code> está junto al ejecutable y que tienes permisos de escritura en la carpeta. Si el problema continúa, revisa los requisitos del sistema y contacta con soporte indicando la versión y el mensaje de error.</p></details>
+      </div>
+
+      <h2 id="glosario">Glosario rápido</h2>
+      <div class="help-table-wrap"><table><thead><tr><th>Término</th><th>Significado</th></tr></thead><tbody>
+        <tr><td><strong>Proveedor</strong></td><td>Servicio que entrega precios de mercado por su API.</td></tr>
+        <tr><td><strong>Contenedor</strong></td><td>Almacenamiento de archivos (local o en la nube) del que se obtienen CSV, TXT o ZIP.</td></tr>
+        <tr><td><strong>Limpiado</strong></td><td>Histórico validado y disponible para el Analizador y el Backtester.</td></tr>
+        <tr><td><strong>Setup</strong></td><td>Una plantilla de entrada y salida con su propio riesgo, stop, objetivo y filtros.</td></tr>
+        <tr><td><strong>Sistema</strong></td><td>Uno o varios setups que se ejecutan juntos sobre el mismo activo.</td></tr>
+        <tr><td><strong>IS / OOS</strong></td><td>Muestra de ajuste y muestra de validación.</td></tr>
+        <tr><td><strong>WFA</strong></td><td>Walk-Forward Analysis: validación en ventanas sucesivas.</td></tr>
+        <tr><td><strong>Drawdown</strong></td><td>Caída desde un máximo de capital o de precio.</td></tr>
+        <tr><td><strong>Spread</strong></td><td>Diferencia entre el precio de compra y el de venta.</td></tr>
+        <tr><td><strong>Slippage</strong></td><td>Diferencia entre el precio esperado y el precio de ejecución.</td></tr>
+      </tbody></table></div>
+
+      <div class="help-note"><p><strong>¿No encuentras la respuesta?</strong> Consulta la guía del paso correspondiente o escribe a <a href="mailto:info@quantpowerbuilder.com">info@quantpowerbuilder.com</a>. Para dudas sobre la cuenta, usa <a href="../../soporte/">Soporte</a> con la sesión iniciada.</p></div>
+      <div class="help-related"><a class="button button-outline" href="../">← Centro de ayuda</a><a class="button button-quiet" href="../primeros-pasos/">Empezar de cero →</a></div>
+    </main>
+  </div>
+  <footer class="help-footer"><div class="container"><span>QuantPower Builder · Preguntas frecuentes</span><a href="../../">Volver a la web</a></div></footer>
+</body>
+</html>

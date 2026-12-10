@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejecutar backtests en QuantPower Builder: muestra IS/OOS, costes, resultados, Walk-Forward, Monte Carlo, optimizador y exportación de código.">
+  <link rel="canonical" href="https://quantpowerbuilder.com/ayuda/backtester/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/help.css">
+  <script src="../../assets/js/help.js" defer></script>
+  <title>Backtester — Ayuda de QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../">Volver a la web →</a></div></header>
+  <div class="container help-shell">
+    <aside class="help-sidebar">
+      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
+        <label class="help-search-label" for="help-search-input">Buscar en la ayuda</label>
+        <input id="help-search-input" class="help-search-input" type="search" placeholder="Ej.: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-controls="help-search-results" aria-expanded="false">
+        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
+      </div>
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse">
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../analizador/">Analizador</a>
+      <a href="../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../constructor/">Constructor</a>
+      <a href="./" aria-current="page">Backtester</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../soporte/">Soporte</a>
+      <a href="../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
+    <main id="contenido" class="help-content">
+      <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../">Ayuda</a><span>/</span><span>Backtester</span></nav>
+      <span class="eyebrow">QUANTPOWER BUILDER / AYUDA</span>
+      <h1>Pon tu sistema<br><span class="text-accent">a prueba.</span></h1>
+      <p class="lead">El Backtester reúne los datos, el Constructor, la configuración de costes, los resultados y el optimizador en una sola pestaña.</p>
+      <div class="help-doc-meta" data-help-meta="backtester" aria-label="Versión de la aplicación y fecha de redacción">
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.3</span></span>
+        <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-12-10">10 de diciembre de 2026</time></span>
+      </div>
+      <div class="help-note"><p><strong>La primera ejecución de una sesión puede tardar más.</strong> El motor prepara sus rutinas y su caché; las siguientes suelen ser más rápidas, especialmente si reutilizas señales y parámetros.</p></div>
+
+      <h2 id="datos">1. Prepara el activo y la muestra</h2>
+      <ol>
+        <li>Selecciona un histórico limpio en el selector de activo. La ficha muestra su temporalidad nativa y su periodo.</li>
+        <li>Elige <strong>Horizonte del backtest</strong>: <strong>Completo</strong> o un rango concreto. Si usas un rango, el motor recorta la serie y conserva el calentamiento necesario.</li>
+        <li>Decide la <strong>Temporalidad del backtest</strong>: la nativa o una re-muestreada con <strong>Custom</strong>. Cambiar de escala cambia el número de velas, los huecos y los costes por operación.</li>
+        <li>En futuros, revisa <strong>Calidad de datos → Solo sesión regular</strong> si quieres excluir la sesión ampliada del cálculo de sesiones y perfiles.</li>
+      </ol>
+      <p>Un histórico con huecos no se rellena con precios inventados: el motor los trata como advertencias y puede omitir operaciones que dependan de una vela inexistente. Revisa el <a href="../analizador/">Análisis</a> antes de confiar en un resultado.</p>
+
+      <h2 id="sistema">2. Elige o construye el sistema</h2>
+      <p>El bloque <strong>Sistema</strong> reúne:</p>
+      <ul>
+        <li><strong>Predeterminados:</strong> sistemas de partida listos para ejecutar.</li>
+        <li><strong>Guardados:</strong> tus sistemas con nombre, con opción de eliminar o sobrescribir.</li>
+        <li><strong>Favoritos:</strong> accesos rápidos a los que más usas.</li>
+        <li><strong>Sistemas pasados:</strong> el historial de ejecuciones y configuraciones.</li>
+      </ul>
+      <p>Puedes añadir varios <strong>setups</strong> al mismo sistema. Cada uno conserva su plantilla, riesgo, stop, objetivo, filtros y salidas. El backtest los ejecuta todos juntos sobre el activo; las métricas se muestran combinadas y por setup.</p>
+      <p>Si necesitas crear o modificar la lógica, abre el <a href="../constructor/">Constructor</a>. El resumen del setup y los avisos te dicen si falta algo antes de ejecutar.</p>
+
+      <h2 id="ejecucion">3. Configura datos y ejecución</h2>
+      <p>El botón <strong>Datos y ejecución</strong> abre el panel de costes, capital y supuestos. Puedes guardar la configuración como preset y reutilizarla.</p>
+      <div class="help-table-wrap"><table><thead><tr><th>Bloque</th><th>Qué controla</th></tr></thead><tbody>
+        <tr><td>Capital y efectivo</td><td>Capital inicial, remuneración del efectivo y modelo de capital (nominal completo o margen fijo por contrato).</td></tr>
+        <tr><td>Comisiones</td><td>Modelo histórico porcentual, total manual por contrato y lado, o tarifa automática de IBKR por contrato ejecutado.</td></tr>
+        <tr><td>Slippage</td><td>Porcentaje, ticks o puntos básicos. Las entradas a mercado y los stop-market lo aplican; las órdenes límite pasivas y los TP límite no.</td></tr>
+        <tr><td>Spread bid/ask</td><td>Modelo automático por régimen, por volatilidad, fijo o desactivado. Puede ampliarse en la franja de cierre y reapertura de CME.</td></tr>
+        <tr><td>Financiación</td><td>Coste de mantener posiciones largas o cortas, si el instrumento lo requiere.</td></tr>
+        <tr><td>Límites</td><td>Exigir que el precio atraviese un porcentaje o unos ticks antes de considerar ejecutada una orden límite.</td></tr>
+        <tr><td>Escenarios A/B/C</td><td>Análisis completo: A sin costes, B de producción y C con comisiones y slippage estresados. Conservan las reglas y la cuenta.</td></tr>
+      </tbody></table></div>
+      <p>Si el activo procede de Databento, la fricción puede usar las tasas documentadas por contrato realmente ejecutado. Revisa el resumen efectivo antes de aplicar: el panel muestra qué modelo está activo y qué supuestos se están usando.</p>
+
+      <h2 id="muestra">4. Define In-Sample y Out-of-Sample</h2>
+      <p>La muestra se divide en <strong>IS</strong> (donde ajustas) y <strong>OOS</strong> (donde validas sin tocar). Por defecto se usa un reparto porcentual; también puedes fijar el inicio del OOS por fecha en UTC.</p>
+      <ul>
+        <li><strong>IS:</strong> sirve para elegir parámetros, filtros y gestión. Todo lo que aprendas aquí puede ser sobreajuste.</li>
+        <li><strong>OOS:</strong> mide cómo se comporta la configuración elegida en datos que no se usaron para decidir.</li>
+        <li><strong>Walk-Forward Analysis:</strong> repite el proceso en ventanas sucesivas para comprobar si la ventaja se mantiene al desplazar el tiempo.</li>
+      </ul>
+
+      <h2 id="ejecutar">5. Ejecuta el backtest</h2>
+      <ol>
+        <li>Revisa el activo, la temporalidad, el sistema y los costes.</li>
+        <li>Pulsa <strong>Ejecutar backtest</strong>. El estado y el panel de actividad muestran el avance real.</li>
+        <li>Espera a que termine. Puedes seguir consultando la aplicación; si el motor está trabajando, evita cambiar la configuración a mitad.</li>
+        <li>Los resultados aparecen en la zona inferior y en las pestañas de análisis.</li>
+      </ol>
+      <p>Si el capital llega prácticamente a cero en un histórico largo, el backtest termina de forma controlada y avisa en lugar de fallar. Si el activo no tiene suficientes velas para el calentamiento o para el reparto IS/OOS, la ejecución se bloquea con un motivo.</p>
+
+      <h2 id="resultados">6. Lee los resultados</h2>
+      <p>La zona de resultados combina una cabecera de métricas, la curva de equity y varias pestañas de análisis. Algunos bloques se activan según el tipo de sistema y la muestra.</p>
+      <ul>
+        <li><strong>Equity IS/OOS:</strong> evolución del capital y comparación entre muestra de ajuste y validación.</li>
+        <li><strong>Métricas:</strong> retorno, volatilidad, drawdown, Sharpe, Calmar, operaciones, rachas y exposición.</li>
+        <li><strong>Operaciones:</strong> tabla de ejecuciones con señal, entrada, salida, motivo y resultado. Puedes centrar una operación en el gráfico.</li>
+        <li><strong>Gráfico:</strong> velas, marcadores, stops, objetivos, trayecto y perfil de volumen. El modo gráfico se puede ampliar o separar.</li>
+        <li><strong>Métricas por setup:</strong> resultado combinado y desglose de cada setup del sistema.</li>
+        <li><strong>Walk-Forward:</strong> ventanas, robustez y estabilidad de la ventaja.</li>
+        <li><strong>Monte Carlo:</strong> abanico de curvas y distribución de resultados bajo remuestreo.</li>
+        <li><strong>MFE/MAE:</strong> eficiencia de las entradas y excursiones a favor y en contra.</li>
+        <li><strong>Alpha Decay:</strong> cuánto tarda en desgastarse la ventaja por horizonte de mantenimiento.</li>
+        <li><strong>Análisis avanzado:</strong> estudios adicionales del resultado, como perfiles, regímenes o fricción.</li>
+      </ul>
+      <p>Puedes guardar un resultado como <strong>favorito</strong>, fijarlo con la chincheta para conservarlo en una pestaña y enviarlo al <a href="../comparador-cartera/">Comparador</a>. La chincheta no borra el resultado: lo mantiene accesible mientras sigues probando.</p>
+
+      <h2 id="optimizador">7. Optimiza con criterio</h2>
+      <p>La pestaña <strong>Optimizador</strong> prueba combinaciones de parámetros <em>solo sobre IS</em>. Puedes barrer números de las reglas, elegir un perfil preconfigurado y rankear las combinaciones por la métrica que te interese.</p>
+      <ul>
+        <li>Las combinaciones sin sentido se descartan solas, por ejemplo una media rápida más lenta que la lenta.</li>
+        <li>El análisis de robustez revisa la vecindad de los parámetros: una meseta estable es mejor que un pico aislado.</li>
+        <li>Puedes añadir las combinaciones seleccionadas como setups del sistema o enviarlas al Comparador.</li>
+        <li>El optimizador no sustituye al OOS. Si eliges el mejor resultado del barrido y lo presentas como validación, sigues haciendo IS.</li>
+      </ul>
+
+      <h2 id="exportar">8. Exporta el sistema</h2>
+      <p>Desde Resultados, <strong>Exportar código</strong> genera el sistema para TradingView (Pine Script), MetaTrader 5 (MQL5) o NinjaTrader (NinjaScript). Antes de escribir nada, el diálogo muestra un informe de fidelidad por plataforma.</p>
+      <ul>
+        <li><strong>Exacto:</strong> la regla se traduce sin cambios relevantes.</li>
+        <li><strong>Aproximado:</strong> el comportamiento puede diferir por la plataforma o por una emulación.</li>
+        <li><strong>Omitido:</strong> la plataforma no puede representar esa regla. El sistema puede quedar bloqueado para esa exportación.</li>
+      </ul>
+      <p>El código exportado se guarda en una carpeta del sistema y aparece en <strong>Biblioteca de sistemas</strong>, donde puedes abrir su ubicación o añadir exportaciones hechas en otra carpeta. La biblioteca es un inventario: no borra ni modifica los archivos al quitar una entrada.</p>
+
+      <h2 id="problemas">Solución de problemas</h2>
+      <ul>
+        <li><strong>No puedo ejecutar:</strong> revisa que hay un activo, un sistema completo, una muestra suficiente y un reparto IS/OOS válido.</li>
+        <li><strong>Los resultados cambian al reejecutar:</strong> comprueba que no has cambiado costes, temporalidad o muestra. Con la misma configuración y los mismos datos, el resultado debería coincidir.</li>
+        <li><strong>El OOS es mucho peor que el IS:</strong> es una señal de sobreajuste. Simplifica reglas y vuelve a validar.</li>
+        <li><strong>El optimizador tarda:</strong> reduce el número de parámetros o el rango; el barrido crece de forma combinatorial.</li>
+        <li><strong>La exportación queda bloqueada:</strong> el informe de fidelidad detectó una regla que la plataforma no puede representar. Revisa las notas o elimina esa regla para exportar.</li>
+      </ul>
+      <div class="help-related"><a class="button button-outline" href="../constructor/">← Constructor</a><a class="button button-quiet" href="../comparador-cartera/">Comparar y combinar →</a></div>
+    </main>
+  </div>
+  <footer class="help-footer"><div class="container"><span>QuantPower Builder · Backtester</span><a href="../../">Volver a la web</a></div></footer>
+</body>
+</html>

@@ -13,18 +13,48 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../../"><img class="corporate-logo" src="../../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../../">Volver a la web →</a></div></header>
   <div class="container help-shell">
-    <aside class="help-sidebar"><details open><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
-      <a href="../../">Inicio de la ayuda</a><span class="help-group">Contenedores</span><a href="../">Concepto y flujo de trabajo</a>
-      <a class="help-sub" href="../carpeta-local/">Carpeta local</a><a class="help-sub" href="../google-drive/">Google Drive</a>
-      <a class="help-sub" href="../dropbox/">Dropbox</a>
-      <a class="help-sub" href="./" aria-current="page">MEGA</a><a class="help-sub" href="../sftp/">SFTP</a>
-      <a href="../#formatos">Catálogo y formatos</a><a href="../#problemas">Solución de problemas</a>
-    </nav></details></aside>
+    <aside class="help-sidebar">
+      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
+        <label class="help-search-label" for="help-search-input">Buscar en la ayuda</label>
+        <input id="help-search-input" class="help-search-input" type="search" placeholder="Ej.: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-controls="help-search-results" aria-expanded="false">
+        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
+      </div>
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse" open>
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="./" aria-current="page">MEGA</a>
+      <a class="help-sub" href="../../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../../analizador/">Analizador</a>
+      <a href="../../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../../constructor/">Constructor</a>
+      <a href="../../backtester/">Backtester</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../../soporte/">Soporte</a>
+      <a href="../../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
     <main id="contenido" class="help-content">
       <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../../">Ayuda</a><span>/</span><a href="../">Contenedores</a><span>/</span><span>MEGA</span></nav>
       <h1>MEGA</h1><p class="lead">Accede a carpetas remotas de MEGA y descarga desde QuantPower Builder solo los archivos que elijas.</p>
       <div class="help-doc-meta" data-help-meta="mega" aria-label="Versión de la aplicación y fecha de redacción">
-        <span><strong>Versión:</strong> <span data-software-version>v0.8</span></span>
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.3</span></span>
         <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-10-08">8 de octubre de 2026</time></span>
       </div>
       <div class="help-note"><p><strong>Componente de conexión:</strong> QuantPower Builder utiliza MEGAcmd, el componente oficial de MEGA, para autorizar la cuenta y consultar el almacenamiento remoto. No necesitas configurar una sincronización completa.</p></div>
@@ -34,7 +64,7 @@
       <ul><li><strong>Nombre en Descargar:</strong> es solo una etiqueta para reconocer la conexión; no es la contraseña de MEGA. El correo asociado se muestra aparte, con un estilo discreto.</li><li><strong>Carpeta MEGA:</strong> <code>/</code> significa <strong>Carpeta raíz</strong> y busca todo el contenido de la cuenta y sus subcarpetas. Si quieres limitar la búsqueda, pulsa <strong>Elegir carpeta…</strong> y elige una carpeta de la lista.</li><li>Con una sesión activa, QuantPower Builder comprueba que la carpeta exista al guardar. Si editas un contenedor ya guardado sin conexión, <strong>Salir</strong> conserva el cambio y la ruta se comprobará la próxima vez que conectes MEGAcmd.</li></ul>
       <h2>Ver y obtener archivos</h2>
       <div class="help-path">Descargar → + Añadir fuente → Contenedor → MEGA</div>
-      <ol><li>Pulsa <strong>Actualizar catálogo</strong> para examinar CSV/TXT y localizar ZIP en la carpeta seleccionada y sus subcarpetas.</li><li>Haz doble clic en un ZIP para descargarlo temporalmente y ver todos sus archivos. Los CSV/TXT reconocidos aparecen identificados; también puedes seleccionar miembros no reconocidos para revisarlos manualmente.</li><li>En el catálogo, el botón indica <strong>Descargar ZIP</strong> o <strong>Descargar serie</strong> según lo seleccionado. Dentro del ZIP, usa <strong>Ctrl</strong> para elementos separados o <strong>Mayús</strong> para un rango y pulsa <strong>Descargar seleccionados</strong>. Solo se extraen los elegidos.</li><li>Las series quedan separadas bajo la fuente <code>MEGA/&lt;activo&gt;</code>, dentro de la carpeta de datos configurada en el primer inicio o en <strong>Ajustes</strong>. Ve a <strong>Importar</strong> para encontrarlas. Si cambias la ruta de datos, reinicia la aplicación.</li></ol>
+      <ol><li>Pulsa <strong>Actualizar catálogo</strong> para examinar CSV/TXT y localizar ZIP en la carpeta seleccionada y sus subcarpetas.</li><li>Haz doble clic en un ZIP para descargarlo temporalmente y ver todos sus archivos. Los CSV/TXT reconocidos aparecen identificados; también puedes seleccionar miembros no reconocidos para revisarlos manualmente.</li><li>En el catálogo, el botón indica <strong>Descargar ZIP</strong> o <strong>Descargar serie</strong> según lo seleccionado. Dentro del ZIP, usa <strong>Ctrl</strong> para elementos separados o <strong>Mayús</strong> para un rango y pulsa <strong>Descargar seleccionados</strong>. Solo se extraen los elegidos.</li><li>Las series quedan separadas bajo la fuente <code>MEGA/&lt;activo&gt;</code>, dentro de la carpeta de datos configurada en el primer inicio o en <strong>Ajustes</strong>. Ve al <strong>Importador</strong> para encontrarlas. Si cambias la ruta de datos, reinicia la aplicación.</li></ol>
       <h2>Cambiar la cuenta conectada</h2>
       <p>En la configuración MEGA, pulsa <strong>Cambiar de cuenta</strong> para abrir MEGAcmd. En su consola ejecuta:</p>
       <pre><code>logout

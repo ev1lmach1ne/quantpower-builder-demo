@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparar activos y combinar sistemas en QuantPower Builder: correlaciones, cointegración, frontera eficiente y cartera de sistemas.">
+  <link rel="canonical" href="https://quantpowerbuilder.com/ayuda/comparador-cartera/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/help.css">
+  <script src="../../assets/js/help.js" defer></script>
+  <title>Comparador y cartera — Ayuda de QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../">Volver a la web →</a></div></header>
+  <div class="container help-shell">
+    <aside class="help-sidebar">
+      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
+        <label class="help-search-label" for="help-search-input">Buscar en la ayuda</label>
+        <input id="help-search-input" class="help-search-input" type="search" placeholder="Ej.: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-controls="help-search-results" aria-expanded="false">
+        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
+      </div>
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse">
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../analizador/">Analizador</a>
+      <a href="./" aria-current="page">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../constructor/">Constructor</a>
+      <a href="../backtester/">Backtester</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../soporte/">Soporte</a>
+      <a href="../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
+    <main id="contenido" class="help-content">
+      <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../">Ayuda</a><span>/</span><span>Comparador y cartera</span></nav>
+      <span class="eyebrow">QUANTPOWER BUILDER / AYUDA</span>
+      <h1>Compara activos.<br><span class="text-accent">Combina sistemas.</span></h1>
+      <p class="lead">El Comparador contrasta varios activos o sistemas; la Cartera de sistemas combina resultados guardados en una sola curva con su propio riesgo.</p>
+      <div class="help-doc-meta" data-help-meta="comparador-cartera" aria-label="Versión de la aplicación y fecha de redacción">
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.3</span></span>
+        <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-12-10">10 de diciembre de 2026</time></span>
+      </div>
+
+      <h2 id="comparador">1. Añade activos al Comparador</h2>
+      <ol>
+        <li>Abre la pestaña <strong>Comparador</strong>.</li>
+        <li>Busca un activo analizado y pulsa <strong>+ Añadir</strong>. Repite el proceso con los demás.</li>
+        <li>Revisa los chips de la selección y el <strong>TF común</strong> que la aplicación calcula para los pares.</li>
+        <li>Ajusta <strong>Risk Free</strong> si quieres usar una tasa distinta de la de referencia.</li>
+        <li>Guarda la selección como lista si vas a reutilizarla.</li>
+      </ol>
+      <p>El Comparador usa resolución diaria en la mayoría de paneles. La cointegración y el alpha/beta usan el TF común automático, con un mínimo de 1h para no trabajar con millones de puntos intradía.</p>
+
+      <h2 id="paneles">2. Recorre los paneles</h2>
+      <div class="help-table-wrap"><table><thead><tr><th>Panel</th><th>Qué muestra</th></tr></thead><tbody>
+        <tr><td>Tabla comparativa</td><td>CAGR, volatilidad anual, máxima caída, Sharpe y Calmar de cada activo.</td></tr>
+        <tr><td>Retorno normalizado</td><td>Comparación de curvas en distintos modos de normalización para ver el recorrido relativo.</td></tr>
+        <tr><td>Matriz de correlación</td><td>Heatmap de correlación entre activos. Valores altos indican movimientos parecidos; no implican una relación causal.</td></tr>
+        <tr><td>Dispersión riesgo-retorno</td><td>Posición de cada activo y, si lo activas, la <strong>frontera eficiente</strong> y la cartera tangente de máximo Sharpe.</td></tr>
+        <tr><td>Cointegración</td><td>Pares con p &lt; 0,05 y su relación de largo plazo. Dos series correlacionadas no tienen por qué estar cointegradas.</td></tr>
+        <tr><td>Alpha / Beta</td><td>Sensibilidad de cada activo frente al benchmark elegido, con alpha anual, R² y observaciones.</td></tr>
+      </tbody></table></div>
+      <p>El benchmark del panel de dispersión también alimenta la tabla de alpha/beta. Cambiarlo repinta ambos. La frontera eficiente es un ejercicio sobre el histórico disponible: no es una recomendación ni incorpora todas las fricciones de una cartera real.</p>
+
+      <h2 id="cartera">3. Combina sistemas en una cartera</h2>
+      <p>La <strong>Cartera de sistemas</strong> reúne resultados guardados de cualquier activo y temporalidad. Puedes abrirla desde Resultados del Backtester o desde el acceso correspondiente.</p>
+      <ol>
+        <li>Marca dos o más sistemas. Si solo marcas uno, la lectura lo indicará.</li>
+        <li>Ajusta el <strong>riesgo por operación</strong> de cada sistema. El valor inicial procede del riesgo medio de sus setups.</li>
+        <li>Elige una regla de <strong>pausa</strong>: sin pausa, curva bajo su media de 20, o después de 2 o 3 pérdidas seguidas.</li>
+        <li>Selecciona el <strong>periodo</strong>: fechas comunes a todos o todo el histórico, rellenando con 0 fuera de cada sistema.</li>
+        <li>Define el <strong>efectivo remunerado</strong> y, si quieres, un <strong>benchmark</strong>.</li>
+        <li>Pulsa <strong>Calcular cartera</strong>.</li>
+      </ol>
+      <p>La tabla muestra CAGR, volatilidad, caída máxima, Sharpe, Calmar, aportación, tiempo en mercado y escala de cada sistema, además de la cartera y el benchmark. La lectura resume el resultado y las pausas aplicadas.</p>
+
+      <h2 id="supuestos">4. Entiende los supuestos</h2>
+      <ul>
+        <li>Cada sistema arriesga su porcentaje por operación sobre el capital total de la cartera (fracción fija).</li>
+        <li>La curva usa la equity diaria de cada backtest, con las posiciones abiertas valoradas al cierre.</li>
+        <li>No incluye costes de rebalanceo ni un límite de margen conjunto.</li>
+        <li>El efectivo cobra el tipo indicado sobre el capital no expuesto; ese tipo también es la tasa libre de riesgo del Sharpe.</li>
+        <li>La pausa reduce la exposición, pero no cambia las reglas internas del sistema.</li>
+      </ul>
+      <p>La cartera es una herramienta de estudio, no una asignación de capital recomendada. Antes de usarla, comprueba que los sistemas se validaron en OOS y que sus periodos y costes son comparables.</p>
+
+      <h2 id="buenas-practicas">Buenas prácticas</h2>
+      <ul>
+        <li>Compara activos con el mismo periodo y una frecuencia coherente. Un TF común mal elegido puede ocultar diferencias.</li>
+        <li>No confundas correlación con cointegración ni con causalidad.</li>
+        <li>Una frontera eficiente calculada sobre el pasado puede ser frágil fuera de muestra.</li>
+        <li>Diversificar sistemas con la misma lógica y el mismo activo aporta poco: mira la correlación de sus curvas.</li>
+        <li>Si un sistema domina la cartera por escala, revisa si el riesgo está bien repartido.</li>
+      </ul>
+      <div class="help-related"><a class="button button-outline" href="../backtester/">← Backtester</a><a class="button button-quiet" href="../preguntas-frecuentes/">Preguntas frecuentes →</a></div>
+    </main>
+  </div>
+  <footer class="help-footer"><div class="container"><span>QuantPower Builder · Comparador y cartera</span><a href="../../">Volver a la web</a></div></footer>
+</body>
+</html>

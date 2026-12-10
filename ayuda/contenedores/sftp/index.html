@@ -13,18 +13,48 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../../"><img class="corporate-logo" src="../../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../../">Volver a la web →</a></div></header>
   <div class="container help-shell">
-    <aside class="help-sidebar"><details open><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
-      <a href="../../">Inicio de la ayuda</a><span class="help-group">Contenedores</span><a href="../">Concepto y flujo de trabajo</a>
-      <a class="help-sub" href="../carpeta-local/">Carpeta local</a><a class="help-sub" href="../google-drive/">Google Drive</a>
-      <a class="help-sub" href="../dropbox/">Dropbox</a>
-      <a class="help-sub" href="../mega/">MEGA</a><a class="help-sub" href="./" aria-current="page">SFTP</a>
-      <a href="../#formatos">Catálogo y formatos</a><a href="../#problemas">Solución de problemas</a>
-    </nav></details></aside>
+    <aside class="help-sidebar">
+      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
+        <label class="help-search-label" for="help-search-input">Buscar en la ayuda</label>
+        <input id="help-search-input" class="help-search-input" type="search" placeholder="Ej.: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-controls="help-search-results" aria-expanded="false">
+        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
+      </div>
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse" open>
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="./" aria-current="page">SFTP</a>
+      <a class="help-sub" href="../../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../../analizador/">Analizador</a>
+      <a href="../../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../../constructor/">Constructor</a>
+      <a href="../../backtester/">Backtester</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../../soporte/">Soporte</a>
+      <a href="../../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
     <main id="contenido" class="help-content">
       <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../../">Ayuda</a><span>/</span><a href="../">Contenedores</a><span>/</span><span>SFTP</span></nav>
       <h1>SFTP</h1><p class="lead">Conecta con un servidor SFTP, explora sus carpetas remotas y descarga los archivos que selecciones.</p>
       <div class="help-doc-meta" data-help-meta="sftp" aria-label="Versión de la aplicación y fecha de redacción">
-        <span><strong>Versión:</strong> <span data-software-version>v0.8</span></span>
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.3</span></span>
         <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-10-07">7 de octubre de 2026</time></span>
       </div>
       <div class="help-note"><p><strong>Conexión remota:</strong> necesitarás los datos de acceso SFTP del administrador del servidor. La conexión permite navegar y descargar archivos, no modifica ni elimina los originales.</p></div>
@@ -32,7 +62,7 @@
       <ol><li>Solicita al administrador el servidor, puerto, usuario, directorio remoto y método de autenticación: contraseña o clave SSH. El puerto habitual es 22, salvo que te indiquen otro.</li><li>En QuantPower Builder, abre <strong>Descargar → + Añadir fuente → Contenedor → SFTP</strong>.</li><li>Introduce los datos del servidor y el método de autenticación.</li><li>Verifica la huella del servidor con el administrador antes de confiar en la primera conexión.</li><li>Conecta y navega hasta la carpeta remota que contiene los archivos.</li></ol>
       <h2>Explorar y obtener archivos</h2>
       <div class="help-path">Descargar → + Añadir fuente → Contenedor → SFTP</div>
-      <ol><li>Asigna un nombre al contenedor y selecciona la carpeta remota.</li><li>Pulsa <strong>Actualizar catálogo</strong> para ver los archivos compatibles en el servidor.</li><li>Selecciona una serie o un ZIP y pulsa el botón de descarga correspondiente. La copia se guarda en la carpeta de datos configurada.</li><li>Desde <strong>Importar</strong>, revisa los datos y procésalos.</li></ol>
+      <ol><li>Asigna un nombre al contenedor y selecciona la carpeta remota.</li><li>Pulsa <strong>Actualizar catálogo</strong> para ver los archivos compatibles en el servidor.</li><li>Selecciona una serie o un ZIP y pulsa el botón de descarga correspondiente. La copia se guarda en la carpeta de datos configurada.</li><li>Desde el <strong>Importador</strong>, revisa los datos y procésalos.</li></ol>
       <h2>Conexiones y permisos</h2>
       <p>Si no aparece un archivo, comprueba la ruta remota y los permisos de lectura de tu usuario. Si cambia la huella del servidor o caduca la autenticación, confirma el cambio con el administrador y vuelve a conectar. Eliminar el contenedor no borra los archivos del servidor.</p>
       <p><a href="https://winscp.net/eng/docs/guide_connect" target="_blank" rel="noopener noreferrer">Información sobre conexiones SFTP ↗</a></p>

@@ -1,9 +1,17 @@
 {
-  "softwareVersion": "v0.8",
+  "softwareVersion": "v0.8.3",
   "guides": {
     "inicio": {
-      "writtenOn": "2026-10-09",
-      "writtenLabel": "9 de octubre de 2026"
+      "writtenOn": "2026-12-10",
+      "writtenLabel": "10 de diciembre de 2026"
+    },
+    "primeros-pasos": {
+      "writtenOn": "2026-12-10",
+      "writtenLabel": "10 de diciembre de 2026"
+    },
+    "descargar": {
+      "writtenOn": "2026-12-10",
+      "writtenLabel": "10 de diciembre de 2026"
     },
     "contenedores": {
       "writtenOn": "2026-10-09",
@@ -32,6 +40,30 @@
     "sftp": {
       "writtenOn": "2026-10-07",
       "writtenLabel": "7 de octubre de 2026"
+    },
+    "importar-limpiar": {
+      "writtenOn": "2026-12-10",
+      "writtenLabel": "10 de diciembre de 2026"
+    },
+    "analizador": {
+      "writtenOn": "2026-12-10",
+      "writtenLabel": "10 de diciembre de 2026"
+    },
+    "constructor": {
+      "writtenOn": "2026-12-10",
+      "writtenLabel": "10 de diciembre de 2026"
+    },
+    "backtester": {
+      "writtenOn": "2026-12-10",
+      "writtenLabel": "10 de diciembre de 2026"
+    },
+    "comparador-cartera": {
+      "writtenOn": "2026-12-10",
+      "writtenLabel": "10 de diciembre de 2026"
+    },
+    "preguntas-frecuentes": {
+      "writtenOn": "2026-12-10",
+      "writtenLabel": "10 de diciembre de 2026"
     }
   }
 }

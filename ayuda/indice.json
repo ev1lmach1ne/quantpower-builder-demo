@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "title": "Guía: Primeros pasos",
+      "section": "Primeros pasos",
+      "url": "primeros-pasos/",
+      "keywords": "empezar instalacion configurar primer arranque recorrido pestanas",
+      "description": "Instalación, carpeta de datos, acceso y actualización."
+    },
+    {
+      "title": "Guía: Descargar datos",
+      "section": "Descargar datos",
+      "url": "descargar/",
+      "keywords": "descargar proveedores catalogo rangos temporalidad costes",
+      "description": "Proveedores, claves, catálogo, rangos y descargas."
+    },
+    {
+      "title": "Guía: Contenedores",
+      "section": "Contenedores",
+      "url": "contenedores/",
+      "keywords": "contenedores almacenamiento carpetas remotas google drive dropbox mega sftp carpeta local",
+      "description": "Conectar almacenamientos, explorar carpetas y obtener archivos."
+    },
+    {
+      "title": "Guía: Importador y Limpiador",
+      "section": "Importador y Limpiador",
+      "url": "importar-limpiar/",
+      "keywords": "importador limpiador csv questdb limpiar historico",
+      "description": "Revisar el archivo, limpiarlo y consultar los históricos."
+    },
+    {
+      "title": "Guía: Analizador",
+      "section": "Analizador",
+      "url": "analizador/",
+      "keywords": "analizador metricas graficos patrones pdf analisis descriptivo",
+      "description": "Métricas, gráficos, patrones e informes del activo."
+    },
+    {
+      "title": "Guía: Constructor",
+      "section": "Constructor",
+      "url": "constructor/",
+      "keywords": "constructor sistemas plantillas condiciones riesgo stop filtros salidas ayuda guiada",
+      "description": "Construir un sistema regla a regla."
+    },
+    {
+      "title": "Guía: Backtester",
+      "section": "Backtester",
+      "url": "backtester/",
+      "keywords": "backtester backtest resultados optimizador exportar is oos wfa costes",
+      "description": "Ejecutar, leer resultados, optimizar y exportar."
+    },
+    {
+      "title": "Guía: Comparador y cartera",
+      "section": "Comparador y cartera",
+      "url": "comparador-cartera/",
+      "keywords": "comparador cartera correlacion cointegracion frontera eficiente sistemas",
+      "description": "Comparar activos y combinar sistemas."
+    },
+    {
+      "title": "Guía: Preguntas frecuentes",
+      "section": "Preguntas frecuentes",
+      "url": "preguntas-frecuentes/",
+      "keywords": "preguntas frecuentes faq dudas glosario licencia soporte",
+      "description": "Respuestas rápidas, errores habituales y glosario."
+    },
+    {
+      "title": "Instalar la demo y descargar el ZIP",
+      "section": "Primeros pasos",
+      "url": "primeros-pasos/#descarga",
+      "keywords": "instalar instalacion descargar demo zip windows portable python requisitos internal ejecutable",
+      "description": "Descomprime el paquete completo y abre QuantPowerBuilder.exe."
+    },
+    {
+      "title": "Elegir la carpeta de datos",
+      "section": "Primeros pasos",
+      "url": "primeros-pasos/#carpeta-datos",
+      "keywords": "carpeta datos biblioteca descargas importados limpiados informes ruta ajustes",
+      "description": "Descargas, Importados, Limpiados e Informes."
+    },
+    {
+      "title": "Iniciar sesión y revisar la licencia",
+      "section": "Primeros pasos",
+      "url": "primeros-pasos/#acceso",
+      "keywords": "login acceso cuenta licencia discord soporte cerrar sesion offline contrasena",
+      "description": "Cuenta, licencia y conversaciones de soporte."
+    },
+    {
+      "title": "Recorrer las seis pestañas",
+      "section": "Primeros pasos",
+      "url": "primeros-pasos/#recorrido",
+      "keywords": "pestanas descargar importador limpiador analizador comparador backtester flujo",
+      "description": "Descargar, importar, limpiar, analizar y ejecutar."
+    },
+    {
+      "title": "Actualizar sin perder el trabajo",
+      "section": "Primeros pasos",
+      "url": "primeros-pasos/#actualizar",
+      "keywords": "actualizar version release copia seguridad sistemas favoritos ejecuciones config",
+      "description": "Conserva datos, sistemas y resultados antes de sustituir el programa."
+    },
+    {
+      "title": "Elegir un proveedor de datos",
+      "section": "Descargar datos",
+      "url": "descargar/#fuentes",
+      "keywords": "proveedor yahoo binance ccxt dukascopy hyperliquid alpaca hf data library eodhd databento oanda fuentes datos mercado",
+      "description": "Yahoo, Binance, Dukascopy, Alpaca, EODHD, Databento y más."
+    },
+    {
+      "title": "Configurar claves y probar la conexión",
+      "section": "Descargar datos",
+      "url": "descargar/#acceso",
+      "keywords": "api key token clave secreta configurar acceso probar conexion oauth saldo credito",
+      "description": "Panel de acceso, estado de conexión y prueba sin consumir datos."
+    },
+    {
+      "title": "Buscar un activo en el catálogo",
+      "section": "Descargar datos",
+      "url": "descargar/#catalogo",
+      "keywords": "catalogo buscar ticker activo simbolo actualizar primera fecha cobertura",
+      "description": "Actualiza el catálogo y consulta la primera fecha real."
+    },
+    {
+      "title": "Elegir rango y temporalidad",
+      "section": "Descargar datos",
+      "url": "descargar/#rango",
+      "keywords": "rango fechas inicio fin temporalidad timeframe tf tick ticks historial completo",
+      "description": "Historial completo, barra de fechas y límites por proveedor."
+    },
+    {
+      "title": "Descargar y reanudar",
+      "section": "Descargar datos",
+      "url": "descargar/#descarga",
+      "keywords": "descargar descarga coste saldo databento reanudar interrumpida progreso registro",
+      "description": "Coste estimado, progreso real y reanudación."
+    },
+    {
+      "title": "Usar archivos propios y contenedores",
+      "section": "Descargar datos",
+      "url": "descargar/#contenedores",
+      "keywords": "csv txt zip archivos propios carpeta local contenedor google drive dropbox mega sftp onedrive",
+      "description": "Conecta un almacenamiento o elige una carpeta local."
+    },
+    {
+      "title": "Problemas al descargar",
+      "section": "Descargar datos",
+      "url": "descargar/#problemas",
+      "keywords": "error descarga catalogo vacio fuente desactivada clave saldo huecos",
+      "description": "Fuente desactivada, catálogo vacío y descarga detenida."
+    },
+    {
+      "title": "Cómo funcionan los contenedores",
+      "section": "Contenedores",
+      "url": "contenedores/",
+      "keywords": "contenedor almacenamiento fuente flujo conectar carpeta remota copia local",
+      "description": "Conecta un almacenamiento, explora carpetas y obtén archivos."
+    },
+    {
+      "title": "Añadir una fuente de archivos",
+      "section": "Contenedores",
+      "url": "contenedores/#anadir",
+      "keywords": "anadir fuente contenedor conectar cuenta nombre oauth carpeta remota",
+      "description": "Descargar → + Añadir fuente → Contenedor."
+    },
+    {
+      "title": "Explorar el catálogo de un contenedor",
+      "section": "Contenedores",
+      "url": "contenedores/#catalogo",
+      "keywords": "catalogo contenedor actualizar archivos activo temporalidad formato ubicacion",
+      "description": "Actualiza el catálogo y revisa las series disponibles."
+    },
+    {
+      "title": "Formatos CSV, TXT y ZIP",
+      "section": "Contenedores",
+      "url": "contenedores/#formatos",
+      "keywords": "csv txt zip formato cabecera delimitador ohlc estructura reconocida",
+      "description": "Qué estructuras reconoce el catálogo."
+    },
+    {
+      "title": "Problemas con contenedores",
+      "section": "Contenedores",
+      "url": "contenedores/#problemas",
+      "keywords": "contenedor error carpeta remota drive dropbox desactivado mega ruta sftp autorizacion caducada",
+      "description": "Carpeta remota, OAuth, catálogo vacío y autorización."
+    },
+    {
+      "title": "Carpeta local",
+      "section": "Contenedores",
+      "url": "contenedores/carpeta-local/",
+      "keywords": "carpeta local disco externo unidad montada archivos equipo",
+      "description": "Usa archivos del equipo o una unidad montada."
+    },
+    {
+      "title": "Google Drive",
+      "section": "Contenedores",
+      "url": "contenedores/google-drive/",
+      "keywords": "google drive oauth cuenta carpeta compartida conectar",
+      "description": "Autoriza la cuenta y elige una carpeta remota."
+    },
+    {
+      "title": "Dropbox",
+      "section": "Contenedores",
+      "url": "contenedores/dropbox/",
+      "keywords": "dropbox oauth cuenta carpeta conectar",
+      "description": "Autoriza Dropbox y localiza las copias."
+    },
+    {
+      "title": "MEGA",
+      "section": "Contenedores",
+      "url": "contenedores/mega/",
+      "keywords": "mega megacmd ruta remota carpeta",
+      "description": "Conecta MEGA y explora su directorio remoto."
+    },
+    {
+      "title": "SFTP",
+      "section": "Contenedores",
+      "url": "contenedores/sftp/",
+      "keywords": "sftp servidor ssh host usuario clave directorio remoto",
+      "description": "Conecta a un servidor y explora su directorio."
+    },
+    {
+      "title": "OneDrive (retirado)",
+      "section": "Contenedores",
+      "url": "contenedores/onedrive/",
+      "keywords": "onedrive retirado archivos antiguos legacy versiones anteriores",
+      "description": "Solo para archivos descargados con versiones anteriores."
+    },
+    {
+      "title": "Seleccionar un archivo",
+      "section": "Importador y Limpiador",
+      "url": "importar-limpiar/#seleccionar",
+      "keywords": "seleccionar archivo csv txt zip importador vista previa",
+      "description": "Elige el CSV o la copia obtenida desde un contenedor."
+    },
+    {
+      "title": "Revisar nombre, TF, tipo y calendario",
+      "section": "Importador y Limpiador",
+      "url": "importar-limpiar/#metadatos",
+      "keywords": "nombre temporalidad tf tipo activo risk free calendario sesion contrato barra auto",
+      "description": "Metadatos que se revisan antes de limpiar."
+    },
+    {
+      "title": "Limpiar e incorporar a QuestDB",
+      "section": "Importador y Limpiador",
+      "url": "importar-limpiar/#limpiar",
+      "keywords": "limpiar questdb base datos importacion validar historico limpio",
+      "description": "Valida el archivo y genera el histórico limpio."
+    },
+    {
+      "title": "Trabajar desde el Limpiador",
+      "section": "Importador y Limpiador",
+      "url": "importar-limpiar/#limpiador",
+      "keywords": "limpiador biblioteca limpiados buscar vista previa analizar reanalizar",
+      "description": "Consulta históricos y abre el análisis."
+    },
+    {
+      "title": "Buenas prácticas de importación",
+      "section": "Importador y Limpiador",
+      "url": "importar-limpiar/#buenas-practicas",
+      "keywords": "buenas practicas utc duplicados huecos un activo una temporalidad",
+      "description": "Un activo, una temporalidad y fechas coherentes."
+    },
+    {
+      "title": "Problemas al importar o limpiar",
+      "section": "Importador y Limpiador",
+      "url": "importar-limpiar/#problemas",
+      "keywords": "error importar limpiar cabecera separador fechas questdb archivo no aparece",
+      "description": "Cabeceras, fechas, QuestDB y archivos invisibles."
+    },
+    {
+      "title": "Cargar un activo y elegir periodo",
+      "section": "Analizador",
+      "url": "analizador/#cargar",
+      "keywords": "analizador cargar activo periodo rango ventana general scalping daytrading swing position",
+      "description": "Elige el histórico limpio y el rango que quieres estudiar."
+    },
+    {
+      "title": "Leer las métricas descriptivas",
+      "section": "Analizador",
+      "url": "analizador/#metricas",
+      "keywords": "metricas retorno cagr volatilidad sharpe sortino calmar drawdown var cvar hurst efficiency ratio adf kpss clustering natr",
+      "description": "Retorno, riesgo, régimen, dependencia y sesiones."
+    },
+    {
+      "title": "Gráficos del análisis",
+      "section": "Analizador",
+      "url": "analizador/#graficos",
+      "keywords": "graficos kpi distribucion volatilidad correlacion heatmap drawdown pdf",
+      "description": "Visualizaciones nativas y tarjetas KPI."
+    },
+    {
+      "title": "Análisis de patrones y eventos",
+      "section": "Analizador",
+      "url": "analizador/#patrones",
+      "keywords": "patrones velas eventos beta gap vwap initial balance fibonacci rsi congestion",
+      "description": "Qué ocurre después de una vela o un evento."
+    },
+    {
+      "title": "Exportar el informe PDF",
+      "section": "Analizador",
+      "url": "analizador/#pdf",
+      "keywords": "exportar pdf informe limpiados informes documentar",
+      "description": "Guarda el análisis en Limpiados/Informes."
+    },
+    {
+      "title": "Interpretar el análisis sin engañarte",
+      "section": "Analizador",
+      "url": "analizador/#leer",
+      "keywords": "muestra sobreajuste comprar mantener regimen direccion volatilidad",
+      "description": "Muestra, costes, régimen y límites del análisis."
+    },
+    {
+      "title": "Elegir una plantilla",
+      "section": "Constructor",
+      "url": "constructor/#plantilla",
+      "keywords": "plantilla senal entrada salida sistema predeterminado guardado favorito",
+      "description": "Cada plantilla es una señal de entrada y salida."
+    },
+    {
+      "title": "Definir señal y condiciones",
+      "section": "Constructor",
+      "url": "constructor/#senal",
+      "keywords": "senal condiciones and or fila manual indicador cruce ruptura",
+      "description": "Añade condiciones que se exigen además de la señal."
+    },
+    {
+      "title": "Riesgo, stop y objetivo",
+      "section": "Constructor",
+      "url": "constructor/#riesgo",
+      "keywords": "riesgo stop loss sl atr take profit tp multiple break even trailing riesgo beneficio rr",
+      "description": "Riesgo por operación, stop ATR, TP, BE y trailing."
+    },
+    {
+      "title": "Entrada, salida y órdenes límite",
+      "section": "Constructor",
+      "url": "constructor/#entrada-salida",
+      "keywords": "entrada salida stop stop market orden limite mercado bollinger poc nodo fibonacci descuento volatilidad parciales promedio",
+      "description": "Mercado o límite, seguimiento, caducidad y salidas parciales."
+    },
+    {
+      "title": "Filtros de entrada",
+      "section": "Constructor",
+      "url": "constructor/#filtros",
+      "keywords": "filtros regimen volatilidad sesiones dias reentrada pausa drawdown",
+      "description": "Restringen cuándo puede entrar el sistema."
+    },
+    {
+      "title": "Guardar, favoritos y exportar",
+      "section": "Constructor",
+      "url": "constructor/#guardar",
+      "keywords": "guardar sistema favorito historial exportar pine mql5 ninjatrader sistemas json",
+      "description": "Guarda en Sistemas y recupera desde favoritos."
+    },
+    {
+      "title": "Ayuda guiada del constructor",
+      "section": "Constructor",
+      "url": "constructor/#ayuda-guiada",
+      "keywords": "ayuda guiada asistente arbol decisiones galeria referencia prueba rapida",
+      "description": "Asistente, árbol, galería y referencia sobre el editor real."
+    },
+    {
+      "title": "Buenas prácticas del constructor",
+      "section": "Constructor",
+      "url": "constructor/#buenas-practicas",
+      "keywords": "sobreajuste simplificar una cosa cada vez oos parametros",
+      "description": "Empieza simple y valida fuera de muestra."
+    },
+    {
+      "title": "Preparar activo y muestra",
+      "section": "Backtester",
+      "url": "backtester/#datos",
+      "keywords": "backtester activo muestra horizonte temporalidad custom calendario sesion regular",
+      "description": "Activo, rango, temporalidad y calidad de datos."
+    },
+    {
+      "title": "Elegir o construir el sistema",
+      "section": "Backtester",
+      "url": "backtester/#sistema",
+      "keywords": "sistema guardado favorito historial setups predeterminados",
+      "description": "Sistemas, setups y resumen del constructor."
+    },
+    {
+      "title": "Costes, spread y capital",
+      "section": "Backtester",
+      "url": "backtester/#ejecucion",
+      "keywords": "costes comisiones ibkr slippage spread financiacion margen capital escenarios a b c datos ejecucion databento stop market",
+      "description": "Comisiones, slippage, spread, financiación y escenarios."
+    },
+    {
+      "title": "In-Sample, Out-of-Sample y WFA",
+      "section": "Backtester",
+      "url": "backtester/#muestra",
+      "keywords": "is oos in sample out of sample wfa walk forward validacion sobreajuste",
+      "description": "Reparto de muestra y validación temporal."
+    },
+    {
+      "title": "Ejecutar un backtest",
+      "section": "Backtester",
+      "url": "backtester/#ejecutar",
+      "keywords": "ejecutar backtest lanzar motor progreso",
+      "description": "Lanza el motor y sigue el avance."
+    },
+    {
+      "title": "Leer los resultados",
+      "section": "Backtester",
+      "url": "backtester/#resultados",
+      "keywords": "resultados equity metricas operaciones grafico stops stop monte carlo mfe mae alpha decay perfil volumen",
+      "description": "Equity, operaciones, Monte Carlo, MFE/MAE y más."
+    },
+    {
+      "title": "Optimizador y robustez",
+      "section": "Backtester",
+      "url": "backtester/#optimizador",
+      "keywords": "optimizador parametros barrido perfiles robustez meseta combinaciones is",
+      "description": "Barre parámetros solo sobre IS y revisa la robustez."
+    },
+    {
+      "title": "Exportar código y biblioteca",
+      "section": "Backtester",
+      "url": "backtester/#exportar",
+      "keywords": "exportar codigo pine tradingview mql5 metatrader ninjatrader fidelidad biblioteca sistemas",
+      "description": "Pine Script, MQL5, NinjaScript e informe de fidelidad."
+    },
+    {
+      "title": "Problemas del backtest",
+      "section": "Backtester",
+      "url": "backtester/#problemas",
+      "keywords": "error backtest no ejecutar oos peor optimizador lento exportacion bloqueada",
+      "description": "Ejecución, sobreajuste, lentitud y exportación."
+    },
+    {
+      "title": "Añadir activos al Comparador",
+      "section": "Comparador y cartera",
+      "url": "comparador-cartera/#comparador",
+      "keywords": "comparador anadir activos tf comun risk free listas",
+      "description": "Selecciona activos y guarda listas."
+    },
+    {
+      "title": "Paneles del Comparador",
+      "section": "Comparador y cartera",
+      "url": "comparador-cartera/#paneles",
+      "keywords": "tabla comparativa retorno normalizado correlacion heatmap frontera eficiente cointegracion alpha beta benchmark",
+      "description": "Correlación, cointegración, alpha/beta y frontera."
+    },
+    {
+      "title": "Cartera de sistemas",
+      "section": "Comparador y cartera",
+      "url": "comparador-cartera/#cartera",
+      "keywords": "cartera sistemas combinar riesgo pausa efectivo benchmark",
+      "description": "Combina resultados guardados en una curva."
+    },
+    {
+      "title": "Supuestos de la cartera",
+      "section": "Comparador y cartera",
+      "url": "comparador-cartera/#supuestos",
+      "keywords": "supuestos fraccion fija equity diaria rebalanceo margen efectivo",
+      "description": "Qué incluye y qué no incluye la cartera."
+    },
+    {
+      "title": "Buenas prácticas al comparar",
+      "section": "Comparador y cartera",
+      "url": "comparador-cartera/#buenas-practicas",
+      "keywords": "comparar correlacion cointegracion causalidad diversificar",
+      "description": "Periodos comparables y límites de la diversificación."
+    },
+    {
+      "title": "Preguntas de instalación y cuenta",
+      "section": "Preguntas frecuentes",
+      "url": "preguntas-frecuentes/#instalacion",
+      "keywords": "instalacion python requisitos ram disco datos sistemas licencia offline contrasena",
+      "description": "Demo, requisitos, carpetas, licencia y contraseña."
+    },
+    {
+      "title": "Preguntas de datos y archivos",
+      "section": "Preguntas frecuentes",
+      "url": "preguntas-frecuentes/#datos",
+      "keywords": "datos archivos csv txt zip calendario descargar importar limpiar proveedor contenedor originales",
+      "description": "Descargar, importar, limpiar y formatos."
+    },
+    {
+      "title": "Preguntas de análisis y backtest",
+      "section": "Preguntas frecuentes",
+      "url": "preguntas-frecuentes/#backtest",
+      "keywords": "is oos wfa drawdown sharpe sobreajuste resultados web comparador",
+      "description": "IS/OOS, sobreajuste y comparación de sistemas."
+    },
+    {
+      "title": "Preguntas de exportación y soporte",
+      "section": "Preguntas frecuentes",
+      "url": "preguntas-frecuentes/#exportacion",
+      "keywords": "exportar tradingview mt5 ninjatrader bug soporte novedades arranque",
+      "description": "Exportación, reportes, novedades y arranque."
+    },
+    {
+      "title": "Glosario rápido",
+      "section": "Preguntas frecuentes",
+      "url": "preguntas-frecuentes/#glosario",
+      "keywords": "glosario proveedor contenedor limpiado setup sistema is oos wfa drawdown spread slippage",
+      "description": "Términos habituales de la aplicación."
+    }
+  ]
+}

@@ -3,14 +3,40 @@
 .help-header .text-link { font-size: 12px; }
 .help-header .brand .corporate-logo { object-fit: contain; border-radius: 50%; flex: 0 0 auto; background: #eef0f2; box-shadow: 0 2px 14px #0003; }
 .help-shell { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 54px; padding-block: 42px 90px; align-items: start; }
-.help-sidebar { position: sticky; top: 100px; background: var(--panel); border: 1px solid var(--border-soft); border-radius: 10px; padding: 18px; }
+.help-sidebar { position: sticky; top: 100px; background: var(--panel); border: 1px solid var(--border-soft); border-radius: 10px; padding: 16px; }
 .help-sidebar summary { cursor: pointer; color: var(--text-strong); font-size: 14px; font-weight: 600; }
-.help-sidebar nav { display: grid; gap: 5px; margin-top: 16px; }
-.help-sidebar a { border-radius: 5px; padding: 7px 10px; color: var(--text-muted); font-size: 12px; }
+.help-sidebar nav { display: grid; gap: 3px; margin-top: 12px; }
+.help-sidebar a { border-radius: 5px; padding: 4px 9px; color: var(--text-muted); font-size: 11.5px; line-height: 1.45; }
 .help-sidebar a:hover { background: #4fc3f70b; color: var(--accent); }
 .help-sidebar a[aria-current="page"] { color: var(--accent); background: #4fc3f715; border-left: 2px solid var(--accent); }
-.help-sidebar .help-sub { padding-left: 21px; }
-.help-sidebar .help-group { font-family: var(--font-mono); color: var(--text-soft); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 14px 10px 4px; }
+.help-sidebar .help-sub { padding-left: 19px; }
+.help-sidebar .help-group { font-family: var(--font-mono); color: var(--text-soft); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; padding: 9px 9px 2px; }
+.help-search { display: grid; gap: 6px; margin: 0 0 14px; }
+.help-search-label { font-family: var(--font-mono); color: var(--text-soft); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.help-search-input { width: 100%; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-deep); color: var(--text); padding: 8px 10px; font: inherit; font-size: 12px; line-height: 1.4; }
+.help-search-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.help-search-input::placeholder { color: var(--text-soft); }
+.help-search-input:disabled { opacity: .6; cursor: not-allowed; }
+.help-search-results { display: grid; gap: 4px; max-height: 320px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; padding: 1px; }
+.help-search-results[hidden] { display: none; }
+.help-search-results::-webkit-scrollbar { width: 7px; }
+.help-search-results::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.help-search-count, .help-search-empty { margin: 0 0 3px; color: var(--text-muted); font-size: 10.5px; line-height: 1.5; }
+.help-search-results a { display: block; padding: 7px 9px; border: 1px solid var(--border-soft); border-radius: 6px; background: var(--bg-deep); text-decoration: none !important; }
+.help-search-results a:hover, .help-search-results a:focus-visible { border-color: var(--accent); background: #4fc3f70b; }
+.help-search-results strong { display: block; color: var(--text-strong); font-size: 11.5px; line-height: 1.45; }
+.help-search-results span { display: block; color: var(--accent); font-size: 9.5px; margin-top: 2px; }
+.help-search-results small { display: block; color: var(--text-muted); font-size: 10px; line-height: 1.5; margin-top: 3px; }
+.help-index { margin-top: 14px; }
+.help-nav-collapse { margin: 1px 0; }
+.help-nav-collapse > summary { display: flex; align-items: center; gap: 5px; list-style: none; cursor: pointer; padding: 4px 9px; border-radius: 5px; color: var(--text-muted); font-size: 11.5px; font-weight: 400; line-height: 1.45; }
+.help-nav-collapse > summary::-webkit-details-marker { display: none; }
+.help-nav-collapse > summary::before { content: "▸"; color: var(--text-soft); font-size: 9px; line-height: 1; }
+.help-nav-collapse[open] > summary::before { content: "▾"; }
+.help-nav-collapse > summary:hover { background: #4fc3f70b; color: var(--accent); }
+.help-nav-collapse[open] > summary { color: var(--text-strong); }
+.help-nav-collapse a { display: block; }
+.help-nav-collapse .help-sub { padding-left: 24px; }
 .help-content { min-width: 0; max-width: 880px; }
 .help-breadcrumb { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; font-size: 12px; color: var(--text-muted); }
 .help-breadcrumb a { color: var(--accent); }
@@ -42,13 +68,22 @@
 .help-services strong { display: block; font-size: 16px; margin-bottom: 9px; }
 .help-services span { display: block; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
 .help-related { display: flex; flex-wrap: wrap; gap: 12px; margin: 38px 0 0; padding-top: 25px; border-top: 1px solid var(--border-soft); }
+.help-content .faq-list { max-width: none; margin: 18px 0 8px; }
+.help-content .faq-list summary { font-size: 15px; padding: 16px 5px; }
+.help-content .faq-list details p { max-width: none; font-size: 14px; line-height: 1.8; padding: 0 5px 18px; }
 .help-footer { border-top: 1px solid var(--border-soft); padding: 22px 0; color: var(--text-muted); font-size: 11px; }
 .help-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+@media (min-width: 821px) {
+  .help-sidebar { max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .help-sidebar::-webkit-scrollbar { width: 8px; }
+  .help-sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+}
 @media (max-width: 820px) {
   .help-shell { grid-template-columns: 1fr; gap: 28px; }
   .help-sidebar { position: static; }
   .help-sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .help-sidebar .help-group { grid-column: 1 / -1; }
+  .help-nav-collapse { grid-column: 1 / -1; }
 }
 @media (max-width: 460px) {
   .help-header .header-inner { align-items: flex-start; flex-direction: column; padding-block: 12px; gap: 10px; }

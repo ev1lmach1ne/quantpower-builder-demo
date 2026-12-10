@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Elegir un proveedor de datos, configurar el acceso, explorar el catálogo y descargar series por rango y temporalidad en QuantPower Builder.">
+  <link rel="canonical" href="https://quantpowerbuilder.com/ayuda/descargar/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/help.css">
+  <script src="../../assets/js/help.js" defer></script>
+  <title>Descargar datos — Ayuda de QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../">Volver a la web →</a></div></header>
+  <div class="container help-shell">
+    <aside class="help-sidebar">
+      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
+        <label class="help-search-label" for="help-search-input">Buscar en la ayuda</label>
+        <input id="help-search-input" class="help-search-input" type="search" placeholder="Ej.: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-controls="help-search-results" aria-expanded="false">
+        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
+      </div>
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="./" aria-current="page">Descargar datos</a>
+      <details class="help-nav-collapse">
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../analizador/">Analizador</a>
+      <a href="../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../constructor/">Constructor</a>
+      <a href="../backtester/">Backtester</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../soporte/">Soporte</a>
+      <a href="../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
+    <main id="contenido" class="help-content">
+      <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../">Ayuda</a><span>/</span><span>Descargar datos</span></nav>
+      <span class="eyebrow">QUANTPOWER BUILDER / AYUDA</span>
+      <h1>Descarga datos<br><span class="text-accent">con intención.</span></h1>
+      <p class="lead">Elige la fuente, configura el acceso, localiza el activo y decide el rango y la temporalidad antes de gastar tiempo o crédito.</p>
+      <div class="help-doc-meta" data-help-meta="descargar" aria-label="Versión de la aplicación y fecha de redacción">
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.3</span></span>
+        <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-12-10">10 de diciembre de 2026</time></span>
+      </div>
+      <div class="help-note"><p><strong>Proveedor y contenedor son cosas distintas.</strong> Un proveedor entrega precios de mercado por su API; un contenedor da acceso a archivos que ya están en un almacenamiento compatible. Si tus datos ya existen como CSV, empieza por <a href="../contenedores/">Contenedores</a>.</p></div>
+
+      <h2 id="fuentes">1. Elige una fuente</h2>
+      <p>El selector <strong>Fuente</strong> reúne los proveedores integrados. El botón <strong>+ Añadir fuente</strong> añade conectores externos y contenedores de archivos.</p>
+      <div class="help-table-wrap"><table><thead><tr><th>Fuente</th><th>Datos y límites</th><th>Acceso</th></tr></thead><tbody>
+        <tr><td><strong>Yahoo Finance</strong></td><td>Forex, metales, cripto, acciones, índices y ETFs. Intradía limitado: 1m durante 7 días, 5m/15m durante 60 días y 1h durante 730 días; el diario cubre el histórico disponible.</td><td>Sin clave</td></tr>
+        <tr><td><strong>Binance (CCXT)</strong></td><td>Cripto spot en pares USDT. 1m, 5m y 15m desde el listado del par; 1h y superiores por API.</td><td>Sin clave</td></tr>
+        <tr><td><strong>Dukascopy</strong></td><td>Forex majors, XAUUSD, XAGUSD, BTCUSD y ETHUSD. Descarga ticks y los convierte en velas: puede tardar mucho en históricos largos.</td><td>Sin clave</td></tr>
+        <tr><td><strong>Hyperliquid</strong></td><td>Perpetuos con un historial corto: alrededor de las últimas 5.000 velas por temporalidad. Útil para datos muy recientes.</td><td>Sin clave</td></tr>
+        <tr><td><strong>Alpaca</strong></td><td>Acciones y ETFs de EE. UU. Velas de 1m a 1d; el inicio depende de la fecha de listado. Feed IEX o SIP según el plan.</td><td>API Key ID y Secret Key</td></tr>
+        <tr><td><strong>HF Data Library</strong></td><td>Acciones y ETFs de EE. UU. desde 1m. Puede haber huecos; el backtest los conserva como advertencias. Descarga en sesión regular.</td><td>Registro, correo verificado y API key</td></tr>
+        <tr><td><strong>EODHD</strong></td><td>Acciones, ETFs, índices, forex y cripto de más de 60 bolsas. Diario desde el inicio de cotización; intradía y profundidad según plan. Incluye modo de prueba sin cuenta.</td><td>API Token</td></tr>
+        <tr><td><strong>Databento</strong></td><td>Futuros de CME Globex y Eurex. Continuo por volumen con rolls ajustados. Se paga por los datos descargados.</td><td>API Key y saldo</td></tr>
+        <tr><td><strong>OANDA</strong></td><td>Conector de forex, índices y materias primas. OHLC sobre precio medio, sin volumen real.</td><td>Credenciales de OANDA</td></tr>
+      </tbody></table></div>
+      <p>Cada entrada muestra si necesita clave y si sus datos incluyen volumen. Un proveedor sin volumen sigue siendo válido para precio, pero no para reglas que dependan de volumen o perfil de volumen.</p>
+
+      <h2 id="acceso">2. Configura el acceso</h2>
+      <ol>
+        <li>Selecciona la fuente y pulsa <strong>Configurar acceso</strong>.</li>
+        <li>Pega la clave o el token en el panel. En Alpaca necesitas la Key ID y la Secret Key; en el resto, una sola clave.</li>
+        <li>Pulsa <strong>Guardar</strong> y después <strong>Probar conexión</strong>. La prueba no descarga datos de mercado ni consume el saldo de Databento.</li>
+        <li>Revisa el punto de estado: conectado, comprobando, sin conexión o sin clave. Si falla, vuelve a copiar la credencial desde el portal del proveedor.</li>
+      </ol>
+      <p>EODHD permite <strong>Probar sin cuenta (demo)</strong> con un token público y unos tickers de ejemplo. Databento muestra el saldo estimado y el acceso a la facturación; antes de cada descarga calcula el coste y pide confirmación.</p>
+      <p>Las credenciales se guardan en la instalación local. No las compartas ni las incluyas en capturas o reportes de soporte.</p>
+
+      <h2 id="catalogo">3. Explora el catálogo</h2>
+      <ol>
+        <li>Pulsa <strong>Actualizar catálogo</strong>. La aplicación consulta los activos disponibles para esa fuente.</li>
+        <li>Usa el buscador para filtrar o escribe un ticker y pulsa <strong>Enter</strong> para intentar resolverlo directamente.</li>
+        <li>Selecciona un activo. La ficha muestra su nombre, el rango disponible y la primera fecha real con datos.</li>
+      </ol>
+      <p>La primera fecha se consulta con peticiones gratuitas y limita el calendario a las fechas que el proveedor tiene de verdad. Si un activo empieza más tarde de lo que esperabas, revisa su fecha de listado o la cobertura de tu plan.</p>
+
+      <h2 id="rango">4. Elige rango y temporalidad</h2>
+      <p>Marca <strong>Historial completo</strong> o define <strong>Inicio</strong> y <strong>Fin</strong>. También puedes arrastrar las asas de la barra de fechas. Después elige la temporalidad con los botones disponibles; la lista cambia según el proveedor y el activo.</p>
+      <ul>
+        <li><strong>Databento</strong> permite trabajar con datos tick a tick y con velas derivadas.</li>
+        <li><strong>Yahoo Finance, EODHD y Alpaca</strong> tienen límites de intradía distintos. El programa avisa cuando el rango supera lo disponible.</li>
+        <li><strong>Dukascopy</strong> convierte ticks en velas y puede tardar días en rangos de varias décadas.</li>
+        <li>Las temporalidades superiores que no ofrece la fuente se agregan a partir de una inferior, siempre que el proveedor lo permita.</li>
+      </ul>
+      <p>Si ya descargaste exactamente el mismo activo, rango y temporalidad, la aplicación te avisa antes de repetir la operación para que no pagues dos veces por los mismos datos.</p>
+
+      <h2 id="descarga">5. Descarga y sigue el progreso</h2>
+      <ol>
+        <li>Pulsa <strong>Descargar</strong>. Con Databento, revisa el coste estimado y confirma la operación.</li>
+        <li>Sigue el avance en el panel de actividad. Puedes desplegar el registro técnico y guardarlo si necesitas revisar un error.</li>
+        <li>Espera el aviso de descarga completada. Puedes detener una operación en curso.</li>
+        <li>Abre el <a href="../importar-limpiar/">Importador</a> para revisar el archivo y limpiarlo.</li>
+      </ol>
+      <p>Los archivos se guardan en la carpeta de datos, dentro de <code>Descargas/&lt;proveedor&gt;/&lt;categoría&gt;/&lt;activo&gt;/</code>. Descargar no ejecuta la limpieza ni incorpora nada a la base de datos: son pasos separados y conviene revisarlos.</p>
+      <div class="help-note"><p><strong>Descargas interrumpidas:</strong> si cierras la aplicación o se pierde la conexión, al volver se ofrece continuar. Con Databento solo se cobra la parte que faltaba. Si intentas cerrar con una descarga activa, la aplicación pregunta antes.</p></div>
+
+      <h2 id="contenedores">6. Archivos propios y contenedores</h2>
+      <p>Si tus datos ya están en una carpeta local, Google Drive, Dropbox, MEGA o un servidor SFTP, usa un <strong>contenedor</strong>. El catálogo reconoce CSV, TXT y ZIP; puedes obtener archivos concretos o miembros de un ZIP sin sincronizar la cuenta completa.</p>
+      <p>OneDrive ya no permite crear conexiones nuevas; si descargaste archivos con versiones anteriores, consulta <a href="../contenedores/onedrive/">su página</a> para localizarlos. La guía completa de contenedores está en <a href="../contenedores/">Contenedores</a>. Si el archivo está en el equipo, <a href="../contenedores/carpeta-local/">Carpeta local</a> es la vía más directa.</p>
+
+      <h2 id="problemas">Solución de problemas</h2>
+      <ul>
+        <li><strong>La fuente aparece desactivada:</strong> falta la clave o, en Google Drive/Dropbox, la instalación no tiene el client ID OAuth público. Revisa el panel de acceso.</li>
+        <li><strong>La prueba de conexión falla:</strong> copia de nuevo la clave, comprueba que no tenga espacios y verifica que la cuenta tenga permisos o saldo.</li>
+        <li><strong>El catálogo está vacío:</strong> actualízalo, revisa la conexión y confirma que el plan del proveedor incluye ese mercado.</li>
+        <li><strong>El calendario no llega hasta hoy:</strong> el proveedor puede limitar el rango o el activo puede tener una fecha de inicio posterior.</li>
+        <li><strong>La descarga se detiene:</strong> usa <strong>Reanudar</strong> si aparece la oferta; si no, revisa el registro técnico y el espacio libre en disco.</li>
+        <li><strong>Datos con huecos:</strong> algunos proveedores no cubren todas las sesiones. El Limpiador y el backtest los conservan como advertencias, sin inventar precios.</li>
+      </ul>
+      <div class="help-related"><a class="button button-outline" href="../">← Centro de ayuda</a><a class="button button-quiet" href="../importar-limpiar/">Importar y limpiar →</a></div>
+    </main>
+  </div>
+  <footer class="help-footer"><div class="container"><span>QuantPower Builder · Descargar datos</span><a href="../../">Volver a la web</a></div></footer>
+</body>
+</html>

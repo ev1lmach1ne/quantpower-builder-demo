@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Instalar la demo de QuantPower Builder, elegir la carpeta de datos y recorrer las pestañas principales de la aplicación.">
+  <link rel="canonical" href="https://quantpowerbuilder.com/ayuda/primeros-pasos/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/site.css"><link rel="stylesheet" href="../../assets/css/help.css">
+  <script src="../../assets/js/help.js" defer></script>
+  <title>Primeros pasos — Ayuda de QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../">Volver a la web →</a></div></header>
+  <div class="container help-shell">
+    <aside class="help-sidebar">
+      <div class="help-search" role="search" aria-label="Buscar en la ayuda">
+        <label class="help-search-label" for="help-search-input">Buscar en la ayuda</label>
+        <input id="help-search-input" class="help-search-input" type="search" placeholder="Ej.: stop, CSV, WFA…" autocomplete="off" spellcheck="false" aria-controls="help-search-results" aria-expanded="false">
+        <div id="help-search-results" class="help-search-results" role="region" aria-live="polite" hidden></div>
+      </div>
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="./" aria-current="page">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse">
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../analizador/">Analizador</a>
+      <a href="../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../constructor/">Constructor</a>
+      <a href="../backtester/">Backtester</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../soporte/">Soporte</a>
+      <a href="../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
+    <main id="contenido" class="help-content">
+      <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../">Ayuda</a><span>/</span><span>Primeros pasos</span></nav>
+      <span class="eyebrow">QUANTPOWER BUILDER / AYUDA</span>
+      <h1>De la descarga<br><span class="text-accent">al primer análisis.</span></h1>
+      <p class="lead">Instala la demo, elige dónde vivirá tu biblioteca de datos y recorre las seis pestañas que organizan el trabajo.</p>
+      <div class="help-doc-meta" data-help-meta="primeros-pasos" aria-label="Versión de la aplicación y fecha de redacción">
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.3</span></span>
+        <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-12-10">10 de diciembre de 2026</time></span>
+      </div>
+      <div class="help-note"><p><strong>Antes de empezar:</strong> la demo pública es un paquete portable para Windows de 64 bits. No necesitas instalar Python ni una base de datos: la aplicación prepara sus componentes locales cuando hacen falta.</p></div>
+
+      <h2 id="descarga">1. Descarga y descomprime</h2>
+      <ol>
+        <li>Entra en la sección <a href="../../#demo">Demo de la web</a> y descarga el ZIP de la versión que quieras probar.</li>
+        <li>Descomprime el paquete completo en una carpeta estable. Conserva la carpeta <code>_internal</code> junto al ejecutable; no muevas archivos sueltos.</li>
+        <li>Abre <code>QuantPowerBuilder.exe</code>. No ejecutes la aplicación desde dentro del ZIP: Windows necesita extraer todos los recursos antes de arrancar.</li>
+      </ol>
+      <p>La primera apertura puede tardar algo más porque prepara el entorno. Si Windows muestra un aviso de seguridad, comprueba que el paquete procede de la Release oficial antes de continuar.</p>
+      <div class="help-path">carpeta-del-programa\QuantPowerBuilder.exe</div>
+
+      <h2 id="carpeta-datos">2. Elige la carpeta de datos</h2>
+      <p>En el primer arranque, la aplicación pide una <strong>carpeta de datos</strong>. Ahí se organizan las descargas, los CSV originales, los archivos limpios y los informes:</p>
+      <div class="help-table-wrap"><table><thead><tr><th>Carpeta</th><th>Contenido</th></tr></thead><tbody>
+        <tr><td><code>Descargas</code></td><td>Datasets obtenidos de proveedores y contenedores, ordenados por fuente, categoría y activo.</td></tr>
+        <tr><td><code>Importados</code></td><td>Copias de los CSV originales que seleccionas en el Importador.</td></tr>
+        <tr><td><code>Limpiados</code></td><td>Datos validados y listos para analizar o ejecutar. Incluye <code>Limpiados/Informes</code>.</td></tr>
+        <tr><td><code>Limpiados/Informes</code></td><td>Análisis descriptivos exportados en PDF desde el Analizador.</td></tr>
+      </tbody></table></div>
+      <p>Puedes cambiar la ruta más adelante desde <strong>Ajustes → General</strong>. Si la cambias, reinicia la aplicación para que todas las pestañas usen la nueva ubicación. Los sistemas guardados, favoritos y resultados fijados se conservan junto al programa, no dentro de la carpeta de datos.</p>
+
+      <h2 id="acceso">3. Inicia sesión y revisa tu cuenta</h2>
+      <p>La pantalla de acceso valida tu cuenta y tu licencia. Desde ella también puedes abrir <strong>Ajustes</strong> antes de entrar. Una vez dentro, <strong>Ajustes → Cuenta</strong> muestra el correo, el estado de la licencia y la conexión con Discord; <strong>Ajustes → Soporte</strong> reúne las conversaciones con el equipo.</p>
+      <p>Si cierras sesión, la aplicación bloquea el acceso pero no cierra el programa: al volver a entrar conservas el trabajo de la sesión.</p>
+
+      <h2 id="recorrido">4. Recorre las seis pestañas</h2>
+      <p>El flujo de datos va en una dirección: descargar, importar, limpiar y, a partir de ahí, analizar o construir sistemas.</p>
+      <div class="help-table-wrap"><table><thead><tr><th>Pestaña</th><th>Para qué sirve</th></tr></thead><tbody>
+        <tr><td><strong>Descargar</strong></td><td>Conecta proveedores de mercado o contenedores de archivos, explora el catálogo y obtén series por rango y temporalidad.</td></tr>
+        <tr><td><strong>Importador</strong></td><td>Selecciona un CSV, revisa nombre, temporalidad, tipo de activo y calendario, y lanza la limpieza.</td></tr>
+        <tr><td><strong>Limpiador</strong></td><td>Consulta los históricos limpios, previsualiza el CSV y abre el análisis de un activo o de un rango concreto.</td></tr>
+        <tr><td><strong>Analizador</strong></td><td>Estudia la estadística del activo, sus regímenes, horarios y patrones antes de definir una hipótesis.</td></tr>
+        <tr><td><strong>Comparador</strong></td><td>Contrasta varios activos entre sí y revisa correlaciones, cointegración y carteras.</td></tr>
+        <tr><td><strong>Backtester</strong></td><td>Construye sistemas, configura costes y ejecución, lanza backtests, optimiza y exporta código.</td></tr>
+      </tbody></table></div>
+      <p>La barra superior reúne la versión, los ajustes y la ayuda; la barra inferior muestra la zona horaria activa. El activo seleccionado aparece en cada pestaña. El botón <strong>?</strong> abre la ayuda de la pestaña actual; en el Backtester también tienes <strong>Ayuda guiada</strong> para montar un sistema paso a paso.</p>
+
+      <h2 id="actualizar">5. Actualiza sin perder tu trabajo</h2>
+      <ol>
+        <li>Descarga la nueva Release y descomprímela en otra carpeta.</li>
+        <li>Antes de sustituir nada, conserva <code>config.json</code>, las carpetas <code>Sistemas</code>, <code>Favoritos</code> y <code>Ejecuciones</code>, y tu carpeta de datos.</li>
+        <li>Copia esos elementos en la nueva instalación o vuelve a apuntar <strong>Ajustes → General</strong> a la misma carpeta de datos.</li>
+        <li>Abre la nueva versión y comprueba que el estado de la licencia y la biblioteca son correctos.</li>
+      </ol>
+      <p>Las notas de cada versión están en <a href="../../#demo">la sección Demo</a> y en las Releases del proyecto. No borres la carpeta de datos al actualizar: ahí están tus históricos y tus informes.</p>
+
+      <h2>Primer sistema en cuatro pasos</h2>
+      <ol>
+        <li><a href="../descargar/">Descarga una serie</a> o añade un contenedor con tus archivos.</li>
+        <li><a href="../importar-limpiar/">Impórtala y límpiala</a> para incorporarla a la base local.</li>
+        <li><a href="../analizador/">Analiza el activo</a> para elegir la familia de estrategia.</li>
+        <li><a href="../constructor/">Construye un sistema</a> y <a href="../backtester/">ejecútalo en el Backtester</a>.</li>
+      </ol>
+      <div class="help-related"><a class="button button-outline" href="../">← Centro de ayuda</a><a class="button button-quiet" href="../descargar/">Descargar datos →</a></div>
+    </main>
+  </div>
+  <footer class="help-footer"><div class="container"><span>QuantPower Builder · Primeros pasos</span><a href="../../">Volver a la web</a></div></footer>
+</body>
+</html>
