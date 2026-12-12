@@ -1,6 +1,13 @@
 {
   "articulos": [
     {
+      "slug": "crear-sistemas-con-perfil-de-volumen",
+      "fecha": "2026-12-13",
+      "titulo": "Crear sistemas con el perfil de volumen: ventanas de lectura, HVN, LVN y gatillos",
+      "resumen": "Qué ventana de perfil leer, cómo usar POC, área de valor, HVN y LVN como filtro de un gatillo, qué errores evitar al programarlo y la idea de filtrar señales por zonas de alto y bajo volumen.",
+      "url": "https://quantpowerbuilder.com/articulos/crear-sistemas-con-perfil-de-volumen/"
+    },
+    {
       "slug": "relanzar-un-backtest-sin-sobreajuste",
       "fecha": "2026-12-09",
       "titulo": "Relanzar un backtest sin sobreajustar: cómo reajustar tus filtros paso a paso",

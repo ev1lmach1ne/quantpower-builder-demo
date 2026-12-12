@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111828">
+  <meta name="description" content="Qué ventana de perfil leer, cómo usar POC, área de valor, HVN y LVN como filtro de un gatillo, qué errores evitar al programarlo y la idea de filtrar señales por zonas de alto y bajo volumen.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Crear sistemas con el perfil de volumen: ventanas de lectura, HVN, LVN y gatillos — QuantPower Builder">
+  <meta property="og:description" content="Qué ventana de perfil leer, cómo usar POC, área de valor, HVN y LVN como filtro de un gatillo, qué errores evitar al programarlo y la idea de filtrar señales por zonas de alto y bajo volumen.">
+  <meta property="og:url" content="https://quantpowerbuilder.com/articulos/crear-sistemas-con-perfil-de-volumen/">
+  <meta property="og:image" content="https://quantpowerbuilder.com/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://quantpowerbuilder.com/articulos/crear-sistemas-con-perfil-de-volumen/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png" sizes="256x256" type="image/png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/articles.css">
+  <script type="module" src="../../assets/js/articles.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Crear sistemas con el perfil de volumen: ventanas de lectura, HVN, LVN y gatillos",
+  "description": "Qué ventana de perfil leer, cómo usar POC, área de valor, HVN y LVN como filtro de un gatillo, qué errores evitar al programarlo y la idea de filtrar señales por zonas de alto y bajo volumen.",
+  "datePublished": "2026-12-13",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Organization",
+    "name": "QuantPower Systems"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QuantPower Systems"
+  },
+  "mainEntityOfPage": "https://quantpowerbuilder.com/articulos/crear-sistemas-con-perfil-de-volumen/"
+}
+  </script>
+  <title>Crear sistemas con el perfil de volumen: ventanas de lectura, HVN, LVN y gatillos — QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="QuantPower Builder, inicio">
+        <img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="54" height="54" alt="Logo de QuantPower Systems">
+        <span><strong>QuantPower<span class="brand-light"> Builder</span></strong><small>by QuantPower Systems</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir navegación"><span></span><span></span><span></span></button>
+      <nav id="navegacion" class="main-nav" aria-label="Navegación principal">
+        <a href="../../#plataforma">Plataforma</a>
+        <a href="../../#analizador">Analizador</a>
+        <a href="../../#constructor">Constructor</a>
+        <a href="../../#backtesting">Backtesting</a>
+        <a href="../../#proyecto">Proyecto</a>
+        <a href="../" aria-current="page">Artículos</a>
+        <a class="button button-small button-outline nav-demo" href="../../#demo">Probar la demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="articles-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../../">Inicio</a><span aria-hidden="true">/</span><a href="../">Artículos</a></nav>
+      <article class="article" id="inicio">
+        <span class="eyebrow">Guía práctica · Perfil de volumen</span>
+        <h1 class="article-title">Crear sistemas con el perfil de volumen: ventanas de lectura, HVN, LVN y gatillos</h1>
+        <p class="article-meta">Publicado el <time datetime="2026-12-13">13 de diciembre de 2026</time> <span class="reading-time">· 7 min de lectura</span></p>
+        <div class="article-body">
+          <p class="lead">El perfil de volumen dice <em>dónde</em> se ha negociado, no <em>cuándo</em> entrar. Por eso casi siempre funciona mejor como contexto: un nivel o una zona que deja pasar, o no, la señal de otro gatillo. Aquí está cómo plantearlo, qué ventana leer y cómo filtrar por zonas.</p>
+          <aside class="callout"><strong>En pocas palabras.</strong> Elige una ventana acorde con tus operaciones, lee siempre perfiles cerrados y deja que el perfil diga <em>dónde</em> aceptar una señal. Lo que sigue son ideas de diseño para investigar, no resultados ni recetas.</aside>
+
+          <h2 id="lectura">1. Qué se lee en un perfil</h2>
+          <p>El perfil reparte el volumen por precios en lugar de por tiempo. De ese reparto salen cinco referencias:</p>
+          <ul>
+            <li><strong>POC</strong> (<em>Point of Control</em>): el precio con más volumen de la ventana.</li>
+            <li><strong>Área de valor</strong>, entre <strong>VAH</strong> y <strong>VAL</strong>: la zona que concentra el 70 % del volumen, por convenio.</li>
+            <li><strong>HVN</strong> (<em>High Volume Node</em>): un bulto del perfil. El mercado aceptó esos precios y suele frenarse o rotar en ellos.</li>
+            <li><strong>LVN</strong> (<em>Low Volume Node</em>): un hueco entre dos bultos. Se negoció poco: el precio suele cruzarlo deprisa o darse la vuelta en su borde.</li>
+          </ul>
+          <figure><svg viewBox="0 0 700 400" role="img" aria-label="Esquema de un perfil de volumen con POC, área de valor, nodos de alto volumen y un nodo de bajo volumen"><rect x="90" y="24" width="28.8" height="14" fill="#35507a" fill-opacity=".85"/><rect x="90" y="41" width="50.4" height="14" fill="#35507a" fill-opacity=".85"/><rect x="90" y="58" width="90.0" height="14" fill="#35507a" fill-opacity=".85"/><rect x="90" y="75" width="151.2" height="14" fill="#4fc3f7" fill-opacity=".85"/><rect x="90" y="92" width="252.0" height="14" fill="#4fc3f7" fill-opacity=".85"/><rect x="90" y="109" width="331.2" height="14" fill="#4fc3f7" fill-opacity=".85"/><rect x="90" y="126" width="360.0" height="14" fill="#f1c40f" fill-opacity=".85"/><rect x="90" y="143" width="309.6" height="14" fill="#4fc3f7" fill-opacity=".85"/><rect x="90" y="160" width="216.0" height="14" fill="#4fc3f7" fill-opacity=".85"/><rect x="90" y="177" width="122.4" height="14" fill="#4fc3f7" fill-opacity=".85"/><rect x="90" y="194" width="57.6" height="14" fill="#35507a" fill-opacity=".85"/><rect x="90" y="211" width="32.4" height="14" fill="#35507a" fill-opacity=".85"/><rect x="90" y="228" width="43.2" height="14" fill="#35507a" fill-opacity=".85"/><rect x="90" y="245" width="100.8" height="14" fill="#4fc3f7" fill-opacity=".85"/><rect x="90" y="262" width="172.8" height="14" fill="#4fc3f7" fill-opacity=".85"/><rect x="90" y="279" width="237.6" height="14" fill="#4fc3f7" fill-opacity=".85"/><rect x="90" y="296" width="187.2" height="14" fill="#4fc3f7" fill-opacity=".85"/><rect x="90" y="313" width="108.0" height="14" fill="#35507a" fill-opacity=".85"/><rect x="90" y="330" width="50.4" height="14" fill="#35507a" fill-opacity=".85"/><rect x="90" y="347" width="25.2" height="14" fill="#35507a" fill-opacity=".85"/><line x1="90" x2="520" y1="82" y2="82" stroke="#4fc3f7" stroke-dasharray="5 4"/><text x="530.0" y="86.0" fill="#4fc3f7" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">VAH</text><line x1="90" x2="520" y1="133" y2="133" stroke="#f1c40f" stroke-dasharray="5 4"/><text x="530.0" y="137.0" fill="#f1c40f" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">POC / HVN principal</text><line x1="90" x2="520" y1="218" y2="218" stroke="#e74c3c" stroke-dasharray="5 4"/><text x="530.0" y="222.0" fill="#e74c3c" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">LVN (hueco)</text><line x1="90" x2="520" y1="286" y2="286" stroke="#2ecc71" stroke-dasharray="5 4"/><text x="530.0" y="290.0" fill="#2ecc71" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">HVN secundario</text><line x1="90" x2="520" y1="303" y2="303" stroke="#4fc3f7" stroke-dasharray="5 4"/><text x="530.0" y="307.0" fill="#4fc3f7" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">VAL</text><text x="80.0" y="40.0" fill="#9aaec7" font-size="12" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">precio alto</text><text x="80.0" y="360.0" fill="#9aaec7" font-size="12" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">precio bajo</text><text x="270.0" y="386.0" fill="#c8d6e5" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">volumen negociado en cada precio</text></svg><figcaption>Esquema ilustrativo, no son datos de mercado. En azul y amarillo, el área de valor (aquí en dos tramos para que se vean los nodos).</figcaption></figure>
+          <p>Lo de «suele frenarse» y «suele cruzar deprisa» son hipótesis de la teoría de subasta. Hay que comprobarlas en tu activo antes de escribirlas en un sistema.</p>
+
+          <h2 id="ventanas">2. La ventana de lectura</h2>
+          <p>El mismo precio puede ser un nodo en el perfil semanal y un hueco en el de la última hora. La ventana es la primera decisión, y debe encajar con la duración de tus operaciones.</p>
+          <div class="table-wrap" role="region" aria-label="Ventanas de lectura del perfil" tabindex="0"><table><thead><tr><th>Ventana</th><th>Qué resume</th><th>Encaja con</th><th>Cuidado con</th></tr></thead><tbody><tr><td>Sesión o día anterior</td><td>La subasta completa de ayer</td><td>Intradía</td><td>Definir sesión regular o 24 h: cambian los niveles</td></tr><tr><td>Semana o mes anterior</td><td>Zonas de referencia amplias</td><td>Swing, o contexto de fondo</td><td>Niveles lejanos que casi nunca se tocan</td></tr><tr><td>Varias sesiones (compuesto)</td><td>Un rango de varios días</td><td>Mercados en balance</td><td>Mezclar tendencias distintas en un mismo perfil</td></tr><tr><td>Bloques de 30 min, 1 h o 4 h</td><td>La última subasta corta ya cerrada</td><td>Intradía rápido</td><td>Pocas velas por perfil: niveles ruidosos</td></tr><tr><td>Rodante (últimas N velas)</td><td>Una ventana que se desplaza</td><td>Plataformas como TradingView</td><td>Los niveles se mueven en cada vela</td></tr></tbody></table></div>
+          <p>La regla que no admite excepciones: <strong>lee perfiles cerrados</strong>. El POC final de hoy incluye el volumen de la tarde; si tu sistema lo usa para entrar por la mañana, está mirando el futuro. El perfil en formación solo vale tal como estaba en ese instante, y al probarlo hay que reconstruirlo vela a vela. También hay que saber de dónde sale el volumen: con datos OHLCV el reparto por precios es una estimación, no el volumen real de cada precio.</p>
+
+          <h2 id="programar">3. Cómo convertirlo en reglas</h2>
+          <p>Un perfil se entiende de un vistazo en el gráfico, pero un sistema necesita números y condiciones. Cinco criterios:</p>
+          <ul>
+            <li><strong>Contexto, no señal.</strong> Que el precio esté en una zona no dice cuándo entrar. El perfil acepta o descarta lo que propone otro gatillo.</li>
+            <li><strong>Niveles con valor definido.</strong> Cada referencia (POC, VAH, VAL, HVN, LVN) debe ser un precio concreto en cada vela. «Hay un nodo por ahí» no se puede probar.</li>
+            <li><strong>Perfiles con varios bultos.</strong> No todos tienen forma de campana. Con dos o tres nodos, el área de valor puede incluir un hueco: comprueba qué hace tu cálculo en esos días.</li>
+            <li><strong>Confluencia de ventanas, con medida.</strong> Exigir que dos ventanas coincidan (por ejemplo 1 hora y 4 horas) puede afinar la zona, pero cada condición deja menos operaciones.</li>
+            <li><strong>Pocos ajustes.</strong> Ventana, tamaño de fila, porcentaje del área de valor y número de nodos ya son cuatro diales. Si el resultado solo aparece con una combinación, no es fiable.</li>
+          </ul>
+
+          <h2 id="escenarios">4. Cinco escenarios y sus configuraciones</h2>
+          <div class="table-wrap" role="region" aria-label="Escenarios de uso del perfil" tabindex="0"><table><thead><tr><th>Escenario</th><th>Condición para largos</th><th>Gatillo que acompaña</th><th>Invalidación habitual</th></tr></thead><tbody><tr><td>Aceptación fuera del valor</td><td>Cierre sobre el VAH anterior</td><td>Ruptura: Donchian, Initial Balance</td><td>Vuelta al área de valor</td></tr><tr><td>Regreso al valor</td><td>El precio salió por abajo y vuelve a cerrar sobre el VAL</td><td>Reversión: RSI, Bollinger, vela de rechazo</td><td>Nuevo mínimo del movimiento</td></tr><tr><td>Apoyo en un HVN</td><td>Cierre sobre el nodo, tras un retroceso hasta él</td><td>Retroceso: media, RSI en tendencia</td><td>Cierre bajo el nodo</td></tr><tr><td>Paso por un LVN</td><td>Cierre por encima del hueco</td><td>Impulso: rango amplio, volumen relativo</td><td>Vuelta al otro lado del hueco</td></tr><tr><td>Recorrido del área de valor</td><td>Abre bajo el VAL, vuelve a entrar y se mantiene dentro; objetivo, el VAH</td><td>Dos cierres seguidos dentro del área</td><td>Cierre de nuevo por debajo del VAL</td></tr></tbody></table></div>
+          <p>Los cortos son el espejo. En los LVN la clave es el borde: un sistema puede operar el cruce (impulso) o el rechazo (reversión), pero no los dos con la misma regla. Y si el hueco es estrecho frente a tu stop, no sirve como objetivo.</p>
+
+          <h3>El perfil como filtro y otro indicador como gatillo</h3>
+          <p>Para que las dos piezas aporten, el gatillo debe decidir el momento y el perfil el lugar:</p>
+          <ul>
+            <li><strong>Ruptura de canal + aceptación:</strong> solo se compra la ruptura si ya se cierra por encima del área de valor anterior.</li>
+            <li><strong>Initial Balance + LVN:</strong> la ruptura de la primera hora vale si el precio ya ha dejado atrás el hueco que tenía encima.</li>
+            <li><strong>RSI o Bollinger + área de valor:</strong> la sobreventa solo se compra junto al VAL o a un HVN, no en mitad del rango.</li>
+            <li><strong>VWAP o media + HVN:</strong> la tendencia la marca la media; el nodo marca dónde esperar el retroceso.</li>
+            <li><strong>ADX o Efficiency Ratio como régimen:</strong> en balance, reversión hacia el POC; en tendencia, aceptación. Es un segundo filtro: cada uno que añades quita operaciones y suma opciones de sobreajuste.</li>
+          </ul>
+
+          <h2 id="zonas">5. La idea: filtrar la señal por zonas HVN y LVN</h2>
+          <p>Las condiciones habituales comparan el precio con una línea: por encima del VAH, por debajo del POC. Pero un nodo no es una línea, es una franja de precios. La idea es tratarlo así: definir una <strong>zona</strong> alrededor del HVN o del LVN y dejar que el sistema opere solo cuando su señal aparece dentro de ese rango.</p>
+          <figure><svg viewBox="0 0 760 345" role="img" aria-label="Esquema de un filtro por zonas: solo pasan las señales que aparecen dentro de una banda alrededor de un nodo de alto o bajo volumen"><rect x="40" y="70" width="680" height="50" fill="#2ecc71" fill-opacity=".14"/><line x1="40" x2="720" y1="95.0" y2="95.0" stroke="#2ecc71" stroke-dasharray="6 4"/><rect x="40" y="190" width="680" height="50" fill="#e74c3c" fill-opacity=".14"/><line x1="40" x2="720" y1="215.0" y2="215.0" stroke="#e74c3c" stroke-dasharray="6 4"/><polyline fill="none" stroke="#c8d6e5" stroke-width="2" points="40,40 100,95 150,60 210,100 270,140 330,165 390,215 440,235 500,170 560,150 620,205 720,290"/><rect x="366" y="47" width="354" height="19" rx="4" fill="#141d33"/><text x="712.0" y="61.0" fill="#2ecc71" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">Zona HVN: señales permitidas para reversión o retroceso</text><rect x="366" y="167" width="354" height="19" rx="4" fill="#141d33"/><text x="712.0" y="181.0" fill="#e74c3c" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">Zona LVN: señales permitidas para impulso o rechazo</text><circle cx="210" cy="100" r="7" fill="#4fc3f7"/><circle cx="330" cy="165" r="7" fill="none" stroke="#9aaec7" stroke-width="2"/><circle cx="440" cy="235" r="7" fill="#4fc3f7"/><circle cx="560" cy="150" r="7" fill="none" stroke="#9aaec7" stroke-width="2"/><circle cx="70" cy="320" r="6" fill="#4fc3f7"/><text x="84.0" y="325.0" fill="#c8d6e5" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">señal dentro de la zona: pasa</text><circle cx="360" cy="320" r="6" fill="none" stroke="#9aaec7" stroke-width="2"/><text x="374.0" y="325.0" fill="#c8d6e5" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">señal fuera de la zona: se descarta</text></svg><figcaption>Esquema de la idea, no son datos de mercado ni resultados.</figcaption></figure>
+          <ul>
+            <li><strong>Ancho de la zona:</strong> las filas contiguas del perfil que forman el nodo, o un margen proporcional a la volatilidad, por ejemplo una fracción del ATR.</li>
+            <li><strong>En un HVN</strong> se esperaría rotación: tiene sentido con gatillos de reversión o de retroceso.</li>
+            <li><strong>En un LVN</strong> se esperaría una decisión rápida: cruce con impulso o rechazo en el borde. Son dos sistemas distintos.</li>
+            <li><strong>Acotaciones:</strong> la zona puede leerse del perfil de la sesión anterior, de la semana o de un bloque corto, y combinarse, por ejemplo un LVN de 30 minutos dentro del área de valor del día.</li>
+            <li><strong>Dirección:</strong> la zona no la indica. La da el gatillo, o la posición del precio respecto al POC.</li>
+          </ul>
+          <p>Antes de creer en una zona, conviene compararla con un control: el mismo filtro sobre una franja del mismo ancho colocada sin mirar el volumen. Si funciona igual, el volumen no estaba aportando nada.</p>
+
+          <h2 id="builder">6. En qué punto está QuantPower Builder</h2>
+          <p>El perfil de volumen de la aplicación todavía está en desarrollo. Hoy ofrece niveles (POC, VAH, VAL, HVN y LVN) que se pueden usar en condiciones, con anclajes de día en adelante. <strong>El filtro por zonas descrito arriba aún no se puede construir</strong>, y tampoco elegir en el editor bloques de 30 minutos, 1 hora o 4 horas. Este artículo plantea hacia dónde tiene sentido investigar.</p>
+
+          <h2 id="lista">7. Lista antes de dar un filtro por bueno</h2>
+          <ol>
+            <li>La hipótesis está escrita antes de probar: qué gatillo, qué zona y por qué.</li>
+            <li>El perfil que se lee está cerrado en el momento de la señal.</li>
+            <li>La ventana encaja con la duración media de las operaciones.</li>
+            <li>Quedan suficientes operaciones y el resultado aguanta en ventanas y filas parecidas.</li>
+            <li>Se compara contra un control sin volumen.</li>
+            <li>Los costes están incluidos y queda un tramo de datos que no has mirado.</li>
+          </ol>
+          <p class="note">Este artículo es divulgativo. Las configuraciones son ideas sin resultados de backtest asociados y no son una recomendación de inversión.</p>
+        </div>
+        <div class="article-end">
+          <a class="button button-quiet" href="../">← Todos los artículos</a>
+          <a class="button button-outline" href="../../#demo">Probar la demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="48" height="48" loading="lazy" alt="Logo de QuantPower Systems"><span><strong>QuantPower<span class="brand-light"> Systems</span></strong><small>Construyendo herramientas para investigar.</small></span></a><nav aria-label="Navegación del pie"><a href="../../#analizador">Analizador</a><a href="../../#constructor">Constructor</a><a href="../../#backtesting">Backtesting</a><a href="../">Artículos</a><a href="../../#demo">Demo</a><a href="mailto:info@quantpowerbuilder.com">Contacto</a><a href="https://github.com/ev1lmach1ne/quantpower-builder-demo" target="_blank" rel="noopener noreferrer">Proyecto web <svg class="icon"><use href="#i-external"/></svg></a></nav></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> QuantPower Systems</span><span>QuantPower Builder · Portfolio de producto</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body>
+</html>
