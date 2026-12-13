@@ -914,3 +914,10 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
 .table-scroll { max-height: 520px; overflow-y: auto; }
 .table-scroll thead th { position: sticky; top: 0; background: #0f1a2e; z-index: 1; }
 @media (max-width: 640px) { .tc-kind { margin-left: 0; width: 100%; } .tc-help { font-size: 8px; } }
+
+/* Reloj de desarrollo, en pequeño junto a la versión */
+.hero-release { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-bottom: 20px; }
+.hero-release .hero-version { margin-bottom: 0; }
+.dev-clock { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dev-clock strong { font-weight: 500; color: var(--accent); }
+.dev-clock small { display: block; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }

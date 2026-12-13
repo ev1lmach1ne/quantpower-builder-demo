@@ -5,10 +5,12 @@ import { initExportExample, initNavigation } from "./ui.js";
 import { initAnalyzer } from "./analyzer.js";
 import { initVentaja } from "./ventaja.js";
 import { initPasarela } from "./pasarela.js";
+import { initReloj } from "./reloj.js";
 import "./discord.js";
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
 initNavigation();
+initReloj();
 initBuilder();
 initExportExample();
 initDownloadFeedback();
