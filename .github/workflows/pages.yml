@@ -51,6 +51,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Esperar a que Pages vea el artefacto
+        run: sleep 10
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
