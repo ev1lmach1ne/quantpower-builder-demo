@@ -1,6 +1,13 @@
 {
   "articulos": [
     {
+      "slug": "arquitectura-de-sistemas-algoritmicos",
+      "fecha": "2026-12-16",
+      "titulo": "Arquitectura de sistemas algorítmicos: lo que hay que configurar antes de dejar operar un robot",
+      "resumen": "Datos, velas, reglas, tamaño, órdenes, límites y seguimiento: las decisiones que convierten un sistema probado en un robot que puede operar solo sin saltarse el riesgo ni duplicar órdenes.",
+      "url": "https://quantpowerbuilder.com/articulos/arquitectura-de-sistemas-algoritmicos/"
+    },
+    {
       "slug": "crear-sistemas-con-perfil-de-volumen",
       "fecha": "2026-12-13",
       "titulo": "Crear sistemas con el perfil de volumen: ventanas de lectura, HVN, LVN y gatillos",
