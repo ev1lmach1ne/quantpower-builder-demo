@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111828">
+  <meta name="description" content="De dónde sale el Efficiency Ratio de Perry J. Kaufman, cómo se calcula, qué significa cada valor y cómo usarlo para filtrar un sistema: solo operar tendencia cuando el mercado va directo.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="El Ratio de Eficiencia de Kaufman (ER): qué mide y cómo usarlo como filtro de tus sistemas — QuantPower Builder">
+  <meta property="og:description" content="De dónde sale el Efficiency Ratio de Perry J. Kaufman, cómo se calcula, qué significa cada valor y cómo usarlo para filtrar un sistema: solo operar tendencia cuando el mercado va directo.">
+  <meta property="og:url" content="https://quantpowerbuilder.com/articulos/ratio-de-eficiencia-kaufman-er/">
+  <meta property="og:image" content="https://quantpowerbuilder.com/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://quantpowerbuilder.com/articulos/ratio-de-eficiencia-kaufman-er/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png" sizes="256x256" type="image/png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/articles.css">
+  <script type="module" src="../../assets/js/articles.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "El Ratio de Eficiencia de Kaufman (ER): qué mide y cómo usarlo como filtro de tus sistemas",
+  "description": "De dónde sale el Efficiency Ratio de Perry J. Kaufman, cómo se calcula, qué significa cada valor y cómo usarlo para filtrar un sistema: solo operar tendencia cuando el mercado va directo.",
+  "datePublished": "2026-12-20",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Organization",
+    "name": "QuantPower Systems"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QuantPower Systems"
+  },
+  "mainEntityOfPage": "https://quantpowerbuilder.com/articulos/ratio-de-eficiencia-kaufman-er/"
+}
+  </script>
+  <title>El Ratio de Eficiencia de Kaufman (ER): qué mide y cómo usarlo como filtro de tus sistemas — QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="QuantPower Builder, inicio">
+        <img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="54" height="54" alt="Logo de QuantPower Systems">
+        <span><strong>QuantPower<span class="brand-light"> Builder</span></strong><small>by QuantPower Systems</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir navegación"><span></span><span></span><span></span></button>
+      <nav id="navegacion" class="main-nav" aria-label="Navegación principal">
+        <a href="../../#plataforma">Plataforma</a>
+        <a href="../../#analizador">Analizador</a>
+        <a href="../../#constructor">Constructor</a>
+        <a href="../../#backtesting">Backtesting</a>
+        <a href="../../#proyecto">Proyecto</a>
+        <a href="../" aria-current="page">Artículos</a>
+        <a class="button button-small button-outline nav-demo" href="../../#demo">Probar la demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="articles-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../../">Inicio</a><span aria-hidden="true">/</span><a href="../">Artículos</a></nav>
+      <article class="article" id="inicio">
+        <span class="eyebrow">Guía práctica · Ratio de eficiencia</span>
+        <h1 class="article-title">El Ratio de Eficiencia de Kaufman (ER): qué mide y cómo usarlo como filtro de tus sistemas</h1>
+        <p class="article-meta">Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time> <span class="reading-time">· 7 min de lectura</span></p>
+        <div class="article-body">
+          <p class="lead">Dos mercados pueden subir lo mismo en diez días y haber sido muy distintos: uno fue en línea recta y el otro, un vaivén agotador. El Ratio de Eficiencia (ER) pone un número a esa diferencia. Aquí está de dónde sale, cómo se calcula, qué significa cada valor y cómo aprovecharlo para que un sistema de tendencia no opere cuando el mercado solo hace ruido.</p>
+          <aside class="callout"><strong>En pocas palabras.</strong> El ER mide cuánto del camino recorrido por el precio acabó siendo avance neto. Vale entre 0 y 1: cerca de 1, mercado direccional; cerca de 0, ruido. Como filtro, permite que un sistema de tendencia solo entre cuando el mercado va directo.</aside>
+
+          <h2 id="origen">1. De dónde sale</h2>
+          <p>El indicador lo propuso <strong>Perry J. Kaufman</strong>, analista y autor de <em>Trading Systems and Methods</em>, a mediados de los años noventa, como pieza de su media móvil adaptativa (KAMA). La idea viene de la ingeniería de señales: en cualquier medida hay una parte de señal y otra de ruido, y conviene saber cuál domina. Kaufman la aplicó al precio: la señal es el avance neto y el ruido es todo el vaivén que se recorre por el camino.</p>
+
+          <h2 id="calculo">2. Cómo se calcula</h2>
+          <p>Para una ventana de <em>n</em> velas:</p>
+          <p><strong>ER = |cierre actual − cierre de hace n velas| ÷ suma de |cambio de cada vela| en esas n velas</strong></p>
+          <p>El numerador es lo que el precio avanzó en neto, en línea recta. El denominador es todo lo que recorrió para lograrlo. Un ejemplo con cinco cierres: 100, 102, 101, 104 y 105. El avance neto es 5. El recorrido es 2 + 1 + 3 + 1 = 7. El ER vale 5 ÷ 7 = 0,71.</p>
+          <figure><svg viewBox="0 0 720 262" role="img" aria-label="Dos recorridos de precio con el mismo punto de partida y de llegada: uno directo y otro con mucho vaivén"><rect x="20" y="10" width="320" height="190" rx="10" fill="#111c30" stroke="#2a3a55"/><polyline fill="none" stroke="#2ecc71" stroke-width="2.4" points="40,185 80,165 120,150 160,133 200,115 240,97 280,77 320,55"/><circle cx="40" cy="185" r="4.5" fill="#c8d6e5"/><circle cx="320" cy="55" r="4.5" fill="#c8d6e5"/><text x="180.0" y="228.0" fill="#c8d6e5" font-size="14" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Recorrido directo: ER cercano a 1</text><rect x="360" y="10" width="320" height="190" rx="10" fill="#111c30" stroke="#2a3a55"/><polyline fill="none" stroke="#e74c3c" stroke-width="2.4" points="380,185 405,135 430,165 455,105 480,145 505,85 530,125 555,75 580,110 605,65 630,95 660,55"/><circle cx="380" cy="185" r="4.5" fill="#c8d6e5"/><circle cx="660" cy="55" r="4.5" fill="#c8d6e5"/><text x="520.0" y="228.0" fill="#c8d6e5" font-size="14" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Recorrido con ruido: ER cercano a 0</text><text x="360.0" y="252.0" fill="#9aaec7" font-size="12.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">Los dos van del mismo punto al mismo punto. El de la derecha recorre mucho más camino para llegar.</text></svg><figcaption>Esquema ilustrativo, no son datos de mercado.</figcaption></figure>
+          <p>Una nota técnica: QuantPower Builder calcula el ER sobre retornos logarítmicos en lugar de diferencias de precio. La idea es la misma y el resultado es comparable entre activos de precios muy distintos.</p>
+
+          <h2 id="valores">3. Qué significan los valores</h2>
+          <ul>
+            <li><strong>Cerca de 1:</strong> el precio avanzó casi sin retrocesos. Hay dirección limpia, al alza o a la baja.</li>
+            <li><strong>Cerca de 0:</strong> el precio se movió mucho y acabó casi donde empezó. Ruido, rango o mercado indeciso.</li>
+            <li><strong>No dice la dirección.</strong> Un ER de 0,8 sirve igual para una subida que para una caída. Hay que combinarlo con otra señal que decida el lado.</li>
+            <li><strong>Depende de la ventana.</strong> Con pocas velas, el ER sube con facilidad; con muchas, casi nunca llega a valores altos.</li>
+          </ul>
+          <p>Los umbrales que usa QuantPower Builder en su filtro son 0,5 (por encima, tendencia) y 0,3 (por debajo, ruido o rango). Esta tabla muestra cuánto tiempo pasa el futuro del S&amp;P 500 diario (2000-2026) en cada zona según la ventana elegida:</p>
+          <div class="table-wrap" role="region" aria-label="Reparto del ER según la ventana" tabindex="0"><table><thead><tr><th>Ventana del ER</th><th>ER &lt; 0,3 (ruido)</th><th>Entre 0,3 y 0,5</th><th>ER &gt; 0,5 (tendencia)</th><th>ER medio</th></tr></thead><tbody><tr><td>5 velas</td><td>36,5 %</td><td>19,9 %</td><td>43,5 %</td><td>0,46</td></tr><tr><td>10 velas</td><td>52,5 %</td><td>24,8 %</td><td>22,6 %</td><td>0,32</td></tr><tr><td>20 velas</td><td>69,2 %</td><td>23,1 %</td><td>7,8 %</td><td>0,24</td></tr><tr><td>50 velas</td><td>89,8 %</td><td>9,6 %</td><td>0,5 %</td><td>0,15</td></tr></tbody></table></div>
+          <p>Con 5 velas, el mercado pasa el 43,5 % del tiempo por encima de 0,5; con 20 velas, solo el 7,8 %; con 50, el 0,5 %. Por eso los umbrales no tienen sentido sin la ventana: el mismo 0,5 es una condición habitual con 5 velas y una rareza con 50.</p>
+
+          <h2 id="kama">4. La media móvil adaptativa (KAMA)</h2>
+          <p>Kaufman usó el ER para decidir cuánto debe suavizar una media. Si el ER es alto, la media se acerca al precio y reacciona rápido; si es bajo, se aleja y filtra el ruido. La constante de suavizado se calcula así:</p>
+          <p><strong>SC = [ER × (2/(rápida+1) − 2/(lenta+1)) + 2/(lenta+1)]²</strong>, con valores habituales de 2 para la rápida, 30 para la lenta y 10 velas para el ER. Cada valor de la media se mueve hacia el precio una fracción SC de la distancia que los separa. QuantPower Builder incluye KAMA como indicador y plantilla.</p>
+
+          <h2 id="filtro">5. El ER como filtro de régimen</h2>
+          <p>Un sistema de ruptura gana cuando el mercado se mueve con dirección y pierde cuando rebota dentro de un rango. El ER sirve para dejar pasar solo las entradas del primer caso. La regla es simple: <em>entra solo si el ER está por encima de 0,5</em>. El filtro actúa solo sobre las <strong>entradas</strong>: las salidas nunca se bloquean, para no dejar una posición abierta sin poder cerrarla.</p>
+          <p>Lo probamos con el motor de la aplicación sobre el sistema «Breakout de canal (Donchian)» con sus valores de fábrica, en el futuro del S&amp;P 500 diario entre 2000 y 2026, con costes de 0,01 % por lado:</p>
+          <div class="table-wrap" role="region" aria-label="Donchian con y sin filtro de ER" tabindex="0"><table><thead><tr><th>Filtro de entrada</th><th>Operaciones</th><th>Aciertos</th><th>R medio</th><th>PF</th><th>PF desde 2020</th></tr></thead><tbody><tr><td>Sin filtro</td><td>224</td><td>31,7 %</td><td>-0,002</td><td>0,98</td><td>1,02 (59 op.)</td></tr><tr><td>Solo con ER(5) &gt; 0,5</td><td>167</td><td>37,7 %</td><td>0,168</td><td>1,30</td><td>1,22 (46 op.)</td></tr><tr><td>Solo con ER(10) &gt; 0,5</td><td>133</td><td>36,1 %</td><td>0,116</td><td>1,21</td><td>1,18 (36 op.)</td></tr><tr><td>Solo con ER(20) &gt; 0,5</td><td>49</td><td>44,9 %</td><td>0,191</td><td>1,39</td><td>1,82 (10 op.)</td></tr><tr><td>Solo con ER(10) &lt; 0,3</td><td>138</td><td>34,1 %</td><td>-0,023</td><td>0,94</td><td>0,86 (34 op.)</td></tr></tbody></table></div>
+          <figure><svg viewBox="0 0 700 266" role="img" aria-label="Factor de beneficio del Donchian sin filtro y con distintos filtros de ER"><line x1="200" x2="200" y1="14" y2="244" stroke="#35507a"/><line x1="387.5" x2="387.5" y1="16" y2="246" stroke="#f1c40f" stroke-dasharray="5 4"/><text x="387.5" y="12.0" fill="#f1c40f" font-size="12" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">PF = 1</text><text x="190.0" y="46.0" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">Sin filtro</text><rect x="200" y="26" width="183.1" height="28" fill="#4fc3f7" fill-opacity=".85"/><text x="391.1" y="46.0" fill="#c8d6e5" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">0,98  (224 op.)</text><text x="190.0" y="92.0" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">ER(5) > 0,5</text><rect x="200" y="72" width="243.4" height="28" fill="#2ecc71" fill-opacity=".85"/><text x="451.4" y="92.0" fill="#c8d6e5" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">1,30  (167 op.)</text><text x="190.0" y="138.0" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">ER(10) > 0,5</text><rect x="200" y="118" width="226.6" height="28" fill="#2ecc71" fill-opacity=".85"/><text x="434.6" y="138.0" fill="#c8d6e5" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">1,21  (133 op.)</text><text x="190.0" y="184.0" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">ER(20) > 0,5</text><rect x="200" y="164" width="260.4" height="28" fill="#2ecc71" fill-opacity=".85"/><text x="468.4" y="184.0" fill="#c8d6e5" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">1,39  (49 op.)</text><text x="190.0" y="230.0" fill="#c8d6e5" font-size="13" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">ER(10) < 0,3</text><rect x="200" y="210" width="176.6" height="28" fill="#e74c3c" fill-opacity=".85"/><text x="384.6" y="230.0" fill="#c8d6e5" font-size="13" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">0,94  (138 op.)</text></svg><figcaption>Factor de beneficio (PF) y número de operaciones, S&amp;P 500 diario, 2000-2026. Backtest de ejemplo: los resultados pasados no garantizan resultados futuros.</figcaption></figure>
+          <p>Lo que se ve:</p>
+          <ul>
+            <li>Sin filtro, el Donchian queda en el punto de equilibrio: factor de beneficio de 0,98 y 224 operaciones.</li>
+            <li>Con ER(5) &gt; 0,5, el factor de beneficio sube a 1,30 con 167 operaciones. Con ER(10) &gt; 0,5, a 1,21 con 133.</li>
+            <li>Con ER(20) &gt; 0,5 sube a 1,39, pero con 49 operaciones: la muestra es pequeña y el dato es frágil.</li>
+            <li>El filtro contrario, operar el Donchian solo con ER bajo, no mejora nada. Es el control que confirma que lo que importa es la dirección del mercado.</li>
+            <li>La mejora se mantiene en el tramo posterior a 2020, que se separó para comprobarlo.</li>
+          </ul>
+          <p>Son datos de un sistema y un mercado, no una regla universal. Y el filtro no crea ventaja de la nada: descarta las operaciones que caen en mercado sin dirección, que en este caso eran las que restaban.</p>
+
+          <h2 id="practica">6. Cómo usarlo en la práctica</h2>
+          <ul>
+            <li><strong>Con sistemas de ruptura o seguimiento de tendencia:</strong> deja entrar solo con ER alto. Es el uso con más sentido.</li>
+            <li><strong>Con sistemas de reversión:</strong> la lógica contraria, entrar solo con ER bajo. Compruébalo: no toda reversión mejora con ese filtro, y hay que verlo en cada sistema.</li>
+            <li><strong>Elige la ventana según la duración de tus operaciones.</strong> Una ventana corta reacciona rápido y deja pasar muchas operaciones; una larga es más exigente y deja pocas.</li>
+            <li><strong>No busques el umbral perfecto.</strong> Con pocos cambios de umbral y ventana ya se puede acabar ajustando al pasado. Deja los umbrales en 0,5 y 0,3 y prueba unas pocas ventanas.</li>
+            <li><strong>Úsalo como media adaptativa</strong> (KAMA) en lugar de una media fija, si quieres que el suavizado se ajuste solo al mercado.</li>
+          </ul>
+
+          <h2 id="builder">7. Dónde está en QuantPower Builder</h2>
+          <p>En el constructor de sistemas, dentro de los filtros de entrada, el apartado <strong>Régimen</strong> ofrece «Tendencia (ER)» y «Rango (ER)» con la ventana que elijas (10 velas de fábrica). El ER también está disponible como indicador en las condiciones de entrada y salida, igual que KAMA, y puedes comprobar el efecto en Resultados comparando el sistema con y sin filtro, y con un tramo de datos reservado.</p>
+
+          <h2 id="limites">8. Límites</h2>
+          <ul>
+            <li>El ER es retrospectivo: dice lo que ha pasado, no lo que va a pasar. Un mercado puede pasar de ruido a tendencia justo cuando el filtro todavía lo bloquea.</li>
+            <li>Un ER alto llega tarde al inicio de una tendencia: parte del movimiento se pierde mientras la ventana se llena.</li>
+            <li>Un buen resultado en un solo activo y un solo sistema es una pista, no una prueba. Repite en otros mercados y en otros tramos.</li>
+          </ul>
+
+          <h2 id="lista">9. Lista antes de darlo por bueno</h2>
+          <ol>
+            <li>La hipótesis está escrita antes de probar: qué tipo de sistema y por qué el ER debería ayudarle.</li>
+            <li>La ventana encaja con la duración de tus operaciones.</li>
+            <li>Quedan suficientes operaciones con el filtro activado.</li>
+            <li>La mejora aguanta en ventanas parecidas y en un tramo de datos que no has mirado.</li>
+            <li>Has probado el filtro contrario como control.</li>
+            <li>Los costes están incluidos.</li>
+          </ol>
+          <p class="note">Este artículo es divulgativo. Las cifras son un backtest de ejemplo con costes supuestos y los resultados pasados no garantizan resultados futuros. No es una recomendación de inversión.</p>
+        </div>
+        <div class="article-end">
+          <a class="button button-quiet" href="../">← Todos los artículos</a>
+          <a class="button button-outline" href="../../#demo">Probar la demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="48" height="48" loading="lazy" alt="Logo de QuantPower Systems"><span><strong>QuantPower<span class="brand-light"> Systems</span></strong><small>Construyendo herramientas para investigar.</small></span></a><nav aria-label="Navegación del pie"><a href="../../#analizador">Analizador</a><a href="../../#constructor">Constructor</a><a href="../../#backtesting">Backtesting</a><a href="../">Artículos</a><a href="../../#demo">Demo</a><a href="mailto:info@quantpowerbuilder.com">Contacto</a><a href="https://github.com/ev1lmach1ne/quantpower-builder-demo" target="_blank" rel="noopener noreferrer">Proyecto web <svg class="icon"><use href="#i-external"/></svg></a></nav></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> QuantPower Systems</span><span>QuantPower Builder · Portfolio de producto</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body>
+</html>
