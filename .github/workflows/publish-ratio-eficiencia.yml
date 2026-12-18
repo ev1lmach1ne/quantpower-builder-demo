@@ -1,0 +1,91 @@
+name: Publicar artículo Ratio de eficiencia
+
+# Domingo 20 de diciembre de 2026 a las 10:00 en España (09:00 UTC).
+# GitHub puede retrasar u omitir los cron: se reintenta durante seis horas
+# en minutos no redondos y la puerta de abajo evita publicar antes de tiempo.
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 9-14 20 12 *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      STAGING_BRANCH: schedule/ratio-eficiencia-2026-12-20
+      ARTICLE_SLUG: ratio-de-eficiencia-kaufman-er
+    steps:
+      - name: Obtener la rama publicada
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Comprobar la hora de publicación
+        id: gate
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          from datetime import datetime, timezone
+
+          target = datetime(2026, 12, 20, 9, 0, tzinfo=timezone.utc)
+          now = datetime.now(timezone.utc)
+          print(f"publish={str(now >= target).lower()}")
+          PY
+
+      - name: Incorporar el artículo preparado
+        if: steps.gate.outputs.publish == 'true'
+        run: |
+          if [ -f "articulos/$ARTICLE_SLUG/index.html" ]; then
+            echo "El artículo ya está en main."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags origin "$STAGING_BRANCH"
+          git merge --no-ff --no-edit -m "docs: publish Ratio de eficiencia de Kaufman (ER)" FETCH_HEAD
+          python deployment/generar_articulos_json.py
+          git add content/articulos.json
+          git diff --cached --quiet || git commit -m "docs: sync articulos.json"
+          git push origin HEAD:main
+
+      - name: Configurar GitHub Pages
+        if: steps.gate.outputs.publish == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Subir el sitio estático
+        if: steps.gate.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Esperar a que Pages vea el artefacto
+        if: steps.gate.outputs.publish == 'true'
+        run: sleep 10
+
+      - name: Publicar
+        if: steps.gate.outputs.publish == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Desactivar el programador de un solo uso
+        if: steps.gate.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          gh api --method PUT \
+            "repos/$REPOSITORY/actions/workflows/publish-ratio-eficiencia.yml/disable"
+          git push origin --delete "$STAGING_BRANCH" || true
