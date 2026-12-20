@@ -1,6 +1,13 @@
 {
   "articulos": [
     {
+      "slug": "ratio-de-eficiencia-kaufman-er",
+      "fecha": "2026-12-20",
+      "titulo": "El Ratio de Eficiencia de Kaufman (ER): qué mide y cómo usarlo como filtro de tus sistemas",
+      "resumen": "De dónde sale el Efficiency Ratio de Perry J. Kaufman, cómo se calcula, qué significa cada valor y cómo usarlo para filtrar un sistema: solo operar tendencia cuando el mercado va directo.",
+      "url": "https://quantpowerbuilder.com/articulos/ratio-de-eficiencia-kaufman-er/"
+    },
+    {
       "slug": "arquitectura-de-sistemas-algoritmicos",
       "fecha": "2026-12-16",
       "titulo": "Arquitectura de sistemas algorítmicos: lo que hay que configurar antes de dejar operar un robot",
