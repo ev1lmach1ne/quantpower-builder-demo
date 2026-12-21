@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Qué significan los milisegundos de cada conexión en QuantPower Manager, de qué depende la latencia de los datos y de las órdenes, y cómo cambia según el producto financiero, tu conexión a internet y el proveedor de datos.">
+  <link rel="canonical" href="https://quantpowerbuilder.com/ayuda/manager/velocidad/">
+  <link rel="icon" href="../../../assets/images/favicon-circular.png">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/help.css">
+  <script src="../../../assets/js/help.js" defer></script>
+  <title>Velocidad de conexión y latencia en QuantPower Manager — Centro de ayuda</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../../"><img class="corporate-logo" src="../../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../../">Volver a la web →</a></div></header>
+  <div class="container help-shell">
+    <aside class="help-sidebar">
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse">
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../../analizador/">Analizador</a>
+      <a href="../../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../../constructor/">Constructor</a>
+      <a href="../../backtester/">Backtester</a>
+      <span class="help-group">QuantPower Manager</span>
+      <a href="../../manager/conexiones/">Conectar para trading en vivo</a>
+      <a href="../../manager/velocidad/" aria-current="page">Velocidad de conexión y latencia</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../../soporte/">Soporte</a>
+      <a href="../../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
+    <main id="contenido" class="help-content">
+      <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../../">Ayuda</a><span>/</span><span>QuantPower Manager</span><span>/</span><span>Velocidad de conexión</span></nav>
+      <h1>Velocidad de conexión<br><span class="text-accent">y latencia</span></h1>
+      <p class="lead">Junto a cada conexión, en la cabecera del Manager, verás algo como «ATAS X · 85 ms». Esta página explica qué es esa cifra, por qué vale lo que vale y de qué depende: del mercado que operas, de dónde está tu equipo, de tu conexión a internet y de quién te da los datos.</p>
+      <div class="help-doc-meta" aria-label="Versión de la aplicación y fecha de redacción">
+        <span><strong>Versión:</strong> <span>QuantPower Manager 1.1</span></span>
+        <span><strong>Redactada:</strong> <time datetime="2026-12-21">21 de diciembre de 2026</time></span>
+      </div>
+
+      <div class="help-note"><p><strong>Todavía no disponible:</strong> QuantPower Manager aún no se puede descargar. Esta guía describe cómo funcionará; el Manager llegará en una próxima versión.</p></div>
+
+      <h2 id="que-mide">Qué mide la cifra</h2>
+      <p>Es el <strong>tiempo de respuesta total</strong> de la conexión: lo que tarda una operación hecha en la bolsa en llegar al Manager, más lo que tarda el Manager en hablar con la plataforma. Pasa el ratón por encima de la pastilla para ver el desglose.</p>
+      <div class="help-table-wrap"><table>
+        <thead><tr><th>Parte</th><th>Cómo se mide</th><th>Valor típico</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Del mercado hasta aquí</strong></td><td>Cada tick trae la hora a la que se cruzó la operación en la bolsa. El Manager la resta de la hora a la que le llega. Se muestra la mediana de los ticks de los últimos 2 minutos.</td><td>De decenas a cientos de ms, según dónde esté la bolsa (ver más abajo).</td></tr>
+          <tr><td><strong>Ida y vuelta al puente</strong></td><td>El Manager saluda al indicador de ATAS o al complemento de NinjaTrader y cronometra la respuesta.</td><td>Menos de 1 ms: ambos están en tu equipo.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Por eso, si solo se midiera la parte del puente, saldría «0 ms»: ese es el tiempo que tarda ATAS en pasarle al Manager algo que <em>ya</em> tenía, no lo que tardó en recibirlo.</p>
+      <div class="help-note"><p><strong>El reloj de tu PC:</strong> para restar dos horas tomadas en sitios distintos (la bolsa y tu equipo), los relojes tienen que coincidir. Windows sincroniza la hora de vez en cuando y puede ir unas décimas de segundo adelantado o atrasado, lo que bastaría para falsear la medida. El Manager pregunta la hora oficial por NTP (time.windows.com) cada 10 minutos y corrige ese desfase. Sin red para consultarlo, no mide el retraso del mercado y la cifra muestra solo la ida y vuelta al puente.</p></div>
+      <p><strong>Yahoo Finance</strong> funciona distinto: no da operaciones sueltas, sino una cotización que el Manager pide cada minuto. Su cifra es lo que tarda esa petición en volver (suele ser de 1 a 2 segundos), y no incluye el retraso propio de los datos gratuitos, que según la bolsa puede ser de minutos.</p>
+
+      <h2 id="camino">El camino de un dato</h2>
+      <p>Cuando alguien compra un contrato del ES, la operación recorre esta cadena hasta llegar a ti. Cada eslabón suma tiempo:</p>
+      <ol>
+        <li><strong>La bolsa</strong> cruza la operación en su motor de casación. El de CME, por ejemplo, está en Aurora (Illinois, a las afueras de Chicago).</li>
+        <li><strong>La difusión de la bolsa</strong> publica la operación a los proveedores conectados en su centro de datos. Es cuestión de microsegundos.</li>
+        <li><strong>El proveedor de datos</strong> (Rithmic, CQG, tu bróker…) la recibe, la procesa y la reenvía a sus clientes desde sus servidores.</li>
+        <li><strong>Internet</strong> la lleva desde los servidores del proveedor hasta tu casa. Es casi siempre <strong>la parte más larga</strong>: depende de la distancia y del camino que sigan los cables.</li>
+        <li><strong>La plataforma</strong> (ATAS, NinjaTrader) la recibe, la añade a sus gráficos y se la pasa al puente.</li>
+        <li><strong>El Manager</strong> la recibe del puente, en tu mismo equipo.</li>
+      </ol>
+      <p>La luz en la fibra óptica viaja a unos 200.000 km/s: unos <strong>5 ms por cada 1.000 km</strong>, solo de ida. De Chicago a Madrid hay unos 6.700 km en línea recta, así que el mínimo físico ronda los 35 ms. Los cables no van en línea recta y cada router y servidor intermedio añade algo: en la práctica, desde España, un dato de CME tarda entre <strong>60 y 120 ms</strong> en llegar.</p>
+
+      <h2 id="productos">Según el producto financiero</h2>
+      <p>Lo que más pesa es <strong>dónde está la bolsa</strong> de lo que operas, porque los datos salen de ahí. Valores aproximados desde España con una buena conexión de fibra:</p>
+      <div class="help-table-wrap"><table>
+        <thead><tr><th>Producto</th><th>Dónde se casa</th><th>Retraso típico de los datos</th></tr></thead>
+        <tbody>
+          <tr><td>Futuros de CME (ES, MES, NQ, CL, GC, 6E…)</td><td>Aurora, Illinois (EE. UU.)</td><td>60–120 ms</td></tr>
+          <tr><td>Acciones y ETF de EE. UU. (NYSE, Nasdaq)</td><td>Nueva Jersey (EE. UU.)</td><td>40–100 ms en tiempo real; con datos gratuitos, de segundos a 15 minutos</td></tr>
+          <tr><td>Futuros europeos (Eurex: FDAX, FESX, Bund)</td><td>Fráncfort (Alemania)</td><td>15–40 ms</td></tr>
+          <tr><td>Acciones españolas (BME)</td><td>Madrid</td><td>5–20 ms</td></tr>
+          <tr><td>Cripto (Binance, Bybit, OKX…)</td><td>Servidores en la nube, muchos en Asia (Tokio, Singapur)</td><td>150–300 ms</td></tr>
+          <tr><td>Divisas al contado (forex)</td><td>Mercado sin bolsa central: depende del bróker (Londres, Nueva York…)</td><td>Variable: el precio es el de tu bróker</td></tr>
+        </tbody>
+      </table></div>
+      <p>Por eso el mismo Manager, en el mismo equipo, puede mostrar 85 ms con futuros de CME y 25 ms con futuros de Eurex: no es que una conexión funcione peor, es que los datos vienen de más lejos.</p>
+
+      <h2 id="tu-conexion">Tu conexión a internet</h2>
+      <p>La parte de internet depende de ti más de lo que parece:</p>
+      <ul>
+        <li><strong>Cable o wifi:</strong> el wifi añade de 1 a 10 ms y, sobre todo, irregularidad (picos cuando hay interferencias). Con cable de red, el tiempo es más estable.</li>
+        <li><strong>Fibra, ADSL o móvil:</strong> la fibra es lo más rápido y estable. El ADSL añade decenas de ms, y el 4G/5G es más irregular y puede tener picos de cientos de ms.</li>
+        <li><strong>Tu operador:</strong> cada operador envía el tráfico internacional por caminos distintos. Dos operadores en la misma ciudad pueden diferir en 10–30 ms hacia Chicago.</li>
+        <li><strong>VPN:</strong> desvía todo el tráfico por su servidor y suele sumar de 10 a 100 ms. Desactívala para operar, salvo que la necesites.</li>
+        <li><strong>El equipo ocupado:</strong> si el procesador va al límite (muchos gráficos, otro programa pesado), la plataforma tarda más en procesar cada tick y la cifra sube.</li>
+      </ul>
+
+      <h2 id="proveedor">El proveedor de datos</h2>
+      <ul>
+        <li><strong>Rithmic</strong> da todas las operaciones, una a una, sin filtrar ni agrupar. Sus servidores para futuros de EE. UU. están en la zona de Chicago, junto a CME. Lo que ves llega casi tal cual lo publica la bolsa.</li>
+        <li><strong>CQG</strong> también da datos completos, con servidores en Chicago y en Europa.</li>
+        <li><strong>ATAS y NinjaTrader</strong> son la plataforma por la que pasan los datos de Rithmic o CQG hacia el Manager. Suman unos pocos ms de proceso, más si tienen muchos gráficos o indicadores pesados abiertos.</li>
+        <li><strong>Interactive Brokers</strong> no envía cada operación: en sus datos normales agrupa la cotización y la manda en intervalos de unos cientos de milisegundos. Para sistemas de velas de minutos u horas no importa; para operar el tick a tick, sí.</li>
+        <li><strong>Yahoo Finance</strong> es gratuito y no es tiempo real en todos los mercados: algunos llegan con minutos de retraso. Sirve para valorar posiciones de sistemas diarios, no para decidir entradas intradía.</li>
+        <li><strong>Exchanges de cripto:</strong> los datos son públicos y gratuitos, pero sus servidores suelen estar lejos de Europa.</li>
+      </ul>
+
+      <h2 id="ordenes">Latencia de las órdenes</h2>
+      <p>La cifra de la cabecera es la de los <strong>datos</strong>. Cuando un sistema envía una orden, el camino se recorre al revés: Manager → plataforma (el Ejecutor de ATAS) → servidor de órdenes del proveedor, que comprueba el riesgo de la cuenta → bolsa. El tiempo desde que se produce un precio hasta que tu orden llega a la bolsa es, aproximadamente:</p>
+      <p><strong>retraso de los datos + lo que tarda el sistema en decidir + el viaje de la orden hasta la bolsa</strong></p>
+      <p>El viaje de vuelta de la orden es parecido al de ida de los datos. Desde España, con futuros de CME, una orden tarda unos 100–250 ms desde el precio que la provocó hasta que llega a la bolsa. A eso se suma, en las órdenes a mercado, el deslizamiento: el precio puede moverse en ese tiempo.</p>
+
+      <h2 id="cuanto">¿Cuánto es suficiente?</h2>
+      <p>Depende de la temporalidad del sistema, no de la cifra en sí:</p>
+      <div class="help-table-wrap"><table>
+        <thead><tr><th>Tipo de sistema</th><th>Latencia aceptable</th><th>Por qué</th></tr></thead>
+        <tbody>
+          <tr><td>Velas diarias o de horas</td><td>Cualquiera por debajo de unos segundos</td><td>Decide una vez por vela; 100 ms son irrelevantes frente a una hora.</td></tr>
+          <tr><td>Velas de 5 a 30 minutos</td><td>Por debajo de 500 ms</td><td>El precio apenas se mueve en medio segundo a esa escala.</td></tr>
+          <tr><td>Velas de 1 minuto, órdenes límite</td><td>Por debajo de 200 ms</td><td>Empieza a importar en qué posición de la cola entra tu orden.</td></tr>
+          <tr><td>Scalping, tick a tick, órdenes a mercado en noticias</td><td>Lo más baja posible</td><td>Compites con participantes situados junto a la bolsa (en microsegundos): desde casa siempre irás detrás.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Lo que sí conviene vigilar es que la cifra sea <strong>estable</strong>. Si pasa de 85 ms a varios segundos, algo va mal (la plataforma está saturada, la conexión se corta o el proveedor tiene problemas) y la pastilla cambia de color. Pulsa <strong>Eventos</strong> para ver el historial de caídas.</p>
+
+      <h2 id="mejorar">Cómo bajarla</h2>
+      <ul>
+        <li><strong>Cable de red en vez de wifi</strong> y sin VPN.</li>
+        <li><strong>Menos carga en la plataforma:</strong> cierra los gráficos e indicadores que no uses.</li>
+        <li><strong>Un servidor virtual (VPS) cerca de la bolsa:</strong> un VPS en Chicago, con ATAS o NinjaTrader y el Manager instalados, recibe los datos de CME en 1–5 ms. Es lo que hacen los operadores que lo necesitan, pero tiene coste y solo merece la pena para sistemas rápidos.</li>
+        <li><strong>Un proveedor sin agrupación</strong> (Rithmic o CQG) si operas intradía, en vez de datos agrupados o gratuitos.</li>
+      </ul>
+      <div class="help-related"><a class="button button-outline" href="../conexiones/">Conectar para trading en vivo →</a><a class="button button-outline" href="../../">← Inicio de la ayuda</a></div>
+    </main>
+  </div>
+  <footer class="help-footer"><div class="container"><span>QuantPower Manager · Velocidad de conexión</span><a href="../../../">Volver a la web</a></div></footer>
+</body>
+</html>

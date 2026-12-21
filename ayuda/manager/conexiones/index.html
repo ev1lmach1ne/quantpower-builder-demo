@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cómo conectar QuantPower Manager con exchanges de cripto (Binance, Bybit, BingX…) y con Rithmic para recibir datos en tiempo real, leer el saldo de tu cuenta y ver qué sistemas puedes operar.">
+  <link rel="canonical" href="https://quantpowerbuilder.com/ayuda/manager/conexiones/">
+  <link rel="icon" href="../../../assets/images/favicon-circular.png">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/help.css">
+  <script src="../../../assets/js/help.js" defer></script>
+  <title>Conectar QuantPower Manager para trading en vivo — Centro de ayuda</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../../"><img class="corporate-logo" src="../../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../../">Volver a la web →</a></div></header>
+  <div class="container help-shell">
+    <aside class="help-sidebar">
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse">
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../../analizador/">Analizador</a>
+      <a href="../../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../../constructor/">Constructor</a>
+      <a href="../../backtester/">Backtester</a>
+      <span class="help-group">QuantPower Manager</span>
+      <a href="../../manager/conexiones/" aria-current="page">Conectar para trading en vivo</a>
+      <a href="../../manager/velocidad/">Velocidad de conexión y latencia</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../../soporte/">Soporte</a>
+      <a href="../../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
+    <main id="contenido" class="help-content">
+      <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../../">Ayuda</a><span>/</span><span>QuantPower Manager</span><span>/</span><span>Conexiones</span></nav>
+      <h1>Conectar QuantPower Manager<br><span class="text-accent">para trading en vivo</span></h1>
+      <p class="lead">Conecta tu exchange de cripto o tu cuenta de Rithmic para que los sistemas reciban datos en tiempo real, leer el saldo de la cuenta y ver qué sistemas y activos puedes operar con él.</p>
+      <div class="help-doc-meta" aria-label="Versión de la aplicación y fecha de redacción">
+        <span><strong>Versión:</strong> <span>QuantPower Manager 1.1</span></span>
+        <span><strong>Actualizada:</strong> <time datetime="2026-12-21">21 de diciembre de 2026</time></span>
+      </div>
+
+      <div class="help-note"><p><strong>Todavía no disponible:</strong> QuantPower Manager aún no se puede descargar. Esta guía describe cómo funcionará; el Manager llegará en una próxima versión.</p></div>
+
+      <div class="help-note"><p><strong>Datos y órdenes:</strong> toda conexión sirve para recibir datos en tiempo real y leer el saldo. Para que los sistemas operen hay tres caminos: una <strong>cuenta simulada</strong> dentro del Manager, una cuenta de <strong>ATAS X</strong> (con la estrategia <em>Quant Power · Ejecutor</em>) o una cuenta de <strong>simulación de NinjaTrader 8</strong>. El envío viene <strong>apagado</strong> y no sale ninguna orden hasta que lo enciendes tú. Lo explica <a href="#ordenes">Enviar órdenes</a>.</p></div>
+
+      <h2>Qué datos son gratis</h2>
+      <div class="help-table-wrap"><table>
+        <thead><tr><th>Conexión</th><th>Datos de mercado</th><th>Saldo de la cuenta</th></tr></thead>
+        <tbody>
+          <tr><td>Exchange de cripto (spot)</td><td>Gratis y sin cuenta: los precios y las velas son públicos.</td><td>Necesitas una clave de API de tu cuenta, que es gratuita.</td></tr>
+          <tr><td>Rithmic (futuros)</td><td>Con tu usuario de Rithmic, que da tu bróker o tu prop firm. Los datos de CME pueden ir incluidos o cobrarse como suscripción, según tu bróker.</td><td>Con el mismo usuario.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Dónde se configuran</h2>
+      <p>En QuantPower Manager, pulsa <strong>Conexiones</strong> en la barra superior y después <strong>Añadir conexión</strong>, que agrupa exchanges de cripto, brókers de acciones y proveedores de datos. Cada conexión tiene un nombre, un tipo (exchange de cripto o Rithmic) y sus claves. Las claves se guardan cifradas en el <strong>Administrador de credenciales de Windows</strong>, nunca en un archivo del Manager. Al volver a abrir una conexión, el Manager solo indica que la clave está guardada, sin mostrarla.</p>
+
+      <h2 id="cripto">Exchanges de cripto (spot)</h2>
+      <p>Compatibles: Binance, Bybit, BingX, OKX, Bitget, KuCoin, Kraken, MEXC y Coinbase. El Manager opera en <strong>spot</strong>. En España y otros países, los derivados perpetuos de muchos exchanges están restringidos, y los sistemas del Builder no tienen en cuenta el margen de cripto ni sus costes de financiación.</p>
+      <h3>1. Crea una clave de API en tu exchange</h3>
+      <ol>
+        <li>En la web del exchange, abre la gestión de claves de API (suele estar en el perfil o en la seguridad de la cuenta).</li>
+        <li>Crea una clave con permiso de <strong>lectura</strong>. Si más adelante vas a operar desde el Manager, añade el de <strong>trading spot</strong>.</li>
+        <li><strong>No actives nunca el permiso de retirada.</strong> Si el exchange lo permite, limita la clave a la IP de tu equipo.</li>
+        <li>Copia la clave (API key) y el secreto. OKX, Bitget y KuCoin piden además una <em>passphrase</em>, que eliges al crear la clave.</li>
+      </ol>
+      <h3>2. Añádela en el Manager</h3>
+      <ol>
+        <li>Pulsa <strong>Conexiones → Añadir conexión</strong> y elige tu exchange en el grupo <strong>Exchanges de cripto</strong>.</li>
+        <li>Ponle un nombre si quieres (por ejemplo, «Binance principal»).</li>
+        <li>Pega la clave y el secreto (y la passphrase, si la pide) y pulsa <strong>Guardar</strong>.</li>
+        <li>Pulsa <strong>Probar conexión</strong>. El Manager conecta, comprueba que las claves valen, enseña el saldo y desconecta.</li>
+      </ol>
+      <p>Si solo quieres datos en tiempo real, puedes guardar la conexión <strong>sin claves</strong>: las velas de los exchanges son públicas.</p>
+      <h3>Qué implica operar en spot</h3>
+      <ul>
+        <li><strong>Solo largos:</strong> en spot no se vende lo que no se tiene. Las señales de corto de un sistema no se ejecutan, así que su resultado en vivo no será el del backtest.</li>
+        <li><strong>Sin apalancamiento:</strong> una compra no puede costar más que el saldo libre. Si el backtest exponía más de una vez el capital, esas compras se recortan.</li>
+        <li><strong>Comisiones:</strong> en spot suelen ser del 0,1 % por operación. Si el backtest usó una comisión menor, el Manager te avisa.</li>
+      </ul>
+
+      <h2 id="atas">Rithmic a través de ATAS X (recomendado)</h2>
+      <p>Rithmic solo deja conectarse directamente a programas que ha homologado. Mientras QuantPower Manager no lo esté, la forma de recibir los datos de tu cuenta de Rithmic (o de CQG) es a través de una plataforma homologada. Con ATAS X basta un indicador, <strong>Quant Power · Puente</strong>, y funciona con cualquier cuenta que ATAS acepte, también las de empresas de fondeo.</p>
+      <ol>
+        <li>En el Manager, pulsa <strong>Conexiones → Añadir conexión → Proveedores de datos → ATAS X</strong>.</li>
+        <li>Con ATAS cerrado, pulsa <strong>Instalar indicador en ATAS</strong>. Copia <code>QuantPowerPuenteATAS.dll</code> a <code>%APPDATA%\ATAS X\Indicators</code>.</li>
+        <li>Abre ATAS y conecta tu conexión de Rithmic, como siempre.</li>
+        <li>En un gráfico cualquiera, abre <strong>Indicadores</strong> y añade <strong>Quant Power · Puente</strong> (categoría Quant Power). Basta uno: desde él, el Manager pide velas y ticks de cualquier instrumento.</li>
+        <li>En el Manager, pulsa <strong>Guardar</strong> y después <strong>Probar conexión</strong>. Verás la cuenta elegida en ATAS y su saldo.</li>
+      </ol>
+      <div class="help-note"><p><strong>El indicador solo lee:</strong> escucha únicamente en tu equipo (127.0.0.1, puerto 36976) y da saldo, posiciones, ejecuciones, velas y ticks. No envía, modifica ni cancela órdenes: eso lo hace aparte la estrategia <em>Quant Power · Ejecutor</em>, si la añades (ver <a href="#ordenes">Enviar órdenes</a>). ATAS tiene que estar abierto, con ese gráfico, mientras el Manager use sus datos. Para futuros, usa el código completo del contrato (por ejemplo <code>MESH7</code>) o abre el gráfico del puente en ese instrumento.</p></div>
+
+      <h2 id="ninjatrader">Rithmic a través de NinjaTrader 8</h2>
+      <p>NinjaTrader solo acepta cuentas de Rithmic de empresas que tienen acuerdo con ellos. Si al conectar ves «El IB que intentas conectar no está autorizado a utilizar NinjaTrader», usa ATAS X.</p>
+      <p>Rithmic solo deja conectarse directamente a programas que ha homologado. Mientras QuantPower Manager no lo esté, la forma de recibir los datos de tu cuenta de Rithmic (o de CQG o Tradovate) es a través de NinjaTrader 8, que sí lo está. Para eso, el Manager instala un pequeño complemento en NinjaTrader, <strong>QuantPowerPuente</strong>.</p>
+      <ol>
+        <li>En el Manager, pulsa <strong>Conexiones → Añadir conexión → Proveedores de datos → NinjaTrader 8</strong>.</li>
+        <li>Pulsa <strong>Instalar complemento en NinjaTrader</strong>. Copia el archivo <code>QuantPowerPuente.cs</code> a <code>Documentos\NinjaTrader 8\bin\Custom\AddOns</code>.</li>
+        <li>En NinjaTrader, abre <strong>Nuevo → Editor NinjaScript</strong> y pulsa <kbd>F5</kbd> para compilar, o reinicia NinjaTrader.</li>
+        <li>Conecta tu conexión de Rithmic en NinjaTrader, como siempre.</li>
+        <li>En el Manager, pulsa <strong>Guardar</strong> y después <strong>Probar conexión</strong>. Verás tus cuentas, su saldo y el contrato principal de MES.</li>
+      </ol>
+      <div class="help-note"><p><strong>Solo cuentas de simulación:</strong> el complemento escucha únicamente en tu equipo (127.0.0.1, puerto 36975) y da saldo, posiciones, ejecuciones, velas y ticks. Puede enviar las órdenes de los sistemas, pero <strong>solo a cuentas de simulación</strong> (Sim101, Playback, servidores Rithmic «Paper Trading» o «Test»): rechaza cualquier otra. Solo toca las órdenes del Manager (etiqueta <code>QP…</code>), nunca las tuyas. NinjaTrader tiene que estar abierto mientras el Manager use sus datos.</p></div>
+
+      <h2 id="rithmic">Rithmic directo</h2>
+      <ol>
+        <li>Pide a tu bróker o a tu prop firm los datos de acceso a Rithmic: <strong>usuario</strong>, <strong>contraseña</strong>, <strong>sistema</strong> (por ejemplo, Rithmic Paper Trading, Rithmic 01 o el que te indiquen) y <strong>servidor</strong>.</li>
+        <li>Pulsa <strong>Conexiones → Añadir conexión → Proveedores de datos → Rithmic directo</strong>, escribe tu usuario y contraseña y elige el servidor (por ejemplo, «Rithmic Paper Trading. Chicago Area»).</li>
+        <li>Pulsa <strong>Guardar</strong> y después <strong>Probar conexión</strong>. Si todo va bien, el Manager muestra el contrato principal de MES (por ejemplo, MESZ6 en CME): eso confirma que llegan datos.</li>
+      </ol>
+      <div class="help-note"><p><strong>Solo datos:</strong> el Manager abre únicamente las conexiones de datos en tiempo real y de histórico de Rithmic, nunca la de órdenes. Si usas el mismo usuario en R Trader Pro o NinjaTrader, comprueba con tu bróker que admite dos sesiones a la vez.</p></div>
+
+      <h2 id="ordenes">Enviar órdenes</h2>
+      <p>Los sistemas pueden operar en tres tipos de cuenta. En todas, cada orden lleva su stop y su objetivo, y el Manager cuadra en todo momento lo que cree tener con lo que de verdad hay en la cuenta.</p>
+      <div class="help-table-wrap"><table>
+        <thead><tr><th>Cuenta</th><th>Qué hace falta</th><th>Hasta dónde llega</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Simulada (en el Manager)</strong></td><td>Crearla en <strong>Cuentas y carteras → Nueva cuenta</strong> con el bróker «Simulada» y el capital que quieras.</td><td>No sale nada del Manager: ejecuta con los precios de sus velas. Sirve para probar combinaciones de sistemas sin riesgo.</td></tr>
+          <tr><td><strong>ATAS X</strong> (Rithmic, CQG…)</td><td>Añadir la estrategia <strong>Quant Power · Ejecutor</strong> a un gráfico cualquiera de esa conexión. Una sola basta para todos los instrumentos y cuentas.</td><td>Cuentas demo y reales. Una cuenta real tiene que marcarse como tal en <strong>Riesgo de la cuenta…</strong>, con sus límites, y tiene botón de pánico.</td></tr>
+          <tr><td><strong>NinjaTrader 8</strong></td><td>El complemento QuantPowerPuente, el mismo de los datos.</td><td>Solo cuentas de simulación.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Nada sale a un bróker hasta que pasan tres cerrojos:</p>
+      <ol>
+        <li><strong>El interruptor general</strong> del envío, apagado al instalar.</li>
+        <li><strong>La cuenta:</strong> solo envían las cuentas con el envío marcado y su «Cuenta en el bróker» indicada.</li>
+        <li><strong>Los límites de la cuenta real:</strong> confirmación escrita, pérdida máxima diaria, semanal y mensual, y número de órdenes. Al llegar a un límite, los sistemas de la cuenta dejan de abrir operaciones.</li>
+      </ol>
+      <p>Las conexiones de <strong>Rithmic directo</strong>, <strong>Yahoo Finance</strong> y de <strong>brókers de acciones</strong> solo dan datos. En los <strong>exchanges de cripto</strong>, las órdenes siguen desactivadas en esta versión: sus sistemas funcionan en modo sombra (deciden con datos reales y se comparan con su backtest) o en una cuenta simulada.</p>
+
+      <h2 id="saldo">Saldo de la cuenta y qué puedes operar</h2>
+      <p>Con la conexión guardada, pulsa <strong>Leer saldo</strong> en Conexiones. El Manager lee lo que hay en tu cuenta, sin tocar nada, y lo cruza con tus sistemas guardados en el Builder.</p>
+      <ul>
+        <li><strong>Exchange de cripto:</strong> el saldo es el valor de toda la cuenta spot en USDT, con cada moneda a su precio actual.</li>
+        <li><strong>Rithmic:</strong> el saldo de cada cuenta de futuros de tu usuario. Si hay varias, se usa la de más saldo.</li>
+      </ul>
+      <p>Debajo aparece la lista de sistemas de ese mercado, con lo que necesita cada uno y si cabe en tu cuenta:</p>
+      <ul>
+        <li><strong>Cabe:</strong> la cuenta tiene capital para su riesgo, su margen y su stop, con un colchón del 25 %.</li>
+        <li><strong>Cabe, con avisos:</strong> puede funcionar, pero hay algo que revisar. Por ejemplo, que opera cortos en spot, que no tiene stop o que su comisión es más baja que la real. Pasa el ratón por encima para leerlo.</li>
+        <li><strong>No cabe:</strong> falta capital, el exchange no tiene ese activo en spot, o el sistema ejecuta sobre otra serie.</li>
+      </ul>
+      <p>Para poner los sistemas a funcionar, crea la cuenta en <strong>Cuentas y carteras → Nueva cuenta</strong>. En <strong>Bróker</strong>, elige la conexión y pulsa <strong>Leer saldo</strong>: el capital, la moneda y el tipo de cuenta se rellenan solos. Marca los sistemas que operarán en ella; la columna <strong>¿Puede funcionar aquí?</strong> te dice cuáles caben.</p>
+
+      <h2 id="problemas">Solución de problemas</h2>
+      <ul>
+        <li><strong>«Claves no válidas» o «Invalid API-key»:</strong> revisa que copiaste la clave y el secreto completos, que la clave tiene permiso de lectura y, si la limitaste por IP, que es la de tu equipo.</li>
+        <li><strong>«No tiene red de pruebas»:</strong> ese exchange no ofrece testnet. Quita «Red de pruebas» o usa otro exchange.</li>
+        <li><strong>«No tiene el mercado spot …»:</strong> el exchange no lista ese par en spot. Ese sistema no se puede operar ahí.</li>
+        <li><strong>Rithmic rechaza la conexión:</strong> comprueba el sistema y el servidor que te dio tu bróker, y que no tengas abierta otra sesión que lo impida.</li>
+        <li><strong>Rithmic no devuelve el contrato principal:</strong> pasa durante la ventana de mantenimiento de Rithmic. Prueba unos minutos después.</li>
+      </ul>
+      <p>¿Qué significan los milisegundos que se ven junto a cada conexión? Lo explica <a href="../velocidad/">Velocidad de conexión y latencia</a>.</p>
+      <div class="help-related"><a class="button button-outline" href="../velocidad/">Velocidad de conexión y latencia →</a><a class="button button-outline" href="../../">← Inicio de la ayuda</a></div>
+    </main>
+  </div>
+  <footer class="help-footer"><div class="container"><span>QuantPower Manager · Conexiones</span><a href="../../../">Volver a la web</a></div></footer>
+</body>
+</html>

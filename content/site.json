@@ -7,6 +7,28 @@
     "QuantPowerSystems_Windows_x64.zip"
   ],
   "highlights": {
+    "v0.8.3": [
+      {
+        "title": "Prop firms en Resultados",
+        "text": "Funding Ratio, probabilidad de pasar la evaluación y presets de Lucid Trading, FundedNext y Tradeify, con una barra para saltar a cada apartado."
+      },
+      {
+        "title": "Cartera en el Comparador",
+        "text": "Sección Sistemas: correlación, solapamiento de operaciones, pérdidas a la vez, pesos sugeridos y Kelly con correlaciones."
+      },
+      {
+        "title": "Biblioteca con grupos",
+        "text": "Sistemas ordenados en grupos con nombre (por ejemplo, Daytrading) y grupos automáticos por activo y estilo."
+      },
+      {
+        "title": "Más exportación a NinjaTrader",
+        "text": "Swing / Dow, failure swing y más tipos de sistema, compilados y comprobados vela a vela."
+      },
+      {
+        "title": "Spread y motor auditado",
+        "text": "Horquilla compra-venta según el momento del mercado, validador de mirada al futuro y fallos del motor corregidos."
+      }
+    ],
     "v0.8.2": [
       {
         "title": "Pestaña Eventos",

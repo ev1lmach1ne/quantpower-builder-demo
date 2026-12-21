@@ -1,4 +1,4 @@
-// Panel de precios: cambia el periodo mostrado en las tarjetas Pro y Ultra.
+// Panel de precios: cambia el periodo mostrado en las tarjetas Pro, Ultra y Live.
 // Los importes viven en los atributos data-price-* de cada tarjeta del HTML;
 // una tarjeta sin importe para un periodo muestra «Precio por anunciar».
 // El ahorro se calcula siempre frente a pagar el plan mensual el mismo tiempo.

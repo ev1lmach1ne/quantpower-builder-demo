@@ -1,0 +1,17 @@
+/* Capturas de la app en las novedades (v0.8.3: cartera de sistemas) */
+.shot-lab { margin: 4px 0 26px; padding: 26px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(180deg, #16223acc, #111828cc); }
+.shot-lab h3 { margin: 8px 0 8px; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; color: var(--text-strong); }
+.shot-lab > p { margin: 0 0 18px; max-width: 760px; font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+.shot-main { margin: 0 0 16px; }
+.shot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 14px; }
+.shot-grid img { aspect-ratio: 998 / 568; object-fit: contain; }
+.shot-lab figure { margin: 0; display: grid; gap: 8px; align-content: start; }
+.shot-lab img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-deep); }
+.shot-lab a { display: block; border-radius: 10px; }
+.shot-lab a:hover img, .shot-lab a:focus-visible img { border-color: #4fc3f780; }
+.shot-lab figcaption { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.shot-lab figcaption strong { color: var(--text-strong); }
+@media (max-width: 860px) {
+  .shot-lab { padding: 16px; }
+  .shot-grid { grid-template-columns: 1fr; }
+}

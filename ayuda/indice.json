@@ -497,6 +497,83 @@
       "url": "preguntas-frecuentes/#glosario",
       "keywords": "glosario proveedor contenedor limpiado setup sistema is oos wfa drawdown spread slippage",
       "description": "Términos habituales de la aplicación."
+    },
+    {
+      "title": "Guía: Conectar QuantPower Manager para trading en vivo",
+      "section": "QuantPower Manager",
+      "url": "manager/conexiones/",
+      "keywords": "manager conexiones conectar trading vivo rithmic atas ninjatrader exchange cripto binance bybit saldo",
+      "description": "Conectar exchanges, Rithmic con ATAS X o NinjaTrader 8 y leer el saldo."
+    },
+    {
+      "title": "Exchanges de cripto (spot) en el Manager",
+      "section": "QuantPower Manager",
+      "url": "manager/conexiones/#cripto",
+      "keywords": "cripto spot binance bybit bingx okx clave api permisos retirada",
+      "description": "Clave de API, permisos y qué implica operar en spot."
+    },
+    {
+      "title": "Rithmic a través de ATAS X",
+      "section": "QuantPower Manager",
+      "url": "manager/conexiones/#atas",
+      "keywords": "atas rithmic cqg puente indicador prop firm fondeo",
+      "description": "Instalar el indicador Quant Power · Puente en ATAS X."
+    },
+    {
+      "title": "Rithmic a través de NinjaTrader 8",
+      "section": "QuantPower Manager",
+      "url": "manager/conexiones/#ninjatrader",
+      "keywords": "ninjatrader nt8 rithmic complemento addon tradovate",
+      "description": "Instalar el complemento QuantPowerPuente en NinjaTrader 8."
+    },
+    {
+      "title": "Enviar órdenes desde el Manager",
+      "section": "QuantPower Manager",
+      "url": "manager/conexiones/#ordenes",
+      "keywords": "ordenes enviar ejecutor cuenta simulada demo real limites panico cerrojos",
+      "description": "Cuentas simuladas, ATAS X con el Ejecutor y simulación de NinjaTrader."
+    },
+    {
+      "title": "Saldo de la cuenta y qué sistemas puedes operar",
+      "section": "QuantPower Manager",
+      "url": "manager/conexiones/#saldo",
+      "keywords": "saldo cuenta capital colchon margen cabe sistemas",
+      "description": "Leer el saldo y ver qué sistemas caben en la cuenta."
+    },
+    {
+      "title": "Guía: Velocidad de conexión y latencia",
+      "section": "QuantPower Manager",
+      "url": "manager/velocidad/",
+      "keywords": "velocidad latencia ms milisegundos retraso ping conexion tiempo respuesta",
+      "description": "Qué significan los ms de cada conexión y de qué dependen."
+    },
+    {
+      "title": "Latencia según el producto financiero",
+      "section": "QuantPower Manager",
+      "url": "manager/velocidad/#productos",
+      "keywords": "latencia futuros cme eurex acciones cripto forex chicago aurora frankfurt",
+      "description": "Retraso típico de los datos según dónde cotiza el producto."
+    },
+    {
+      "title": "Tu conexión a internet y la latencia",
+      "section": "QuantPower Manager",
+      "url": "manager/velocidad/#tu-conexion",
+      "keywords": "wifi cable fibra 4g vpn operador internet latencia",
+      "description": "Cómo influyen tu red, tu operador y tu equipo."
+    },
+    {
+      "title": "El proveedor de datos y la latencia",
+      "section": "QuantPower Manager",
+      "url": "manager/velocidad/#proveedor",
+      "keywords": "proveedor datos rithmic cqg interactive brokers yahoo tick a tick agrupados",
+      "description": "Diferencias entre Rithmic, CQG, IB, Yahoo y los exchanges."
+    },
+    {
+      "title": "Latencia de las órdenes",
+      "section": "QuantPower Manager",
+      "url": "manager/velocidad/#ordenes",
+      "keywords": "latencia ordenes deslizamiento slippage vps chicago",
+      "description": "Cuánto tarda una orden en llegar a la bolsa y cómo bajarlo."
     }
   ]
 }
