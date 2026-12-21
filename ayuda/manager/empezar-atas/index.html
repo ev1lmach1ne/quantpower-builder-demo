@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía paso a paso para conectar QuantPower Manager con ATAS X: instalar el indicador, probar la conexión, añadir un sistema, probarlo en una cuenta simulada y enviar la primera orden a una cuenta demo.">
+  <link rel="canonical" href="https://quantpowerbuilder.com/ayuda/manager/empezar-atas/">
+  <link rel="icon" href="../../../assets/images/favicon-circular.png">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css"><link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/help.css">
+  <script src="../../../assets/js/help.js" defer></script>
+  <title>Empezar con ATAS X en QuantPower Manager — Centro de ayuda</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header help-header"><div class="container header-inner"><a class="brand" href="../../../"><img class="corporate-logo" src="../../../assets/images/logo-corporativo.png" width="44" height="44" alt=""><span><strong>QuantPower Builder</strong><small>Centro de ayuda</small></span></a><a class="text-link" href="../../../">Volver a la web →</a></div></header>
+  <div class="container help-shell">
+    <aside class="help-sidebar">
+      <details open class="help-index"><summary>Índice de ayuda</summary><nav aria-label="Centro de ayuda">
+      <a href="../../">Inicio de la ayuda</a>
+      <span class="help-group">Primeros pasos</span>
+      <a href="../../primeros-pasos/">Primeros pasos</a>
+      <span class="help-group">Datos</span>
+      <a href="../../descargar/">Descargar datos</a>
+      <details class="help-nav-collapse">
+      <summary>Contenedores</summary>
+      <a class="help-sub" href="../../contenedores/">Concepto y flujo de trabajo</a>
+      <a class="help-sub" href="../../contenedores/carpeta-local/">Carpeta local</a>
+      <a class="help-sub" href="../../contenedores/google-drive/">Google Drive</a>
+      <a class="help-sub" href="../../contenedores/dropbox/">Dropbox</a>
+      <a class="help-sub" href="../../contenedores/mega/">MEGA</a>
+      <a class="help-sub" href="../../contenedores/onedrive/">OneDrive (retirado)</a>
+      <a class="help-sub" href="../../contenedores/sftp/">SFTP</a>
+      <a class="help-sub" href="../../contenedores/#formatos">Catálogo y formatos</a>
+      <a class="help-sub" href="../../contenedores/#problemas">Solución de problemas</a>
+      </details>
+      <a href="../../importar-limpiar/">Importador y Limpiador</a>
+      <span class="help-group">Análisis</span>
+      <a href="../../analizador/">Analizador</a>
+      <a href="../../comparador-cartera/">Comparador y cartera</a>
+      <span class="help-group">Sistemas</span>
+      <a href="../../constructor/">Constructor</a>
+      <a href="../../backtester/">Backtester</a>
+      <span class="help-group">QuantPower Manager</span>
+      <a href="../../manager/empezar-atas/" aria-current="page">Empezar con ATAS X</a>
+      <a href="../../manager/conexiones/">Conectar para trading en vivo</a>
+      <a href="../../manager/velocidad/">Velocidad de conexión y latencia</a>
+      <span class="help-group">Ayuda rápida</span>
+      <a href="../../preguntas-frecuentes/">Preguntas frecuentes</a>
+      <a href="../../../soporte/">Soporte</a>
+      <a href="../../../cuenta/">Mi cuenta</a>
+      </nav></details>
+    </aside>
+    <main id="contenido" class="help-content">
+      <nav class="help-breadcrumb" aria-label="Ruta de navegación"><a href="../../">Ayuda</a><span>/</span><span>QuantPower Manager</span><span>/</span><span>Empezar con ATAS X</span></nav>
+      <h1>Empezar con ATAS X<br><span class="text-accent">de cero a la primera orden en demo</span></h1>
+      <p class="lead">Paso a paso para conectar QuantPower Manager con tu cuenta de Rithmic (o CQG) a través de ATAS X, poner un sistema a funcionar en una cuenta simulada y, cuando lo veas claro, dejar que envíe su primera orden a una cuenta <strong>demo</strong>.</p>
+      <div class="help-doc-meta" aria-label="Versión de la aplicación y fecha de redacción">
+        <span><strong>Versión:</strong> <span>QuantPower Manager 1.1</span></span>
+        <span><strong>Actualizada:</strong> <time datetime="2026-12-21">21 de diciembre de 2026</time></span>
+      </div>
+
+      <div class="help-note"><p><strong>Todavía no disponible:</strong> QuantPower Manager aún no se puede descargar. Esta guía describe cómo funcionará; el Manager llegará en una próxima versión.</p></div>
+
+      <div class="help-note"><p><strong>El envío viene apagado.</strong> Hasta el paso 8 no sale ninguna orden hacia tu bróker: los sistemas deciden en <em>modo sombra</em> o en una cuenta simulada dentro del Manager. La primera orden en una cuenta demo la enciendes tú, a propósito, y se puede apagar en cualquier momento (paso 10).</p></div>
+
+      <p>Esta guía va al grano. Los detalles de cada conexión, los puertos y los cerrojos de seguridad están en <a href="../conexiones/">Conectar para trading en vivo</a>.</p>
+
+      <h2 id="requisitos">Qué necesitas</h2>
+      <ul>
+        <li><strong>QuantPower Manager</strong> instalado y abierto, con su servicio en marcha.</li>
+        <li><strong>ATAS X</strong> instalado en el mismo equipo, con una conexión que ya uses (Rithmic de tu bróker o de tu prop firm, CQG…).</li>
+        <li>Una <strong>cuenta demo</strong> o de evaluación en esa conexión para la primera orden. No hagas la primera prueba en una cuenta real.</li>
+        <li>Al menos un <strong>sistema guardado</strong> en QuantPower Builder (un backtest guardado en Resultados).</li>
+      </ul>
+
+      <h2 id="paso-1">1. Añade la conexión ATAS X</h2>
+      <ol>
+        <li>En el Manager, abre <strong>Conexiones</strong> (barra superior, o <strong>Servicio → Conexiones (Rithmic y exchanges)…</strong>).</li>
+        <li>Pulsa <strong>Añadir conexión → Proveedores de datos → ATAS X</strong>.</li>
+        <li>Deja <strong>Equipo</strong> en <code>127.0.0.1</code> y <strong>Puerto</strong> en <code>36976</code>, y pulsa <strong>Guardar</strong>.</li>
+      </ol>
+      <p><strong>Qué deberías ver:</strong> en la lista de la izquierda, «ATAS X · puente 127.0.0.1:36976».</p>
+
+      <h2 id="paso-2">2. Instala el indicador, con ATAS cerrado</h2>
+      <ol>
+        <li><strong>Cierra ATAS</strong> del todo.</li>
+        <li>En la conexión ATAS X, pulsa <strong>Instalar indicador en ATAS</strong> y confirma con <strong>Instalar</strong>.</li>
+      </ol>
+      <p>Copia dos archivos: <code>QuantPowerPuenteATAS.dll</code> (datos) en <code>%APPDATA%\ATAS X\Indicators</code> y <code>QuantPowerEjecutorATAS.dll</code> (órdenes) en <code>%APPDATA%\ATAS X\Strategies</code>.</p>
+      <p><strong>Qué deberías ver:</strong> debajo, «Indicador copiado a …».</p>
+      <div class="help-note"><p><strong>Si falla:</strong></p><ul>
+        <li><strong>«ATAS tiene el indicador en uso»:</strong> ATAS seguía abierto. Ciérralo (mira también la bandeja del sistema) y vuelve a pulsar el botón.</li>
+        <li><strong>«No encuentro la carpeta de indicadores de ATAS»:</strong> ATAS X no está instalado para tu usuario de Windows, o no lo has abierto nunca. Ábrelo una vez, ciérralo y repite.</li>
+      </ul></div>
+
+      <h2 id="paso-3">3. Abre ATAS y conecta</h2>
+      <p>Abre ATAS y conecta tu conexión de Rithmic (o la que uses), como siempre. Abre un gráfico cualquiera de esa conexión, por ejemplo MES.</p>
+
+      <h2 id="paso-4">4. Añade «Quant Power · Puente» a un gráfico</h2>
+      <ol>
+        <li>En ese gráfico, abre <strong>Indicadores</strong>.</li>
+        <li>En la categoría <strong>Quant Power</strong>, añade <strong>Quant Power · Puente</strong>.</li>
+        <li>Si tienes varias cuentas, elige en el gráfico la cuenta que vas a usar.</li>
+      </ol>
+      <p>Basta uno. Desde ese gráfico, el Manager pide velas y ticks de cualquier instrumento. ATAS tiene que seguir abierto con ese gráfico mientras el Manager use sus datos; guarda el espacio de trabajo para no repetirlo.</p>
+      <div class="help-note"><p><strong>Si no aparece en la lista de indicadores:</strong> ATAS estaba abierto al instalar, o no se ha reiniciado desde entonces. Ciérralo, repite el paso 2 y vuelve a abrirlo.</p></div>
+
+      <h2 id="paso-5">5. Prueba la conexión</h2>
+      <p>En el Manager, en la conexión ATAS X, pulsa <strong>Probar conexión</strong>.</p>
+      <p><strong>Qué deberías ver:</strong> en verde, «Conectado al puente de ATAS …», con tu cuenta, su saldo y el contrato principal de MES.</p>
+      <figure class="help-figure">
+        <img src="../../../assets/images/ayuda/manager/atas_conexion_probada.webp" width="1020" height="792" loading="lazy" alt="Ventana Conexiones del Manager con la conexión ATAS X elegida, los botones Instalar indicador en ATAS y Probar conexión, y el mensaje verde de conexión correcta con una cuenta de ejemplo.">
+        <figcaption>Conexión ATAS X probada. Cuenta y saldo de ejemplo.</figcaption>
+      </figure>
+      <div class="help-note"><p><strong>Si falla:</strong></p><ul>
+        <li><strong>«Abre ATAS con el indicador «Quant Power · Puente» añadido a un gráfico…»:</strong> nadie responde en el puerto 36976. Comprueba que ATAS está abierto, que el gráfico tiene el indicador y que el puerto de la conexión es <code>36976</code>. Si un cortafuegos o un antivirus bloquea conexiones locales, permite ATAS.</li>
+        <li><strong>«El puente responde, pero ATAS no tiene ninguna cuenta seleccionada»:</strong> conecta tu conexión en ATAS y elige la cuenta en el gráfico del puente.</li>
+        <li><strong>«ATAS no tiene datos de ningún vencimiento de …»:</strong> tu conexión no da ese contrato, o no encuentra el vencimiento. Escribe el contrato completo (por ejemplo <code>MESH7</code>) o abre una vez un gráfico de ese instrumento en ATAS.</li>
+      </ul></div>
+
+      <h2 id="paso-6">6. Añade un sistema</h2>
+      <ol>
+        <li>En la pestaña <strong>Sistemas</strong>, pulsa <strong>Añadir sistema</strong>.</li>
+        <li>Elige uno de tus resultados guardados del Builder. Para empezar, uno de futuros micro (MES, MNQ, MGC o MCL).</li>
+      </ol>
+      <p><strong>Qué deberías ver:</strong> el sistema en la tabla. Sin cuenta todavía, decide en <em>modo sombra</em>: calcula sus señales con los datos de ATAS, sin operar.</p>
+
+      <h2 id="paso-7">7. Pruébalo primero en una cuenta simulada del Manager</h2>
+      <ol>
+        <li>Ve a <strong>Cuentas y carteras → Nueva cuenta</strong>.</li>
+        <li>En <strong>Bróker</strong>, elige <strong>Simulada (en el Manager)</strong> y pon un capital.</li>
+        <li>Marca el sistema en la lista y pulsa <strong>Guardar</strong>.</li>
+      </ol>
+      <p>Así ves cómo opera con datos en vivo, sin que salga nada hacia ATAS: el Manager simula sus entradas, stops y objetivos con los precios de sus velas. Déjalo el tiempo que necesites, hasta que confíes en lo que hace.</p>
+
+      <h2 id="paso-8">8. Cuenta demo con el Ejecutor</h2>
+      <p>Para que las órdenes lleguen a ATAS hace falta, además del puente, la estrategia <strong>Quant Power · Ejecutor</strong>.</p>
+      <ol>
+        <li>En ATAS, en un gráfico de esa conexión (el del puente vale), abre <strong>Estrategias</strong> y añade <strong>Quant Power · Ejecutor</strong> (categoría Quant Power).</li>
+        <li>En su propiedad <strong>Cuentas de simulación o evaluación</strong>, escribe el número de tu cuenta demo tal como lo muestra ATAS.</li>
+        <li>No hay que pulsar Start: se inicia sola y se vuelve a iniciar si algo la para. Basta una para todos los instrumentos y cuentas de la conexión.</li>
+        <li>En el Manager, crea otra cuenta en <strong>Cuentas y carteras → Nueva cuenta</strong>:
+          <ul>
+            <li><strong>Bróker:</strong> tu conexión ATAS X.</li>
+            <li><strong>Cuenta en el bróker:</strong> pulsa <strong>Buscar cuentas</strong> y elige tu cuenta demo.</li>
+            <li><strong>Capital:</strong> pulsa <strong>Leer saldo</strong>.</li>
+            <li>Marca <strong>un solo sistema</strong> y <strong>Enviar órdenes</strong>.</li>
+          </ul>
+        </li>
+      </ol>
+      <figure class="help-figure help-figure-narrow">
+        <img src="../../../assets/images/ayuda/manager/atas_cuenta_demo.webp" width="660" height="852" loading="lazy" alt="Ventana Cuenta del Manager con el bróker ATAS X, una cuenta demo de ejemplo, la casilla Enviar órdenes y el aviso de que el interruptor general del envío está apagado.">
+        <figcaption>Cuenta demo de ejemplo con la conexión ATAS X. El aviso recuerda que el interruptor general sigue apagado.</figcaption>
+      </figure>
+      <div class="help-note"><p><strong>Si falla:</strong></p><ul>
+        <li><strong>«No hay ninguna estrategia «Quant Power · Ejecutor» en ATAS…»:</strong> no está añadida, o ATAS no la ofrece porque no se reinició tras instalar. Cierra ATAS, repite el paso 2, ábrelo y añádela.</li>
+        <li><strong>«…no hay ningún Ejecutor en ATAS para esta cuenta»</strong> o la cuenta queda <strong>bloqueada</strong>: el número de cuenta del Ejecutor no coincide con la «Cuenta en el bróker». Cópialo tal cual lo muestra ATAS en los dos sitios.</li>
+        <li><strong>«El Ejecutor de ATAS está parado…»:</strong> abre ATAS y mira la estrategia en su gráfico. Si quitaste el gráfico, vuelve a añadirla.</li>
+      </ul></div>
+
+      <h2 id="paso-9">9. Enciende el envío y comprueba el cuadre</h2>
+      <ol>
+        <li>Abre <strong>Ajustes → Servicio</strong> y pulsa el botón <strong>OFF · MODO SOMBRA</strong>. Confirma con <strong>Encender</strong>. Pasa a <strong>ON · ENVIANDO ÓRDENES</strong>.</li>
+        <li>En <strong>Sistemas</strong>, haz clic derecho en el sistema y elige <strong>Cuadrar con el bróker</strong>. Tiene que decir <strong>«Todo cuadra con el bróker.»</strong></li>
+        <li>Espera a la primera señal del sistema. Con un solo sistema y 1 micro, la orden es pequeña.</li>
+      </ol>
+      <p><strong>Qué deberías ver:</strong> en ATAS, en el panel de órdenes y posiciones, la entrada con un comentario que empieza por <code>QP</code>, y su stop y su objetivo. En el Manager, la posición en <strong>Posiciones</strong>.</p>
+      <p>Para cerrarla a mano: <strong>Posiciones → Cerrar</strong> en su fila. Cierra a mercado y desactiva el sistema en esa cuenta.</p>
+      <div class="help-note"><p><strong>Si algo no cuadra:</strong> el Manager pausa el sistema (no abre posiciones nuevas) y avisa. Lee el aviso: suele ser una posición o una orden en ATAS que el Manager no conoce, o el símbolo con otro vencimiento. Ciérrala o cancélala en ATAS y vuelve a cuadrar.</p></div>
+
+      <h2 id="paso-10">10. Cómo apagarlo todo</h2>
+      <ul>
+        <li><strong>Dejar de enviar:</strong> Ajustes → Servicio → pulsa <strong>ON · ENVIANDO ÓRDENES</strong>. Los sistemas vuelven al modo sombra; las posiciones abiertas y sus stops y objetivos siguen en el bróker.</li>
+        <li><strong>Cerrar todo ya:</strong> en <strong>Cuentas y carteras</strong>, botón <strong>Pánico</strong>. Cancela las órdenes del Manager, cierra a mercado sus posiciones y pausa sus sistemas hasta <strong>Reanudar</strong>.</li>
+        <li><strong>Un solo sistema:</strong> clic derecho en él → <strong>Desactivar…</strong>.</li>
+        <li><strong>En ATAS:</strong> pulsar Stop en el Ejecutor no basta, porque se vuelve a iniciar solo. Para dejarlo fuera, quítalo del gráfico o cierra ATAS.</li>
+      </ul>
+
+      <div class="help-note"><p><strong>NinjaTrader 8:</strong> también se puede usar como puente, pero está <strong>en pruebas y solo opera en cuentas de simulación</strong> de NinjaTrader (Sim101…). Lo explica <a href="../conexiones/#ninjatrader">Conectar para trading en vivo</a>.</p></div>
+
+      <div class="help-related"><a class="button button-outline" href="../conexiones/">Conectar para trading en vivo →</a><a class="button button-outline" href="../velocidad/">Velocidad de conexión y latencia →</a><a class="button button-outline" href="../../">← Inicio de la ayuda</a></div>
+    </main>
+  </div>
+  <footer class="help-footer"><div class="container"><span>QuantPower Manager · Empezar con ATAS X</span><a href="../../../">Volver a la web</a></div></footer>
+</body>
+</html>

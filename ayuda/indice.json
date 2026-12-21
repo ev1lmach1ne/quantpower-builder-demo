@@ -499,6 +499,13 @@
       "description": "Términos habituales de la aplicación."
     },
     {
+      "title": "Guía: Empezar con ATAS X",
+      "section": "QuantPower Manager",
+      "url": "manager/empezar-atas/",
+      "keywords": "empezar atas rithmic primera orden demo puente ejecutor instalar indicador probar conexion cuenta simulada cuadrar apagar",
+      "description": "De cero a la primera orden en demo con ATAS X, paso a paso."
+    },
+    {
       "title": "Guía: Conectar QuantPower Manager para trading en vivo",
       "section": "QuantPower Manager",
       "url": "manager/conexiones/",
