@@ -124,9 +124,9 @@
       {
         "name": "QuantPowerBuilder_Windows_x64.zip",
         "state": "uploaded",
-        "size": 406929685,
+        "size": 406864955,
         "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.3/QuantPowerBuilder_Windows_x64.zip",
-        "digest": "sha256:e3caba3d0e6ded73b980027b6c3bf31494380d476c87059d6deb92d1dca9f509"
+        "digest": "sha256:444772e222e175ab686e73b20604ecca9cc7961bd83abc2a3199140f2849fe2d"
       }
     ]
   },
