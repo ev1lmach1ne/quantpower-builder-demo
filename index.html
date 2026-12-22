@@ -31,8 +31,11 @@
   <link rel="stylesheet" href="./assets/css/precios.css">
   <link rel="stylesheet" href="./assets/css/descargas.css">
   <link rel="stylesheet" href="./assets/css/novedades-capturas.css">
+  <link rel="stylesheet" href="./assets/css/portada.css">
+  <noscript><style>.hero-copy{align-self:start!important;padding-top:40px}.funciones-pestanas{display:none!important}.funciones-paneles{display:block!important}.funcion{visibility:visible!important;opacity:1!important;border-top:1px solid var(--border-soft)}</style></noscript>
   <link rel="preload" href="./assets/images/logo-corporativo.png" as="image" type="image/png">
   <script type="module" src="./assets/js/main.js"></script>
+  <script type="module" src="./assets/js/portada.js"></script>
   <script type="module" src="./assets/js/precios.js"></script>
   <script type="module" src="./assets/js/descargas.js"></script>
   <title>QuantPower Builder — Analiza y construye tu ventaja.</title>
@@ -49,6 +52,8 @@
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 6-8 11-8 11S4 17 4 11V5l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-zap" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l0-7Z"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></symbol>
@@ -123,16 +128,42 @@
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="terminal hero-terminal">
-            <div class="terminal-titlebar"><span class="window-dots"><i></i><i></i><i></i></span><span>QuantPower Builder</span><span class="terminal-badge">v0.8.3</span></div>
-            <div class="terminal-tabs"><span>Constructor</span><span class="selected">Perfil de volumen</span><span>Órdenes</span><span class="terminal-asset">FUTURO DE EJEMPLO · H1</span></div>
-            <div class="hero-chart-heading"><div><span class="label">Niveles que detecta el motor</span><strong>El volumen marca el precio.</strong></div><span class="pill pill-cyan">HVN / LVN</span></div>
-            <img class="hero-chart" src="./assets/images/perfil-volumen.svg" width="1100" height="600" alt="Perfil de volumen sobre el precio: dos nodos de alto volumen (HVN) y un nodo de bajo volumen (LVN) entre ellos, con una orden límite de compra en el LVN y el objetivo límite en el HVN superior." fetchpriority="high">
-            <div class="terminal-caption"><span class="status-dot"></span> Ilustración · Datos sintéticos · Niveles calculados sobre el perfil</div>
+        <div class="hero-escena" id="portada-escena">
+          <img class="escena-reserva" src="./assets/images/portada/solapamiento.webp" srcset="./assets/images/portada/solapamiento-660.webp 660w, ./assets/images/portada/solapamiento.webp 1320w" sizes="(max-width: 980px) 100vw, 740px" width="1320" height="940" alt="Un toro y un oso de bronce, frente a frente sobre un suelo oscuro con velas de mercado al fondo. A sus pies, un tablero de bloques dibuja las funciones de la v0.8.3." fetchpriority="high">
+          <canvas class="escena-lienzo" aria-hidden="true"></canvas>
+          <button class="escena-pausa" type="button" aria-label="Pausar la animación" title="Pausar la animación" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+        </div>
+        <div class="hero-funciones" id="portada-funciones">
+          <div class="funciones-cabecera"><span class="label">NUEVO EN LA v0.8.3</span><span class="label funciones-aviso">DATOS DE EJEMPLO SIMULADOS</span></div>
+          <div class="funciones-pestanas" role="tablist" aria-label="Funciones de la v0.8.3">
+            <button type="button" role="tab" id="pestana-solapamiento" aria-controls="funcion-solapamiento" aria-selected="true" data-funcion="solapamiento"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Solapamiento</span></button>
+            <button type="button" role="tab" id="pestana-pesos" aria-controls="funcion-pesos" aria-selected="false" tabindex="-1" data-funcion="pesos"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Pesos</span></button>
+            <button type="button" role="tab" id="pestana-prop-firms" aria-controls="funcion-prop-firms" aria-selected="false" tabindex="-1" data-funcion="prop-firms"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Prop firms</span></button>
+            <button type="button" role="tab" id="pestana-exportacion" aria-controls="funcion-exportacion" aria-selected="false" tabindex="-1" data-funcion="exportacion"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Exportación</span></button>
+            <button type="button" role="tab" id="pestana-analizador" aria-controls="funcion-analizador" aria-selected="false" tabindex="-1" data-funcion="analizador"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Analizador</span></button>
           </div>
-          <div class="floating-rule"><span class="floating-icon"><svg class="icon"><use href="#i-check"/></svg></span><div><span>DESDE LA v0.8</span><strong>Órdenes límite.</strong><small>Entrada en LVN · objetivo en HVN</small></div></div>
-          <div class="visual-coordinate" aria-hidden="true">QP / RESEARCH ENVIRONMENT</div>
+          <div class="funciones-paneles">
+            <div class="funcion is-activa" role="tabpanel" id="funcion-solapamiento" aria-labelledby="pestana-solapamiento">
+              <div class="funcion-dato"><strong class="funcion-cifra">89 %</strong><span>del tiempo, a la vez</span></div>
+              <div class="funcion-texto"><strong>¿Dos sistemas o la misma apuesta?</strong><p>La cartera de sistemas cruza los que has guardado y señala los que coinciden en mercado. En el ejemplo, los sistemas A y B son casi el mismo.</p><a class="text-link" href="#cartera-sistemas">Ver la cartera <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </div>
+            <div class="funcion" role="tabpanel" id="funcion-pesos" aria-labelledby="pestana-pesos">
+              <div class="funcion-dato"><strong class="funcion-cifra">14 %</strong><span>del riesgo, cada uno</span></div>
+              <div class="funcion-texto"><strong>Cuánto riesgo darle a cada sistema</strong><p>Pesos por igual volatilidad, igual aporte al riesgo o Kelly con correlaciones. En el ejemplo, los siete aportan lo mismo; la altura es su volatilidad.</p><a class="text-link" href="#cartera-sistemas">Ver los pesos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </div>
+            <div class="funcion" role="tabpanel" id="funcion-prop-firms" aria-labelledby="pestana-prop-firms">
+              <div class="funcion-dato"><span class="funcion-clave es-verde">Llega al objetivo</span><span class="funcion-clave es-roja">Toca el límite</span><span class="funcion-clave es-azul">Sigue en curso</span></div>
+              <div class="funcion-texto"><strong>¿Pasarías la evaluación?</strong><p>Funding Ratio y probabilidad de pasarla con Montecarlo, con los presets de Lucid Trading, FundedNext y Tradeify.</p><a class="text-link" href="#novedad-prop-firms">Ver prop firms <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </div>
+            <div class="funcion" role="tabpanel" id="funcion-exportacion" aria-labelledby="pestana-exportacion">
+              <div class="funcion-dato"><span class="funcion-clave es-azul">Motor</span><span class="funcion-clave es-verde es-doble">Plataforma</span></div>
+              <div class="funcion-texto"><strong>El mismo sistema, vela a vela</strong><p>Más tipos de sistema a NinjaTrader 8, compilados y comprobados frente al motor. También se exporta a TradingView y MT5.</p><a class="text-link" href="#novedad-exportacion">Ver la exportación <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </div>
+            <div class="funcion" role="tabpanel" id="funcion-analizador" aria-labelledby="pestana-analizador">
+              <div class="funcion-dato"><strong class="funcion-cifra">3</strong><span>vistas del catálogo</span></div>
+              <div class="funcion-texto"><strong>Tus estudios de patrones, en un catálogo</strong><p>«Análisis de patrones» reúne los estudios del activo, con hipótesis que ordenas por ID y estado.</p><a class="text-link" href="#analizador">Ver el Analizador <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            </div>
+          </div>
         </div>
       </div>
       <div id="novedades" class="container hero-news" aria-labelledby="hero-news-title">
@@ -184,10 +215,10 @@
         <section class="shot-lab" id="cartera-sistemas" aria-labelledby="shot-title"><span class="label">NUEVO EN LA v0.8.3 · CAPTURAS DE LA APLICACIÓN</span><h3 id="shot-title">Cartera de sistemas, <span class="text-accent">en el Comparador</span></h3><p>Marca tus sistemas guardados, de cualquier activo y temporalidad, y QuantPower Builder te dice si son apuestas distintas o la misma: correlación de retornos y en días malos, cuánto tiempo están en mercado a la vez, las pérdidas que coinciden y qué peso darle a cada uno. Todo se mide en tiempo real común, no emparejando velas.</p><div class="shot-main"><figure><a href="./assets/images/v083/cartera_01_completa.webp" target="_blank" rel="noopener"><img src="./assets/images/v083/cartera_01_completa.webp" width="1680" height="1050" loading="lazy" alt="Comparador de QuantPower Builder en la sección Sistemas: lista de siete sistemas de ejemplo con datos simulados, veredicto en palabras, curvas de capital con sus caídas, matriz de correlación entre sistemas y la pareja elegida con su correlación móvil."></a><figcaption><strong>La sección Sistemas completa.</strong> Siete sistemas de ejemplo con datos simulados (cripto y futuros, todos de 4 h). Arriba, el veredicto: dos sistemas de ETH son casi la misma apuesta, mientras que los de futuros diversifican.</figcaption></figure></div><div class="shot-grid"><figure><a href="./assets/images/v083/cartera_04_matriz_solapamiento.webp" target="_blank" rel="noopener"><img src="./assets/images/v083/cartera_04_matriz_solapamiento.webp" width="494" height="360" loading="lazy" alt="Matriz de solapamiento en el tiempo entre siete sistemas de ejemplo con datos simulados, en porcentaje."></a><figcaption><strong>Matriz entre sistemas.</strong> Correlación de retornos, correlación en días malos, solapamiento en el tiempo o mismo sentido del solape. Un clic en una celda elige la pareja.</figcaption></figure><figure><a href="./assets/images/v083/cartera_05_pareja.webp" target="_blank" rel="noopener"><img src="./assets/images/v083/cartera_05_pareja.webp" width="998" height="568" loading="lazy" alt="Pareja elegida: correlación móvil a 126 periodos y dispersión de los retornos de dos sistemas de ejemplo con datos simulados."></a><figcaption><strong>La pareja elegida.</strong> Correlación móvil con su máximo y mínimo, dispersión de los retornos y periodos en que pierden los dos.</figcaption></figure><figure><a href="./assets/images/v083/cartera_06_tabla_pesos.webp" target="_blank" rel="noopener"><img src="./assets/images/v083/cartera_06_tabla_pesos.webp" width="998" height="560" loading="lazy" alt="Tabla de la cartera con CAGR, volatilidad, caída máxima, Sharpe, Calmar y aporte de cada uno de los siete sistemas de ejemplo con datos simulados, después de aplicar los pesos: el selector vuelve a «Como están»."></a><figcaption><strong>Pesos sugeridos.</strong> Igual volatilidad, igual aporte al riesgo o Kelly con correlaciones; «Aplicar pesos» los lleva al riesgo de cada sistema y recalcula la cartera. En la captura ya están aplicados, por eso el selector marca «Como están».</figcaption></figure></div><p class="edge-where"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> En la app: Comparador → Sistemas, o «Cartera de sistemas» desde los resultados guardados.</p><p class="edge-note"><strong>Datos de ejemplo simulados; no son resultados reales.</strong> Capturas de la aplicación con siete sistemas inventados y curvas simuladas, con fines ilustrativos: no son una recomendación de inversión.</p></section>
         <span class="label edge-more">Y ADEMÁS EN LA v0.8.3</span>
         <ul>
-          <li><span class="news-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>Prop firms en Resultados</strong><p>Funding Ratio, probabilidad de pasar la evaluación y presets de Lucid Trading, FundedNext y Tradeify, con una barra para saltar a cada apartado.</p></div></li>
+          <li id="novedad-prop-firms"><span class="news-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>Prop firms en Resultados</strong><p>Funding Ratio, probabilidad de pasar la evaluación y presets de Lucid Trading, FundedNext y Tradeify, con una barra para saltar a cada apartado.</p></div></li>
           <li><span class="news-icon"><svg class="icon"><use href="#i-layers"/></svg></span><div><strong>Cartera en el Comparador</strong><p>Correlación entre sistemas, operaciones que se solapan, pérdidas a la vez, pesos sugeridos y Kelly con correlaciones.</p></div></li>
           <li><span class="news-icon"><svg class="icon"><use href="#i-database"/></svg></span><div><strong>Biblioteca de sistemas</strong><p>Todo lo exportado, por sistema y plataforma, en grupos con nombre (como Daytrading) o automáticos.</p></div></li>
-          <li><span class="news-icon"><svg class="icon"><use href="#i-code"/></svg></span><div><strong>Más exportación a NinjaTrader</strong><p>Swing / Dow, failure swing y más tipos de sistema, compilados y comprobados vela a vela.</p></div></li>
+          <li id="novedad-exportacion"><span class="news-icon"><svg class="icon"><use href="#i-code"/></svg></span><div><strong>Más exportación a NinjaTrader</strong><p>Swing / Dow, failure swing y más tipos de sistema, compilados y comprobados vela a vela.</p></div></li>
           <li><span class="news-icon"><svg class="icon"><use href="#i-chart"/></svg></span><div><strong>Spread en la ejecución</strong><p>Los futuros pagan la horquilla según el momento del mercado: más ticks en velas agitadas y en el cierre de Globex.</p></div></li>
           <li><span class="news-icon"><svg class="icon"><use href="#i-sliders"/></svg></span><div><strong>Motor auditado</strong><p>Validador de mirada al futuro, fallos del motor corregidos y resultados interactivos con zoom y valores al pasar el ratón.</p></div></li>
         </ul>
