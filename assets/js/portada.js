@@ -15,7 +15,6 @@ const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (caja && funciones) {
   const lienzo = caja.querySelector("canvas");
-  const reserva = caja.querySelector("img");
   const pausa = caja.querySelector(".escena-pausa");
   const cajaVersion = document.querySelector(".version-3d");
   let version = null;
@@ -24,18 +23,10 @@ if (caja && funciones) {
   let actual = 0; let visible = false; let pausada = false;
   let turnos = true; let encima = false; let reloj = 0;
 
-  const imagenFija = () => {
-    const nombre = pestanas[actual].dataset.funcion;
-    if (reserva.dataset.funcion === nombre || (!actual && !reserva.dataset.funcion)) return;
-    reserva.dataset.funcion = nombre;
-    reserva.srcset = `./assets/images/portada/${nombre}-660.webp 660w, ./assets/images/portada/${nombre}.webp 1320w`;
-    reserva.src = `./assets/images/portada/${nombre}.webp`;
-  };
   const mostrar = (i) => {
     actual = i;
     selectButtons(pestanas, pestanas[i], "aria-selected");
     for (const [n, p] of pestanas.entries()) document.getElementById(p.getAttribute("aria-controls")).classList.toggle("is-activa", n === i);
-    if (escena) escena.modo(i); else if (!cargando) imagenFija();
   };
 
   // Las funciones pasan solas hasta que alguien elige una.
@@ -55,7 +46,7 @@ if (caja && funciones) {
   const volverAImagen = () => {
     if (version) { version.destruir(); quitarVersion(); }
     if (escena) escena.destruir();
-    escena = null; fallida = true; caja.classList.remove("is-viva"); pausa.hidden = true; imagenFija(); ajustar();
+    escena = null; fallida = true; caja.classList.remove("is-viva"); pausa.hidden = true; ajustar();
   };
 
   const cargar = async () => {
@@ -65,7 +56,6 @@ if (caja && funciones) {
     try {
       const { crearEscena } = await import("./portada-3d.js");
       escena = await crearEscena(lienzo, { alFallar: volverAImagen, movil: window.matchMedia("(max-width: 760px)").matches });
-      escena.modo(actual);
       caja.classList.add("is-viva"); pausa.hidden = false;
       const { crearVersion } = await import("./version-3d.js");
       version = crearVersion(cajaVersion.querySelector("canvas"), cajaVersion.querySelector("strong").textContent, quitarVersion);
@@ -74,13 +64,23 @@ if (caja && funciones) {
       fallida = true; // sin WebGL o sin red: la imagen fija ya está puesta
     }
     cargando = false;
-    if (!escena) imagenFija();
     ajustar();
   };
   const cuandoHayaHueco = () => {
     const pedir = window.requestIdleCallback || ((f) => setTimeout(f, 200));
     pedir(() => { if (visible) cargar(); }, { timeout: 1500 });
   };
+
+  // Valor exacto de la marca que se señala, junto al puntero.
+  const nota = document.createElement("div"); nota.className = "funcion-nota"; nota.hidden = true; nota.setAttribute("aria-hidden", "true");
+  nota.append(document.createElement("strong"), document.createElement("span")); funciones.append(nota);
+  funciones.addEventListener("pointermove", (e) => {
+    const marca = e.target.closest("[data-dato]"); nota.hidden = !marca; if (!marca) return;
+    [nota.firstChild.textContent, nota.lastChild.textContent] = marca.dataset.dato.split("|");
+    const r = funciones.getBoundingClientRect(); const x = e.clientX - r.left;
+    nota.style.left = `${Math.max(8, Math.min(r.width - nota.offsetWidth - 8, x + 14))}px`; nota.style.top = `${e.clientY - r.top - nota.offsetHeight - 12}px`;
+  });
+  funciones.addEventListener("pointerleave", () => { nota.hidden = true; });
 
   funciones.style.setProperty("--turno", `${TURNO}ms`);
   wireTabs(pestanas, (boton) => { turnos = false; mostrar(pestanas.indexOf(boton)); programar(); });

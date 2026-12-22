@@ -17,7 +17,7 @@
 .hero .hero-version-meta { padding: 4px 0 4px 18px; border-left: 1px solid #c9914c66; }
 
 /* La imagen fija reserva el hueco; el lienzo se funde encima cuando está listo. */
-.hero-escena { grid-area: escena; position: relative; margin: -30px -44px 0 -30px; aspect-ratio: 1320 / 860; min-width: 0; }
+.hero-escena { grid-area: escena; position: relative; margin: -30px -44px 0 -30px; aspect-ratio: 1320 / 620; min-width: 0; }
 .escena-reserva, .escena-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .7s; }
 .escena-lienzo { opacity: 0; pointer-events: none; }
 .hero-escena.is-viva .escena-lienzo { opacity: 1; }
@@ -26,15 +26,14 @@
 .escena-pausa:hover { color: var(--accent); border-color: var(--accent); }
 .escena-pausa .icon { width: 16px; height: 16px; }
 
-.hero-funciones { grid-area: funciones; position: relative; z-index: 1; margin-top: 2px; border: 1px solid var(--border); border-radius: 12px; background: #0f192c; }
-.funciones-cabecera { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 13px 20px 0; }
-.funciones-cabecera .label:first-child { color: #ffd58a; }
-.funciones-aviso { color: var(--text-muted); }
-.funciones-pestanas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 8px 0; border-bottom: 1px solid var(--border-soft); }
-.funciones-pestanas button { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 46px; padding: 8px 4px; background: none; color: var(--text-muted); font-size: 12.5px; transition: color .2s; }
+/* Panel de funciones: un gráfico nítido y su explicación, en la misma caja. */
+.hero-funciones { grid-area: funciones; position: relative; z-index: 1; margin-top: 0; border: 1px solid var(--border); border-radius: 14px; background: #0f192c; }
+.funciones-pestanas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 8px; border-bottom: 1px solid var(--border-soft); }
+.funciones-pestanas button { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 50px; padding: 8px 4px; background: none; color: var(--text-muted); font-size: 12.5px; transition: color .2s; }
 .funciones-pestanas .icon { width: 16px; height: 16px; }
 .funciones-pestanas button:hover { color: var(--text-strong); }
-.funciones-pestanas button[aria-selected="true"] { color: var(--accent); font-weight: 600; }
+.funciones-pestanas button[aria-selected="true"] { color: var(--text-strong); font-weight: 600; }
+.funciones-pestanas button[aria-selected="true"] .icon { color: var(--accent); }
 .funciones-pestanas button::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .funciones-pestanas button[aria-selected="true"]::after { transform: scaleX(1); }
 .hero-funciones.is-rotando button[aria-selected="true"]::after { animation: portada-turno var(--turno, 7s) linear both; }
@@ -42,11 +41,49 @@
 
 /* Todos los paneles comparten celda: cambiar de función no mueve la página. */
 .funciones-paneles { display: grid; }
-.funcion { grid-area: 1 / 1; padding: 15px 20px 17px; visibility: hidden; opacity: 0; transition: opacity .35s; }
+.funcion { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr); gap: 26px; align-items: center; padding: 18px 22px 20px; visibility: hidden; opacity: 0; transition: opacity .3s; }
 .funcion.is-activa { visibility: visible; opacity: 1; }
-.funcion-texto strong { display: block; font-size: 15px; line-height: 1.35; color: var(--text-strong); letter-spacing: -.01em; }
-.funcion-texto p { margin: 5px 0 8px; font-size: 13px; line-height: 1.6; }
-.funcion-texto .text-link { font-size: 12.5px; }
+.funcion-texto .label { color: #e0ab62; }
+.funcion-texto strong { display: block; margin-top: 8px; font-size: 17px; line-height: 1.3; color: var(--text-strong); letter-spacing: -.01em; text-wrap: balance; }
+.funcion-texto p { margin: 8px 0 12px; font-size: 13px; line-height: 1.6; }
+.funcion-texto .text-link { font-size: 13px; }
+.funcion-grafico { margin: 0; min-width: 0; }
+.funcion-grafico figcaption { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; line-height: 1.4; color: var(--text); }
+.funcion-grafico figcaption span { color: var(--text-muted); }
+.funcion-grafico svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Marcas de los gráficos (deployment/portada-3d/graficos.mjs) */
+.funcion-grafico text { fill: var(--text-muted); font: 400 11px var(--font-sans); }
+.funcion-grafico .g-fuerte { fill: var(--text-strong); font-weight: 600; }
+.funcion-grafico .g-centro, .funcion-grafico .g-num { text-anchor: middle; }
+.funcion-grafico .g-fin { text-anchor: end; }
+.funcion-grafico .g-num { fill: var(--text); font-variant-numeric: tabular-nums; }
+.funcion-grafico .g-valor { fill: var(--text-strong); font-variant-numeric: tabular-nums; }
+.funcion-grafico .es-par .g-num { fill: #07182a; font-weight: 700; }
+.g-guia, .g-eje { fill: none; stroke: #2b3d5c; stroke-width: 1; }
+.g-guia { stroke: var(--text-muted); }
+.g-azul { fill: #35a0d6; } .g-oro { fill: #c98a2b; }
+.g-umbral { fill: none; stroke: var(--text-soft); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.g-camino { fill: none; stroke: #6f86a6; stroke-width: 1.2; stroke-linejoin: round; opacity: .5; }
+.g-camino.es-si { stroke: #35a0d6; } .g-camino.es-no { stroke: #e0523f; }
+.g-final { stroke: #0f192c; stroke-width: 2; } .g-final.es-si { fill: #35a0d6; } .g-final.es-no { fill: #e0523f; }
+.g-franja { fill: #35a0d6; opacity: .10; }
+.g-vela path { stroke: #7f95b3; } .g-vela rect { fill: #0f192c; stroke: #7f95b3; } .g-vela.es-sube rect { fill: #7f95b3; }
+.g-selector { fill: #0b1322; } .g-elegida { fill: #23395c; }
+.g-ficha rect { fill: #142138; stroke: #253a60; } .g-icono { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.funcion [data-dato]:hover rect:not([fill="transparent"]), .funcion [data-dato]:hover .g-barra { filter: brightness(1.25); }
+.g-camino:hover { opacity: 1; stroke-width: 2.4; }
+.funcion-nota { position: absolute; z-index: 3; max-width: 230px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: #0b1322; box-shadow: 0 8px 22px #0007; pointer-events: none; font-size: 11.5px; line-height: 1.4; color: var(--text-muted); }
+.funcion-nota strong { display: block; font-size: 13px; color: var(--text-strong); }
+@media (prefers-reduced-motion: no-preference) {
+  .is-activa .g-celda, .is-activa .g-vela, .is-activa .g-ficha { animation: g-asoma .4s calc(var(--i) * 28ms) both; }
+  .is-activa .g-final:not(.es-leyenda) { animation: g-asoma .3s calc(.75s + var(--i) * 45ms) both; }
+  .is-activa .g-barra, .is-activa .g-tramo { transform-box: fill-box; transform-origin: left; animation: g-crece .6s calc(var(--i) * 45ms) var(--ease) both; }
+  .is-activa .g-camino { stroke-dasharray: 1; animation: g-traza .9s calc(var(--i) * 45ms) ease-out both; }
+}
+@keyframes g-asoma { from { opacity: 0; } }
+@keyframes g-crece { from { transform: scaleX(0); } }
+@keyframes g-traza { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 @media (min-width: 1550px) { .hero .hero-layout { column-gap: 64px; } .hero-escena { margin-right: -90px; } .escena-pausa { right: 90px; } }
 @media (max-width: 1180px) {
@@ -73,6 +110,7 @@
   .hero .version-3d strong { font-size: 68px; }
   .funciones-pestanas button { flex-direction: row; min-height: 48px; font-size: 12.5px; }
 }
+@media (max-width: 680px) { .funcion { grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; align-content: start; } }
 @media (max-width: 760px) {
   .hero { padding-top: 20px; }
   .hero-release { margin-bottom: 14px; }
@@ -86,11 +124,9 @@
   .hero .version-3d strong { font-size: 50px; }
   .hero .hero-version { gap: 12px; }
   .hero .hero-version-meta { padding-left: 14px; }
-  .funciones-cabecera { padding: 12px 14px 0; }
-  .funciones-cabecera .label { font-size: 9px; letter-spacing: .08em; }
   .funciones-pestanas { padding-inline: 4px; }
   .funciones-pestanas button { font-size: 10.5px; padding-inline: 1px; }
-  .funcion { padding: 14px 16px 16px; }
+  .funcion { padding: 16px 16px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .escena-pausa { display: none; } }
 @media print { .escena-lienzo, .escena-pausa, .version-3d canvas { display: none; } .hero-escena .escena-reserva, .version-3d.is-viva strong { opacity: 1; } }
