@@ -273,6 +273,6 @@ export function empaquetar({ vert, tri }, atributos) {
   let o = 24;
   for (const t of tri) for (const v of t) { buf.writeUInt16LE(v, o); o += 2; }
   for (const v of vert) for (let c = 0; c < 3; c += 1) { buf.writeInt16LE(Math.round(((v[c] - cen[c]) / esc) * 32767), o); o += 2; }
-  for (const v of vert) for (const a of atributos(v)) { buf[o] = Math.max(0, Math.min(255, Math.round(a))); o += 1; }
+  for (const [i, v] of vert.entries()) for (const a of atributos(v, i)) { buf[o] = Math.max(0, Math.min(255, Math.round(a))); o += 1; }
   return buf;
 }

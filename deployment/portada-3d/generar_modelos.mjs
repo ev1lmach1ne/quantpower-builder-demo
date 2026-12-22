@@ -67,87 +67,98 @@ function toro() {
     .bulto(h(0.165, 0.105, 0.120), t(0.090, 0.040, 0.050), { par: true, k: 0.02, giro: [0, 0, -62] })
     .bulto(h(0.622, 0.012, 0.066), t(0.044, 0.030, 0.030), { par: true, k: 0.015, giro: [0, 0, -20], resta: true })
     .tubo([r(h(0.36, -0.095, 0.112), 0.012), r(h(0.61, -0.088, 0.112), 0.015)], { par: true, k: 0.012, resta: true });
-  e.bulto(e.apoyo(h(0.225, 0.050, 0.30), 0.010), t(0.040, 0.026, 0.026), { par: true, k: 0.004, giro: [0, 0, -44], mat: OJO });
+  const ojos = [e.apoyo(h(0.225, 0.050, 0.30), 0.004), 0.034];
   // Testuz con rizo
   for (const [l, u, z] of [[-0.05, 0.15, 0], [0.01, 0.16, 0.06], [0.01, 0.16, -0.06], [0.07, 0.165, 0.02], [0.13, 0.15, -0.02]]) e.bulto(h(l, u, z), t(0.055, 0.045, 0.05), { k: 0.015 });
   // Orejas y astas en media luna
   e.bulto(h(-0.02, -0.03, 0.29), t(0.055, 0.026, 0.13), { par: true, k: 0.025, giro: [18, 14, -40] });
   e.curva([[1.28, 1.31, 0.13, 0.095], [1.26, 1.35, 0.34, 0.088], [1.36, 1.38, 0.53, 0.070], [1.58, 1.49, 0.60, 0.046], [1.72, 1.72, 0.54, 0.012]], 16, { par: true, k: 0.015, kk: 0.012, mat: ASTA });
-  return { e, caja: [[-1.95, -0.05, -0.72], [2.0, 1.95, 0.72]], cabeza: (p) => paso(0.74, 1.24, p[0]) * paso(0.84, 1.06, p[1] + Math.max(0, p[0] - 1.18) * 1.4), extra: (p) => paso(-1.10, -1.65, p[0]) };
+  return { e, ojos, caja: [[-1.95, -0.05, -0.72], [2.0, 1.95, 0.72]], cabeza: (p) => paso(0.74, 1.24, p[0]) * paso(0.84, 1.06, p[1] + Math.max(0, p[0] - 1.18) * 1.4), extra: (p) => paso(-1.10, -1.65, p[0]) };
 }
 
 function oso() {
   const e = new Escultura();
-  // Tronco erguido, inclinado hacia delante
-  e.bulto([-0.14, 0.78, 0], [0.40, 0.42, 0.40], { giro: [0, 0, -6] })
-    .bulto([-0.02, 1.12, 0], [0.43, 0.50, 0.42], { k: 0.2, giro: [0, 0, -8] })
-    .bulto([0.10, 1.52, 0], [0.38, 0.40, 0.42], { k: 0.2, giro: [0, 0, -14] })
-    .bulto([-0.10, 1.78, 0], [0.29, 0.27, 0.32], { k: 0.2, giro: [0, 0, -35] })
-    .bulto([0.24, 1.50, 0.15], [0.20, 0.23, 0.20], { par: true, k: 0.07 });
-  // Cuello y cabeza rugiendo
-  e.tubo([[0.10, 1.80, 0, 0.30], [0.32, 2.02, 0, 0.235]], { k: 0.14 });
-  const h = marco([0.42, 2.12, 0], 4);
-  e.bulto(h(0, 0.02), [0.235, 0.205, 0.220], { k: 0.09 })
-    .bulto(h(0.06, -0.05, 0.13), [0.14, 0.12, 0.09], { par: true, k: 0.06 })
-    .tubo([r(h(0.14, 0.015), 0.125), r(h(0.40, 0.005), 0.082)], { k: 0.05 })
-    .bulto(h(0.435, 0.045), [0.052, 0.042, 0.058], { k: 0.012, mat: HOCICO })
-    .tubo([r(h(0.06, -0.13), 0.100), r(h(0.24, -0.225), 0.072), r(h(0.33, -0.262), 0.056)], { k: 0.05 })
-    .bulto(h(0.27, -0.115), [0.17, 0.045, 0.062], { k: 0.02, giro: [0, 0, -18], resta: true })
-    .bulto(h(0.125, 0.125, 0.095), [0.085, 0.040, 0.052], { par: true, k: 0.03, giro: [0, 0, -18] })
-    .bulto(h(-0.07, 0.205, 0.155), [0.045, 0.080, 0.072], { par: true, k: 0.025, giro: [24, 0, 8] })
-    .bulto(h(-0.022, 0.215, 0.165), [0.030, 0.048, 0.042], { par: true, k: 0.012, giro: [24, 0, 8], resta: true });
-  e.bulto(e.apoyo(h(0.175, 0.068, 0.30), 0.008), [0.032, 0.025, 0.024], { par: true, k: 0.004, giro: [0, 0, -14], mat: OJO });
-  // Colmillos
+  // Tronco a cuatro patas: grupa redonda, vientre bajo y cruz alta
+  e.bulto([-0.72, 1.00, 0], [0.45, 0.45, 0.40], { giro: [0, 0, 8] })
+    .bulto([-0.16, 0.96, 0], [0.70, 0.47, 0.43], { k: 0.2, giro: [0, 0, 5] })
+    .bulto([0.42, 1.04, 0], [0.46, 0.50, 0.41], { k: 0.2, giro: [0, 0, 10] })
+    .bulto([0.36, 1.44, 0], [0.38, 0.27, 0.23], { k: 0.2, giro: [0, 0, -8] })
+    .bulto([0.66, 0.92, 0.12], [0.22, 0.27, 0.17], { par: true, k: 0.08 });
+  // Hombros y muslos marcados
+  e.bulto([0.38, 1.12, 0.27], [0.23, 0.37, 0.18], { par: true, k: 0.06, giro: [0, 0, -14] })
+    .bulto([-0.72, 0.92, 0.25], [0.31, 0.40, 0.20], { par: true, k: 0.06, giro: [0, 0, -10] });
+  // Cuello grueso, cabeza alta y rugiendo
+  e.tubo([[0.58, 1.26, 0, 0.36], [0.90, 1.38, 0, 0.30], [1.06, 1.42, 0, 0.25]], { k: 0.16, kk: 0.10 });
+  const E = 1.14; const base = marco([1.17, 1.45, 0], 4);
+  const h = (l, u, z = 0) => base(l * E, u * E, z * E); const t = (...v) => v.map((x) => x * E);
+  e.bulto(h(0, 0.02), t(0.235, 0.205, 0.220), { k: 0.09 })
+    .bulto(h(0.06, -0.05, 0.13), t(0.14, 0.12, 0.09), { par: true, k: 0.06 })
+    .tubo([r(h(0.14, 0.015), 0.125 * E), r(h(0.40, 0.005), 0.082 * E)], { k: 0.05 })
+    .bulto(h(0.435, 0.045), t(0.052, 0.042, 0.058), { k: 0.012, mat: HOCICO })
+    .tubo([r(h(0.06, -0.13), 0.100 * E), r(h(0.24, -0.225), 0.072 * E), r(h(0.33, -0.262), 0.056 * E)], { k: 0.05 })
+    .bulto(h(0.27, -0.115), t(0.17, 0.045, 0.062), { k: 0.02, giro: [0, 0, -18], resta: true })
+    .bulto(h(0.125, 0.125, 0.095), t(0.085, 0.040, 0.052), { par: true, k: 0.03, giro: [0, 0, -18] })
+    .bulto(h(-0.07, 0.205, 0.155), t(0.045, 0.080, 0.072), { par: true, k: 0.025, giro: [24, 0, 8] })
+    .bulto(h(-0.022, 0.215, 0.165), t(0.030, 0.048, 0.042), { par: true, k: 0.012, giro: [24, 0, 8], resta: true });
+  const ojos = [e.apoyo(h(0.175, 0.068, 0.30), 0.010), 0.027];
   for (const s of [1, -1]) {
-    e.tubo([r(h(0.385, -0.05, 0.045 * s), 0.018), r(h(0.392, -0.125, 0.045 * s), 0.005)], { k: 0.006, mat: ASTA })
-      .tubo([r(h(0.325, -0.225, 0.036 * s), 0.016), r(h(0.335, -0.155, 0.036 * s), 0.005)], { k: 0.006, mat: ASTA });
+    e.tubo([r(h(0.385, -0.05, 0.045 * s), 0.021), r(h(0.392, -0.130, 0.045 * s), 0.005)], { k: 0.006, mat: ASTA })
+      .tubo([r(h(0.325, -0.225, 0.036 * s), 0.018), r(h(0.335, -0.150, 0.036 * s), 0.005)], { k: 0.006, mat: ASTA });
   }
-  // Brazos: uno en alto para el zarpazo, el otro adelantado
-  const brazo = (hombro, codo, palma, dedos, s) => {
-    e.bulto(hombro, [0.20, 0.23, 0.17], { k: 0.10 })
-      .tubo([[...hombro, 0.195], [...codo, 0.158], [...palma, 0.118]], { k: 0.09, kk: 0.06 })
-      .bulto(palma, [0.145, 0.130, 0.150], { k: 0.05 });
+  // Garras: cinco dedos con uña curva en la dirección `d`
+  const garras = ([x, y, z], d, largo) => {
     for (let i = -2; i <= 2; i += 1) {
-      const b = [palma[0] + dedos[0] * 0.10, palma[1] + dedos[1] * 0.10 - Math.abs(i) * 0.008, palma[2] + i * 0.056 + dedos[2] * 0.1];
-      const c = [b[0] + dedos[0] * 0.055, b[1] + dedos[1] * 0.055, b[2] + i * 0.006];
-      e.tubo([[...b, 0.042], [...c, 0.038]], { k: 0.02 })
-        .tubo([[...c, 0.029], [c[0] + dedos[0] * 0.075 + 0.02, c[1] + dedos[1] * 0.075 - 0.035, c[2] + i * 0.007, 0.021], [c[0] + dedos[0] * 0.11 + 0.05, c[1] + dedos[1] * 0.10 - 0.125, c[2] + i * 0.008, 0.005]], { k: 0.006, kk: 0.006, mat: ASTA });
+      const zz = z + i * 0.054; const atras = Math.abs(i) * 0.014;
+      const p = (q, cae) => [x + d[0] * q - atras, y + d[1] * q - cae, zz + i * 0.004];
+      e.tubo([[...p(0, 0), 0.044], [...p(0.06, 0.004), 0.038]], { k: 0.02 })
+        .tubo([[...p(0.08, 0.004), 0.027], [...p(0.08 + largo * 0.6, 0.02), 0.019], [...p(0.08 + largo, 0.02 + largo * 0.45), 0.005]], { k: 0.006, kk: 0.006, mat: ASTA });
     }
   };
-  brazo([0.08, 1.74, 0.38], [0.42, 1.92, 0.70], [0.80, 2.34, 0.66], [0.80, 0.60, 0], 1);
-  brazo([0.10, 1.66, -0.38], [0.38, 1.30, -0.56], [0.86, 1.42, -0.44], [0.92, 0.38, 0], -1);
-  // Patas y pies plantígrados
-  const pierna = (dx, z) => {
-    e.tubo([[-0.10 + dx * 0.3, 0.70, z * 0.85, 0.29], [0.12 + dx, 0.44, z * 1.1, 0.215], [-0.04 + dx, 0.16, z * 1.12, 0.145]], { k: 0.12, kk: 0.10 })
-      .bulto([0.12 + dx, 0.085, z * 1.14], [0.25, 0.092, 0.135], { k: 0.07 });
-    for (let i = -2; i <= 2; i += 1) {
-      const x = 0.33 + dx - Math.abs(i) * 0.018; const zz = z * 1.14 + i * 0.048;
-      e.bulto([x, 0.062, zz], [0.05, 0.045, 0.030], { k: 0.015 })
-        .tubo([[x + 0.03, 0.07, zz, 0.020], [x + 0.10, 0.05, zz, 0.013], [x + 0.14, 0.015, zz, 0.005]], { k: 0.005, kk: 0.005, mat: ASTA });
-    }
+  // Mano firme (lado lejano) y zarpa adelantada (lado de la cámara)
+  e.tubo([[0.38, 0.92, 0.27, 0.235], [0.32, 0.56, 0.29, 0.165], [0.42, 0.22, 0.29, 0.125]], { k: 0.10, kk: 0.07 })
+    .bulto([0.52, 0.095, 0.29], [0.19, 0.100, 0.145], { k: 0.06 });
+  garras([0.62, 0.075, 0.29], [1, -0.05], 0.10);
+  e.tubo([[0.46, 0.98, -0.27, 0.235], [0.82, 0.74, -0.35, 0.172], [1.12, 0.96, -0.33, 0.135]], { k: 0.10, kk: 0.07 })
+    .bulto([1.19, 1.02, -0.33], [0.150, 0.128, 0.155], { k: 0.05, giro: [0, 0, 32] });
+  garras([1.27, 1.08, -0.33], [0.90, 0.42], 0.14);
+  // Patas traseras plantígradas, una retrasada para empujar
+  const trasera = (dx, z) => {
+    e.tubo([[-0.72 + dx * 0.2, 0.82, z, 0.30], [-0.52 + dx * 0.6, 0.50, z * 1.08, 0.205], [-0.80 + dx, 0.24, z * 1.1, 0.125]], { k: 0.10, kk: 0.07 })
+      .bulto([-0.66 + dx, 0.090, z * 1.1], [0.24, 0.095, 0.140], { k: 0.06 });
+    garras([-0.50 + dx, 0.070, z * 1.1], [1, -0.05], 0.09);
   };
-  pierna(0.10, 0.27); pierna(-0.12, -0.27);
-  e.bulto([-0.55, 0.78, 0], [0.09, 0.08, 0.08], { k: 0.06 });
-  // Pelaje: mechones tallados que caen por el cuerpo
+  trasera(0.10, 0.26); trasera(-0.24, -0.27);
+  e.bulto([-1.17, 1.06, 0], [0.10, 0.09, 0.08], { k: 0.06 });
+  // Pelaje: mechones tallados a lo largo del cuerpo, que caen hacia el vientre
   e.relieve = (x, y, z, d) => {
     if (Math.abs(d) > 0.06) return 0;
-    const cuerpo = 1 - paso(0.50, 0.62, x) ; const alto = paso(0.16, 0.30, y);
-    const a = Math.atan2(z, x - 0.05) * 9;
-    const s = Math.sin(a + Math.sin(y * 7 + a * 0.5) * 1.1) * Math.sin(y * 15 + Math.sin(a * 1.7) * 1.9);
-    const eje = paso(0.12, 0.30, Math.hypot(x + 0.05, z)); // sin remolino en lo alto
-    return s * 0.015 * cuerpo * alto * eje;
+    const cuerpo = (1 - paso(0.78, 0.98, x)) * paso(0.34, 0.56, y);
+    const a = Math.atan2(z, y - 0.80) * 8;
+    const s = Math.sin(x * 23 + a * 1.7 + Math.sin(a * 1.9) * 1.2) * Math.sin(a * 1.9 - x * 6 + Math.sin(x * 9) * 0.9);
+    return s * 0.010 * cuerpo * paso(0.16, 0.36, Math.hypot(z, y - 0.80));
   };
-  return { e, caja: [[-0.72, -0.05, -0.98], [1.35, 2.70, 0.98]], cabeza: (p) => paso(1.82, 2.08, p[1] + p[0] * 0.25) * (1 - paso(0.30, 0.40, Math.abs(p[2]))), extra: (p) => paso(0.28, 0.75, p[0]) * paso(0.26, 0.40, Math.abs(p[2])) * paso(1.1, 1.3, p[1]) };
+  return { e, ojos, caja: [[-1.45, -0.05, -0.80], [1.95, 1.98, 0.80]], cabeza: (p) => paso(0.86, 1.12, p[0]) * paso(1.02, 1.18, p[1]), extra: (p) => paso(0.62, 1.10, p[0]) * (1 - paso(1.12, 1.24, p[1])) * paso(0.02, 0.14, -p[2]) };
+}
+
+function esfera(m, c, radio) {
+  const f = (1 + Math.sqrt(5)) / 2; const base = m.vert.length;
+  const v = [[-1, f, 0], [1, f, 0], [-1, -f, 0], [1, -f, 0], [0, -1, f], [0, 1, f], [0, -1, -f], [0, 1, -f], [f, 0, -1], [f, 0, 1], [-f, 0, -1], [-f, 0, 1]];
+  const t = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+  const k = radio / Math.hypot(1, f);
+  m.vert.push(...v.map((p) => p.map((q, i) => c[i] + q * k))); m.tri.push(...t.map((q) => q.map((i) => i + base)));
 }
 
 for (const [nombre, hacer, caras] of [["toro", toro, 7000], ["oso", oso, 8600]]) {
   if (SOLO && SOLO !== nombre) continue;
   const t0 = Date.now();
-  const { e, caja, cabeza, extra } = hacer();
+  const { e, ojos, caja, cabeza, extra } = hacer();
   const fina = mallar(e, caja[0], caja[1], CELDA);
   // Más facetas en la cabeza y las garras, donde se lee el carácter.
-  const m = reducir(fina, caras, (p) => 1 + 5 * cabeza(p) + 2 * extra(p) + (e.material(...p) === OJO ? 400 : 0));
-  const datos = empaquetar(m, (p) => [e.material(...p) * 64, cabeza(p) * 255, oclusion(e, p) * 255, extra(p) * 255]);
+  const m = reducir(fina, caras, (p) => 1 + 5 * cabeza(p) + 2 * extra(p));
+  // Los ojos son dos esferas facetadas aparte, para que brillen con borde limpio.
+  const primero = m.vert.length;
+  for (const s of [1, -1]) esfera(m, [ojos[0][0], ojos[0][1], ojos[0][2] * s], ojos[1]);
+  const datos = empaquetar(m, (p, i) => [(i >= primero ? OJO : e.material(...p)) * 64, cabeza(p) * 255, oclusion(e, p) * 255, extra(p) * 255]);
   fs.mkdirSync(path.join(RAIZ, "assets/models"), { recursive: true });
   fs.writeFileSync(path.join(RAIZ, `assets/models/${nombre}.bin`), datos);
   console.log(nombre, "fina", fina.tri.length, "final", m.tri.length, "vért.", m.vert.length, "bytes", datos.length, `${Date.now() - t0} ms`);

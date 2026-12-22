@@ -1,14 +1,14 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Imágenes fijas de la portada</title>
 <!-- Genera las reservas sin 3D (assets/images/portada/*.webp) desde la propia escena.
      Sirve la raíz de la web, abre esta página y guarda cada imagen con su nombre. -->
-<style>body{background:#111828;color:#c8d6e5;font:14px system-ui}canvas{position:absolute;left:-9999px;width:660px;height:470px}a{display:inline-block;margin:8px;color:#4fc3f7}img{display:block;width:420px}</style>
+<style>body{background:#111828;color:#c8d6e5;font:14px system-ui}canvas{position:absolute;left:-9999px;width:660px;height:430px}a{display:inline-block;margin:8px;color:#4fc3f7}img{display:block;width:420px}</style>
 <canvas></canvas><main></main>
 <script type="module">
 import { crearEscena } from "../../assets/js/portada-3d.js";
 const lienzo = document.querySelector("canvas"); const escena = await crearEscena(lienzo);
 window.imagenes = {};
 for (const [i, nombre] of ["solapamiento", "pesos", "prop-firms", "exportacion", "analizador"].entries()) {
-  for (const [ancho, alto, sufijo] of [[1320, 940, ""], [660, 470, "-660"]]) {
+  for (const [ancho, alto, sufijo] of [[1320, 860, ""], [660, 430, "-660"]]) {
     escena.foto(i, ancho, alto);
     const copia = document.createElement("canvas"); copia.width = ancho; copia.height = alto; copia.getContext("2d").drawImage(lienzo, 0, 0);
     const blob = await new Promise((r) => copia.toBlob(r, "image/webp", 0.7));

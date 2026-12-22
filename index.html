@@ -113,7 +113,7 @@
         <div class="hero-copy">
           <div class="hero-identity"><img class="corporate-logo" src="./assets/images/logo-corporativo.png" width="100" height="100" alt="Imagen corporativa de QuantPower Systems"><div><span class="hero-company">QuantPower Systems</span><span class="eyebrow"><span class="status-dot"></span> Investigación cuantitativa,<br> a tu alcance</span></div></div>
           <div class="hero-release">
-            <a class="hero-version" href="#novedades" aria-label="Nueva versión v0.8.3: ver novedades"><strong>v0.8.3</strong><span class="hero-version-meta"><span>Nueva release</span><span>Ver novedades <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+            <a class="hero-version" href="#novedades" aria-label="Nueva versión v0.8.3: ver novedades"><span class="version-3d"><strong id="portada-version">v0.8.3</strong><canvas aria-hidden="true"></canvas></span><span class="hero-version-meta"><span>Nueva release</span><span>Ver novedades <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
             <p id="reloj-desarrollo" class="dev-clock" title="En desarrollo desde el 18 de junio de 2026"><span><strong data-reloj="dias">—</strong> días <strong data-reloj="horas">—</strong> h</span><small>en desarrollo</small></p>
           </div>
           <h1>Analiza y construye <span class="text-accent">tu ventaja.</span></h1>
@@ -129,7 +129,7 @@
         </div>
 
         <div class="hero-escena" id="portada-escena">
-          <img class="escena-reserva" src="./assets/images/portada/solapamiento.webp" srcset="./assets/images/portada/solapamiento-660.webp 660w, ./assets/images/portada/solapamiento.webp 1320w" sizes="(max-width: 980px) 100vw, 740px" width="1320" height="940" alt="Un toro y un oso de bronce, frente a frente sobre un suelo oscuro con velas de mercado al fondo. A sus pies, un tablero de bloques dibuja las funciones de la v0.8.3." fetchpriority="high">
+          <img class="escena-reserva" src="./assets/images/portada/solapamiento.webp" srcset="./assets/images/portada/solapamiento-660.webp 660w, ./assets/images/portada/solapamiento.webp 1320w" sizes="(max-width: 980px) 100vw, 740px" width="1320" height="860" alt="Un toro y un oso de bronce se plantan cara sobre un pedestal. En el frente del pedestal, un tablero en relieve dibuja las funciones de la v0.8.3." fetchpriority="high">
           <canvas class="escena-lienzo" aria-hidden="true"></canvas>
           <button class="escena-pausa" type="button" aria-label="Pausar la animación" title="Pausar la animación" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
         </div>
@@ -144,24 +144,19 @@
           </div>
           <div class="funciones-paneles">
             <div class="funcion is-activa" role="tabpanel" id="funcion-solapamiento" aria-labelledby="pestana-solapamiento">
-              <div class="funcion-dato"><strong class="funcion-cifra">89 %</strong><span>del tiempo, a la vez</span></div>
-              <div class="funcion-texto"><strong>¿Dos sistemas o la misma apuesta?</strong><p>La cartera de sistemas cruza los que has guardado y señala los que coinciden en mercado. En el ejemplo, los sistemas A y B son casi el mismo.</p><a class="text-link" href="#cartera-sistemas">Ver la cartera <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+              <div class="funcion-texto"><strong>¿Dos sistemas o la misma apuesta?</strong><p>La cartera de sistemas cruza los que has guardado y señala los que coinciden en mercado. En el ejemplo, A y B lo están a la vez el 89 % del tiempo: son casi el mismo.</p><a class="text-link" href="#cartera-sistemas">Ver la cartera <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
             </div>
             <div class="funcion" role="tabpanel" id="funcion-pesos" aria-labelledby="pestana-pesos">
-              <div class="funcion-dato"><strong class="funcion-cifra">14 %</strong><span>del riesgo, cada uno</span></div>
-              <div class="funcion-texto"><strong>Cuánto riesgo darle a cada sistema</strong><p>Pesos por igual volatilidad, igual aporte al riesgo o Kelly con correlaciones. En el ejemplo, los siete aportan lo mismo; la altura es su volatilidad.</p><a class="text-link" href="#cartera-sistemas">Ver los pesos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+              <div class="funcion-texto"><strong>Cuánto riesgo darle a cada sistema</strong><p>Pesos por igual volatilidad, igual aporte al riesgo o Kelly con correlaciones. En el ejemplo, cada uno aporta el 14 % del riesgo; la altura de la barra es su volatilidad.</p><a class="text-link" href="#cartera-sistemas">Ver los pesos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
             </div>
             <div class="funcion" role="tabpanel" id="funcion-prop-firms" aria-labelledby="pestana-prop-firms">
-              <div class="funcion-dato"><span class="funcion-clave es-verde">Llega al objetivo</span><span class="funcion-clave es-roja">Toca el límite</span><span class="funcion-clave es-azul">Sigue en curso</span></div>
-              <div class="funcion-texto"><strong>¿Pasarías la evaluación?</strong><p>Funding Ratio y probabilidad de pasarla con Montecarlo, con los presets de Lucid Trading, FundedNext y Tradeify.</p><a class="text-link" href="#novedad-prop-firms">Ver prop firms <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+              <div class="funcion-texto"><strong>¿Pasarías la evaluación?</strong><p>Funding Ratio y probabilidad de llegar al objetivo (verde) antes que al límite de pérdida (rojo), con Montecarlo y los presets de Lucid Trading, FundedNext y Tradeify.</p><a class="text-link" href="#novedad-prop-firms">Ver prop firms <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
             </div>
             <div class="funcion" role="tabpanel" id="funcion-exportacion" aria-labelledby="pestana-exportacion">
-              <div class="funcion-dato"><span class="funcion-clave es-azul">Motor</span><span class="funcion-clave es-verde es-doble">Plataforma</span></div>
               <div class="funcion-texto"><strong>El mismo sistema, vela a vela</strong><p>Más tipos de sistema a NinjaTrader 8, compilados y comprobados frente al motor. También se exporta a TradingView y MT5.</p><a class="text-link" href="#novedad-exportacion">Ver la exportación <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
             </div>
             <div class="funcion" role="tabpanel" id="funcion-analizador" aria-labelledby="pestana-analizador">
-              <div class="funcion-dato"><strong class="funcion-cifra">3</strong><span>vistas del catálogo</span></div>
-              <div class="funcion-texto"><strong>Tus estudios de patrones, en un catálogo</strong><p>«Análisis de patrones» reúne los estudios del activo, con hipótesis que ordenas por ID y estado.</p><a class="text-link" href="#analizador">Ver el Analizador <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+              <div class="funcion-texto"><strong>Tus estudios de patrones, en un catálogo</strong><p>«Análisis de patrones» reúne los estudios del activo en un catálogo con tres vistas, con hipótesis que ordenas por ID y estado.</p><a class="text-link" href="#analizador">Ver el Analizador <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
             </div>
           </div>
         </div>

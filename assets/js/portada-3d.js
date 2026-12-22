@@ -1,17 +1,19 @@
-// Escena 3D de la portada: toro y oso de bronce frente a frente y, a sus pies,
-// un tablero de bloques que dibuja cada función de la v0.8.3.
+// Escena 3D de la portada: toro y oso de bronce frente a frente sobre un pedestal
+// cuyo frente es un tablero en relieve que dibuja cada función de la versión.
 // Se carga en diferido desde portada.js; sin ella la portada muestra la imagen fija.
 import {
-  ACESFilmicToneMapping, AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, Color, DirectionalLight,
-  DoubleSide, DynamicDrawUsage, Group, HemisphereLight, InstancedBufferAttribute, InstancedMesh, MathUtils, Mesh, MeshBasicMaterial,
-  MeshStandardMaterial, Object3D, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Points,
-  PointsMaterial, PointLight, Scene, ShaderMaterial, ShadowMaterial, Vector2, Vector3, WebGLRenderer,
+  ACESFilmicToneMapping, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DirectionalLight, DoubleSide,
+  DynamicDrawUsage, ExtrudeGeometry, Group, HemisphereLight, InstancedBufferAttribute, InstancedMesh, MathUtils, Mesh,
+  MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, Object3D, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator,
+  PointLight, Scene, Shape, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from "./vendor/three/three.module.min.js";
 
-const CIAN = "#4fc3f7"; const VERDE = "#2ecc71"; const ROJO = "#e74c3c"; const AMBAR = "#f1c40f";
-const PIEZAS = 98;
+const CIAN = "#4fc3f7"; const VERDE = "#2ecc71"; const ROJO = "#e74c3c"; const ORO = "#ffc65c";
+const PIEZAS = 100;
 
-/* ---------- Tablero: una forma por función. Todo con datos de ejemplo simulados ---------- */
+/* ---------- Tablero: un relieve por función. Todo con datos de ejemplo simulados ---------- */
+// Medidas del frente inclinado: x a lo ancho, z hacia abajo, y sale del tablero.
+const ANCHO = 4.7; const ALTO = 1.16; const GRAFICO = { x: -0.83, ancho: 2.86, alto: 0.98 };
 
 // Solapamiento en el tiempo entre los siete sistemas de ejemplo (la misma
 // matriz simulada que muestra la captura de «Cartera de sistemas»), de A a G.
@@ -22,7 +24,7 @@ const SOLAPE = [
 ];
 // Volatilidad anual de cada sistema de ejemplo con los pesos aplicados (A a G).
 const VOLATILIDAD = [3.3, 3.4, 4.0, 4.6, 4.7, 4.6, 4.6];
-const SISTEMAS = ["#26a69a", AMBAR, "#ab7df6", "#ef6a5a", VERDE, "#ffa63d", CIAN];
+const SISTEMAS = ["A", "B", "C", "D", "E", "F", "G"];
 
 // Azar con semilla: la escena sale igual en cada visita.
 function azar(semilla) {
@@ -30,68 +32,77 @@ function azar(semilla) {
   return () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
 }
 const mezcla = (a, b, t) => new Color(a).lerp(new Color(b), t);
-const vacia = () => ({ p: [0, 0, 0], s: [0.001, 0.001, 0.001], c: new Color(CIAN), b: 0 });
+const vacia = () => ({ p: [GRAFICO.x, -0.02, 0], s: [0.001, 0.001, 0.001], c: new Color("#17395c"), b: 0 });
 
+// Cada forma: bloques en relieve y, además, lo que se rotula en la chapa.
 function formas() {
   const lista = [];
-  // `giro` inclina el tablero hacia quien mira, según lo que haya que leer.
-  const nueva = (giro, hacer) => { const f = Array.from({ length: PIEZAS }, vacia); hacer(f); f.giro = giro; lista.push(f); };
-  const pon = (f, i, x, alto, z, ancho, fondo, color, brillo, base = 0) => {
-    f[i] = { p: [x, base + alto / 2, z], s: [ancho, Math.max(alto, 0.006), fondo], c: new Color(color), b: brillo };
+  const nueva = (hacer) => { const f = Array.from({ length: PIEZAS }, vacia); f.rotulos = []; hacer(f); lista.push(f); };
+  const { ancho, alto } = GRAFICO;
+  // u y v van de 0 a 1 dentro del gráfico, con v hacia arriba.
+  const pon = (f, i, u, v, w, h, relieve, color, brillo) => {
+    f[i] = { p: [GRAFICO.x + (u - 0.5) * ancho, relieve / 2, (0.5 - v) * alto], s: [w * ancho, relieve, h * alto], c: new Color(color).multiplyScalar(0.62), b: brillo * 1.25 };
   };
 
-  // 1. Matriz de solapamiento
-  nueva(0.72, (f) => {
+  // 1. Matriz de solapamiento: la pareja que se repite, en oro
+  nueva((f) => {
     for (let i = 0; i < 49; i += 1) {
-      const [a, b] = [i % 7, Math.floor(i / 7)]; const v = SOLAPE[b][a] / 100;
-      const pareja = v > 0.8 && v < 1;
-      const color = pareja ? AMBAR : mezcla("#123a63", CIAN, v < 1 ? (v - 0.35) * 2.2 : 1);
-      pon(f, i, (a - 3) * 0.40, 0.03 + v ** 2 * 0.20, (b - 3) * 0.185, 0.36, 0.158, color, pareja ? 0.9 : v < 1 ? 0.16 : 0.42);
+      const [a, b] = [i % 7, Math.floor(i / 7)]; const v = SOLAPE[b][a] / 100; const pareja = v > 0.8 && v < 1;
+      const color = pareja ? ORO : v === 1 ? CIAN : mezcla("#12304f", "#2d7fb4", (v - 0.37) * 9);
+      pon(f, i, 0.12 + a * 0.127, 1 - (b + 0.5) / 7, 0.116, 0.124, pareja ? 0.15 : v === 1 ? 0.085 : 0.035, color, pareja ? 0.75 : v === 1 ? 0.30 : 0.10);
     }
+    SISTEMAS.forEach((n, i) => f.rotulos.push([n, 0.022, 1 - (i + 0.5) / 7, "center"]));
+    f.cifra = ["89 %", "A y B, a la vez"];
   });
-  // 2. Pesos: una columna por sistema
-  nueva(0.1, (f) => {
+  // 2. Pesos: la barra es la volatilidad que le queda a cada sistema
+  nueva((f) => {
     VOLATILIDAD.forEach((v, i) => {
-      for (let n = 0; n < 7; n += 1) pon(f, i * 7 + n, (i - 3) * 0.42, (v / 7) * 0.150, 0, 0.29, 0.42, SISTEMAS[i], 0.42, n * (v / 7) * 0.166);
+      const u = 0.09 + i * 0.137; const h = v / 5.4;
+      for (let n = 0; n < 7; n += 1) pon(f, i * 7 + n, u, 0.13 + ((n + 0.5) / 7) * h, 0.088, h / 7 - 0.012, 0.09, mezcla("#1d5f92", i < 2 ? ORO : CIAN, 0.25 + n * 0.125), 0.10 + n * 0.055);
+      f.rotulos.push([SISTEMAS[i], u, 0.045, "center"]);
     });
+    f.cifra = ["14 %", "del riesgo, cada uno"];
   });
   // 3. Prop firms: recorridos simulados entre el objetivo y el límite de pérdida
-  nueva(0.05, (f) => {
-    const r = azar(4211);
-    for (let c = 0; c < 6; c += 1) {
-      let y = 0.38; let fin = false; const deriva = [0.030, -0.024, 0.045, 0.012, -0.034, 0.036][c]; const tramo = [];
-      for (let n = 0; n < 16; n += 1) {
-        if (!fin) y += (r() - 0.5) * 0.13 + deriva;
-        if (y > 0.80) { y = 0.80; fin = true; } if (y < 0.05) { y = 0.05; fin = true; }
-        tramo.push(y);
+  nueva((f) => {
+    const r = azar(4211); let k = 0;
+    for (const deriva of [0.048, -0.036, 0.030, -0.052, 0.062]) {
+      let y = 0.46; let fin = false;
+      const tramo = [];
+      for (let n = 0; n < 18; n += 1) {
+        tramo.push(y); if (fin) continue;
+        y += (r() - 0.5) * 0.15 + deriva; if (y >= 0.88) { y = 0.88; fin = true; } if (y <= 0.10) { y = 0.10; fin = true; }
       }
-      const color = y >= 0.80 ? VERDE : y <= 0.05 ? ROJO : CIAN;
-      tramo.forEach((h, n) => pon(f, c * 16 + n, (n - 7.5) * 0.185, 0.035, (c - 2.5) * 0.07, 0.17, 0.06, color, 0.5, h));
+      const ultimo = tramo.findIndex((v) => v === 0.88 || v === 0.10); const largo = ultimo < 0 ? 18 : ultimo + 1;
+      const color = tramo.at(-1) >= 0.88 ? VERDE : tramo.at(-1) <= 0.10 ? ROJO : CIAN;
+      for (let n = 0; n < 18; n += 1, k += 1) if (n < largo) pon(f, k, 0.05 + n * 0.053, tramo[n], 0.048, 0.050, 0.05 + n * 0.003, color, 0.42);
     }
-    pon(f, 96, 0, 0.014, 0.2, 3.1, 0.014, VERDE, 1.4, 0.85);
-    pon(f, 97, 0, 0.014, 0.2, 3.1, 0.014, ROJO, 1.4, 0.02);
+    pon(f, 90, 0.5, 0.955, 1, 0.012, 0.03, VERDE, 1.1); pon(f, 91, 0.5, 0.025, 1, 0.012, 0.03, ROJO, 1.1);
+    f.cifra = ["Objetivo", "o límite: ¿qué llega antes?"];
   });
-  // 4. Exportación: el motor (detrás) y la plataforma (delante), vela a vela
-  nueva(0.06, (f) => {
-    const r = azar(977); let y = 0.18;
-    for (let n = 0; n < 16; n += 1) {
-      const d = (r() - 0.40) * 0.26; const [lo, hi] = [Math.min(y, y + d), Math.max(y, y + d)];
-      const m1 = r() * 0.07; const m2 = r() * 0.07;
+  // 4. Exportación: arriba el motor, abajo la plataforma; las mismas velas
+  nueva((f) => {
+    const r = azar(977); let y = 0.12;
+    for (let n = 0; n < 15; n += 1) {
+      const d = (r() - 0.41) * 0.25; const [lo, hi] = [Math.min(y, y + d), Math.max(y, y + d)]; const m1 = r() * 0.045; const m2 = r() * 0.045; const u = 0.05 + n * 0.064;
       for (const fila of [0, 1]) {
-        const color = fila ? (d >= 0 ? VERDE : ROJO) : (d >= 0 ? CIAN : "#2b6f9c"); const z = fila ? 0.48 : -0.46;
-        pon(f, n * 4 + fila * 2, (n - 7.5) * 0.19, hi - lo + 0.012, z, 0.125, 0.13, color, 0.45, lo);
-        pon(f, n * 4 + fila * 2 + 1, (n - 7.5) * 0.19, hi - lo + m1 + m2, z, 0.02, 0.02, color, 0.45, lo - m1);
+        const base = fila ? 0.02 : 0.53; const color = fila ? (d >= 0 ? VERDE : ROJO) : (d >= 0 ? CIAN : "#2a76a8");
+        pon(f, n * 4 + fila * 2, u, base + (lo + hi) / 2, 0.042, hi - lo + 0.016, 0.085, color, 0.34);
+        pon(f, n * 4 + fila * 2 + 1, u, base + (lo - m1 + hi + m2) / 2, 0.006, hi - lo + m1 + m2, 0.035, color, 0.34);
       }
-      y = Math.max(0.08, Math.min(0.72, y + d));
+      y = MathUtils.clamp(y + d, 0.05, 0.38);
     }
+    f.filas = [["Motor", 0.75], ["NinjaTrader 8", 0.25]];
   });
   // 5. Analizador: relieve de un estudio de patrones
-  nueva(0.52, (f) => {
+  nueva((f) => {
     for (let i = 0; i < 98; i += 1) {
       const [a, b] = [i % 14, Math.floor(i / 14)]; const [x, z] = [(a - 6.5) / 6.5, (b - 3) / 3];
-      const v = Math.exp(-((x + 0.35) ** 2 * 5 + (z - 0.1) ** 2 * 2.2)) + 0.62 * Math.exp(-((x - 0.55) ** 2 * 9 + (z + 0.3) ** 2 * 3)) + 0.05;
-      pon(f, i, x * 1.3, 0.03 + v * 0.55, z * 0.58, 0.165, 0.155, v > 0.55 ? mezcla(CIAN, "#e6f7ff", (v - 0.55) * 1.2) : mezcla("#1b2f6b", CIAN, v * 1.6), 0.15 + v * 0.4);
+      const v = Math.min(1, Math.exp(-((x + 0.35) ** 2 * 5 + (z - 0.1) ** 2 * 2.2)) + 0.62 * Math.exp(-((x - 0.55) ** 2 * 9 + (z + 0.3) ** 2 * 3)) + 0.04);
+      const color = v > 0.72 ? mezcla(CIAN, ORO, (v - 0.72) * 3.6) : mezcla("#112b49", CIAN, v * 1.35);
+      pon(f, i, 0.035 + a * 0.0715, 1 - (b + 0.5) / 7, 0.063, 0.124, 0.025 + v * 0.20, color, 0.08 + v * 0.45);
     }
+    f.cifra = ["3 vistas", "en el catálogo"];
   });
   return lista;
 }
@@ -136,23 +147,20 @@ const DEFORMA = `
   q += uExtra * pesoExtra * sin(uT * uRitmo + pesoExtra * 1.6);
   transformed = q;`;
 
-function vestir(material, uniformes, espejo) {
+function vestir(material, uniformes) {
   material.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniformes);
     s.vertexShader = s.vertexShader
       .replace("#include <common>", `#include <common>
-        attribute vec4 dato; varying float vOjo; varying float vY;
+        attribute vec4 dato; varying float vOjo;
         uniform float uT, uFase, uRitmo; uniform vec2 uGiro; uniform vec3 uPecho, uCuello, uExtra;`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>
         ${DEFORMA}
-        float m = dato.x * 255.0 / 64.0; vOjo = 1.0 - min(abs(m - 2.0), 1.0);
-        vY = (modelMatrix * vec4(transformed, 1.0)).y;`);
+        float m = dato.x * 255.0 / 64.0; vOjo = 1.0 - min(abs(m - 2.0), 1.0);`);
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vOjo; varying float vY; uniform vec3 uOjo;")
-      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += uOjo * smoothstep(0.70, 0.98, vOjo);")
-      .replace("#include <opaque_fragment>", espejo ? "diffuseColor.a = 0.34 * smoothstep(-1.05, 0.0, vY);\n#include <opaque_fragment>" : "#include <opaque_fragment>");
+      .replace("#include <common>", "#include <common>\nvarying float vOjo; uniform vec3 uOjo;")
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += uOjo * smoothstep(0.70, 0.98, vOjo);");
   };
-  material.customProgramCacheKey = () => (espejo ? "espejo" : "animal");
   return material;
 }
 
@@ -169,78 +177,63 @@ function animal(modelo, { bronce, ojo, pecho, cuello, extra, ritmo, fase }) {
     m.scale.setScalar(modelo.escala); m.position.set(...modelo.centro);
     return m;
   };
-  const cuerpo = malla(vestir(new MeshStandardMaterial({ vertexColors: true, flatShading: true, ...bronce }), uniformes, false));
+  const cuerpo = malla(vestir(new MeshStandardMaterial({ vertexColors: true, flatShading: true, ...bronce }), uniformes));
   cuerpo.castShadow = true; cuerpo.receiveShadow = true;
-  const reflejo = new Group(); reflejo.scale.y = -1;
-  // Primero solo profundidad: así el reflejo translúcido no deja ver su interior.
-  const hondo = malla(vestir(new MeshStandardMaterial({ vertexColors: true, flatShading: true, colorWrite: false }), uniformes, false));
-  hondo.renderOrder = -3;
-  const copia = malla(vestir(new MeshStandardMaterial({ vertexColors: true, flatShading: true, transparent: true, ...bronce }), uniformes, true));
-  copia.renderOrder = -2;
-  reflejo.add(hondo, copia); grupo.add(cuerpo, reflejo);
+  grupo.add(cuerpo);
   return { grupo, uniformes };
 }
 
 /* ---------- Decorado ---------- */
 
-function entorno(renderer) {
+export function entorno(renderer) {
   const e = new Scene(); e.background = new Color("#070d18");
   const panel = (p, w, h, color, fuerza) => {
     const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(color).multiplyScalar(fuerza), side: DoubleSide }));
     m.position.set(...p); m.lookAt(0, 0.5, 0); e.add(m);
   };
   panel([1, 6, 3], 7, 2.6, "#fff1dc", 7); // cenital cálido
-  panel([-7, 2.5, 1], 1.6, 6, "#a6ecd2", 3.6); // lateral del toro
-  panel([7, 2.5, 1], 1.6, 6, "#ffab98", 3.4); // lateral del oso
+  panel([-7, 2.5, 1], 1.6, 6, "#cfeaff", 3.8); // lateral frío
+  panel([7, 2.5, 1], 1.6, 6, "#ffdcb8", 3.8); // lateral cálido
   panel([0, 1.5, 8], 9, 0.7, "#8ecbff", 2.2); // franja frontal fría
   panel([0, 2, -8], 12, 2, CIAN, 3);
   const g = new PMREMGenerator(renderer); const t = g.fromScene(e, 0.025).texture; g.dispose();
   return t;
 }
 
-function suelo() {
-  const m = new Mesh(new PlaneGeometry(13, 9), new ShaderMaterial({
-    transparent: true, depthWrite: false,
-    vertexShader: "varying vec2 v; void main(){ v = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-    fragmentShader: `varying vec2 v;
-      float raya(float x){ float w = fwidth(x) * 1.1; return 1.0 - smoothstep(0.0, w, abs(fract(x - 0.5) - 0.5)); }
-      void main(){
-        float r = length(v / vec2(4.6, 3.0)); float f = 1.0 - smoothstep(0.25, 1.0, r);
-        float g = max(raya(v.x * 2.0), raya(v.y * 2.0));
-        vec3 tono = mix(vec3(0.18, 0.80, 0.52), vec3(0.95, 0.36, 0.28), smoothstep(-2.4, 2.4, v.x));
-        tono = mix(tono, vec3(0.31, 0.76, 0.97), 0.62);
-        gl_FragColor = vec4(tono, g * f * 0.26);
-      }`,
-  }));
-  m.rotation.x = -Math.PI / 2; m.position.y = 0.002; m.renderOrder = -1;
+// Pedestal de una pieza: arriba, las figuras; delante, la cara inclinada del tablero.
+const CARA = { z0: 1.02, z1: 1.80, y1: -0.98 };
+function pedestal() {
+  const perfil = new Shape([[-1.75, 0], [CARA.z0, 0], [CARA.z1, CARA.y1], [CARA.z1, -1.16], [-1.75, -1.16]].map(([z, y]) => new Vector2(z, y)));
+  const g = new ExtrudeGeometry(perfil, { depth: 5.36, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.035, bevelSegments: 2 });
+  g.translate(0, 0, -2.68); g.rotateY(-Math.PI / 2);
+  const m = new Mesh(g, new MeshStandardMaterial({ color: "#0a1528", metalness: 0, roughness: 0.92, envMapIntensity: 0.22, flatShading: true }));
+  m.receiveShadow = true;
   return m;
 }
 
-// Mercado al fondo: velas que suben tras el toro y caen tras el oso.
-function velasDeFondo() {
-  const n = 34; const m = new InstancedMesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial({ transparent: true, opacity: 0.36, depthWrite: false }), n * 2);
-  const o = new Object3D(); const r = azar(20261); let y = 0.5;
-  for (let i = 0; i < n; i += 1) {
-    const sube = i < n / 2; const d = (sube ? 0.15 : -0.15) + (r() - 0.5) * 0.40; const alto = Math.abs(d) + 0.03;
-    const c = new Color(d >= 0 ? VERDE : ROJO).multiplyScalar(0.75);
-    const x = (i - (n - 1) / 2) * 0.27; const medio = y + d / 2; const mecha = 0.06 + r() * 0.22;
-    o.position.set(x, medio, -2.3); o.scale.set(0.15, alto, 0.06); o.updateMatrix(); m.setMatrixAt(i * 2, o.matrix); m.setColorAt(i * 2, c);
-    o.scale.set(0.02, alto + mecha, 0.02); o.updateMatrix(); m.setMatrixAt(i * 2 + 1, o.matrix); m.setColorAt(i * 2 + 1, c);
-    y = Math.max(0.25, y + d);
-  }
-  m.renderOrder = -4; m.frustumCulled = false;
-  return m;
-}
-
-function polvo() {
-  const n = 110; const r = azar(77); const p = new Float32Array(n * 3); const c = new Float32Array(n * 3);
-  for (let i = 0; i < n; i += 1) {
-    const x = (r() - 0.5) * 7.5;
-    p.set([x, r() * 3, (r() - 0.5) * 3.6], i * 3);
-    mezcla(mezcla(VERDE, CIAN, 0.4), mezcla(ROJO, "#ffb37a", 0.5), MathUtils.smoothstep(x, -1.5, 1.5)).toArray(c, i * 3);
-  }
-  const g = new BufferGeometry(); g.setAttribute("position", new BufferAttribute(p, 3)); g.setAttribute("color", new BufferAttribute(c, 3));
-  return new Points(g, new PointsMaterial({ size: 0.022, vertexColors: true, transparent: true, opacity: 0.75, blending: AdditiveBlending, depthWrite: false }));
+// Chapa grabada: título de ejes, cifras y retícula, dibujados en un lienzo 2D.
+function chapa() {
+  const c = document.createElement("canvas"); c.width = 1880; c.height = 464; const x = c.getContext("2d");
+  const textura = new CanvasTexture(c); textura.colorSpace = SRGBColorSpace; textura.anisotropy = 8;
+  const px = (u) => ((GRAFICO.x + (u - 0.5) * GRAFICO.ancho) / ANCHO + 0.5) * c.width;
+  const py = (v) => ((0.5 - v) * GRAFICO.alto / ALTO + 0.5) * c.height;
+  const letra = (t, peso) => `${peso} ${t}px "Segoe UI", system-ui, sans-serif`;
+  const grabar = (f) => {
+    x.clearRect(0, 0, c.width, c.height);
+    x.strokeStyle = "#4fc3f71f"; x.lineWidth = 2; x.beginPath();
+    for (let v = 0; v <= 1.001; v += 0.25) { x.moveTo(px(0), py(v)); x.lineTo(px(1), py(v)); } x.stroke();
+    x.textBaseline = "middle";
+    for (const [t, u, v, a] of f.rotulos) { x.font = letra(38, 600); x.textAlign = a; x.fillStyle = "#9fc4e6"; x.fillText(t, px(u), py(v)); }
+    x.textAlign = "left"; const iz = px(1) + 74; const tope = c.width - iz - 34;
+    const cabe = (t, tam, peso) => { let n = tam; do { x.font = letra(n, peso); n -= 2; } while (x.measureText(t).width > tope && n > 20); };
+    if (f.cifra) {
+      cabe(f.cifra[0], 158, 700); x.fillStyle = "#ffd58a"; x.fillText(f.cifra[0], iz - 4, c.height * 0.42);
+      cabe(f.cifra[1], 46, 500); x.fillStyle = "#c4dcf2"; x.fillText(f.cifra[1], iz, c.height * 0.72);
+    }
+    for (const [i, [t, v]] of (f.filas || []).entries()) { cabe(t, 74, 650); x.fillStyle = i ? "#8fe6b2" : "#8fdcff"; x.fillText(t, iz, py(v)); }
+    textura.needsUpdate = true;
+  };
+  return { textura, grabar };
 }
 
 /* ---------- Escena ---------- */
@@ -263,31 +256,35 @@ export async function crearEscena(lienzo, { alFallar = () => {}, movil = false }
     ]);
   } catch (error) { renderer.dispose(); throw error; }
 
-  const escena = new Scene(); const camara = new PerspectiveCamera(24, 1, 0.5, 40);
-  escena.environment = entorno(renderer); escena.environmentIntensity = 0.85;
+  const escena = new Scene(); const camara = new PerspectiveCamera(22, 1, 0.5, 40);
+  escena.environment = entorno(renderer); escena.environmentIntensity = 0.95;
 
-  const toro = animal(modelos[0], { bronce: { metalness: 0.86, roughness: 0.36 }, ojo: "#12e07c", pecho: [0.1, 1.05, 0], cuello: [0.85, 1.28, 0], extra: [0, 0, 0.05], ritmo: 1.9, fase: 0 });
-  const oso = animal(modelos[1], { bronce: { metalness: 0.84, roughness: 0.40 }, ojo: "#ff3a1c", pecho: [0.05, 1.35, 0], cuello: [0.15, 1.85, 0], extra: [0.004, 0.022, 0.006], ritmo: 1.1, fase: 1.7 });
-  toro.grupo.position.set(-1.40, 0, -0.55); toro.grupo.rotation.y = -0.34; toro.grupo.scale.setScalar(1.06);
-  oso.grupo.position.set(1.46, 0, -0.62); oso.grupo.rotation.y = Math.PI + 0.52; oso.grupo.scale.setScalar(0.98);
-  escena.add(toro.grupo, oso.grupo);
+  const toro = animal(modelos[0], { bronce: { metalness: 0.88, roughness: 0.34 }, ojo: "#12e07c", pecho: [0.1, 1.05, 0], cuello: [0.85, 1.28, 0], extra: [0, 0, 0.05], ritmo: 1.9, fase: 0 });
+  const oso = animal(modelos[1], { bronce: { metalness: 0.86, roughness: 0.38 }, ojo: "#ff3a1c", pecho: [0.2, 1.05, 0], cuello: [0.80, 1.34, 0], extra: [0.010, 0.030, 0], ritmo: 1.1, fase: 1.7 });
+  // Cara a cara y girados hacia quien mira, para que se lean las dos cabezas.
+  toro.grupo.position.set(-1.50, 0, -0.44); toro.grupo.rotation.y = -0.60; toro.grupo.scale.setScalar(1.02);
+  oso.grupo.position.set(1.66, 0, -0.52); oso.grupo.rotation.y = Math.PI + 0.74; oso.grupo.scale.setScalar(1.13);
+  escena.add(toro.grupo, oso.grupo, pedestal());
 
-  const sol = new DirectionalLight("#ffe9cc", 2.6); sol.position.set(1.2, 6, 4.2); sol.castShadow = true;
-  Object.assign(sol.shadow.camera, { left: -3.8, right: 3.8, top: 3.4, bottom: -2.6, near: 1, far: 13 });
-  sol.shadow.mapSize.setScalar(movil ? 1024 : 2048); sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.02; sol.shadow.radius = 4;
-  const contraToro = new PointLight("#2ef0a0", 34, 9, 2); contraToro.position.set(-2.9, 2.5, -2.2);
-  const contraOso = new PointLight("#ff4a33", 34, 9, 2); contraOso.position.set(3.0, 2.7, -2.1);
-  const tablero3d = new PointLight(CIAN, 5, 4, 2); tablero3d.position.set(0, 1.3, 2.6);
-  escena.add(sol, contraToro, contraOso, tablero3d, new HemisphereLight("#7fb4e8", "#0a1020", 0.5));
-
-  const sombra = new Mesh(new PlaneGeometry(14, 9), new ShadowMaterial({ opacity: 0.42, depthWrite: false }));
-  sombra.rotation.x = -Math.PI / 2; sombra.receiveShadow = true; sombra.renderOrder = -1;
-  const motas = polvo(); escena.add(sombra, suelo(), velasDeFondo(), motas);
+  const sol = new DirectionalLight("#fff0d8", 2.9); sol.position.set(0.6, 6, 4.4); sol.castShadow = true;
+  Object.assign(sol.shadow.camera, { left: -3.6, right: 3.6, top: 3.2, bottom: -2.8, near: 1, far: 13 });
+  sol.shadow.mapSize.setScalar(movil ? 1024 : 2048); sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.02; sol.shadow.radius = 5;
+  const contraToro = new PointLight("#bfe6ff", 20, 9, 2); contraToro.position.set(-2.7, 2.7, -2.2);
+  const contraOso = new PointLight("#ffc9a0", 20, 9, 2); contraOso.position.set(2.8, 2.7, -2.2);
+  escena.add(sol, contraToro, contraOso, new HemisphereLight("#a9c9ec", "#0a1020", 0.55));
 
   // Tablero de funciones
   const FORMAS = formas(); const geo = new BoxGeometry(1, 1, 1);
+  const cara = new Group(); cara.position.set(0, CARA.y1 / 2, (CARA.z0 + CARA.z1) / 2);
+  cara.rotation.x = Math.atan2(-CARA.y1, CARA.z1 - CARA.z0); cara.translateY(0.042); escena.add(cara);
+  const cristal = new Mesh(new BoxGeometry(ANCHO + 0.10, 0.02, ALTO + 0.02), new MeshLambertMaterial({ color: "#0b1a30" }));
+  const marco = new Mesh(new BoxGeometry(ANCHO + 0.14, 0.012, ALTO + 0.06), new MeshStandardMaterial({ color: "#c08a48", metalness: 0.9, roughness: 0.32 }));
+  const { textura, grabar } = chapa(); grabar(FORMAS[0]);
+  const matRotulo = new MeshBasicMaterial({ map: textura, transparent: true, depthWrite: false, toneMapped: false });
+  const rotulo = new Mesh(new PlaneGeometry(ANCHO, ALTO), matRotulo); rotulo.rotation.x = -Math.PI / 2; rotulo.position.y = 0.013;
+  marco.position.y = -0.006; cara.add(marco, cristal, rotulo);
   const brillo = new InstancedBufferAttribute(new Float32Array(PIEZAS), 1); geo.setAttribute("brillo", brillo);
-  const matTablero = new MeshStandardMaterial({ metalness: 0.35, roughness: 0.32 });
+  const matTablero = new MeshStandardMaterial({ metalness: 0, roughness: 0.85, envMapIntensity: 0.06 });
   matTablero.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float brillo; varying float vB; varying float vAlto;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvB = brillo; vAlto = position.y + 0.5;");
@@ -296,20 +293,21 @@ export async function crearEscena(lienzo, { alFallar = () => {}, movil = false }
   };
   const tablero = new InstancedMesh(geo, matTablero, PIEZAS);
   tablero.instanceMatrix.setUsage(DynamicDrawUsage); tablero.frustumCulled = false; tablero.receiveShadow = true;
-  tablero.scale.setScalar(0.86); tablero.position.set(0, 0, 1.78); escena.add(tablero);
+  tablero.position.y = 0.01; cara.add(tablero);
 
   const aux = new Object3D(); const tinte = new Color();
   const actual = FORMAS[0].map((q) => ({ p: [...q.p], s: [q.s[0], 0.006, q.s[2]], c: q.c.clone(), b: 0 }));
   const copiar = () => actual.map((q) => ({ p: [...q.p], s: [...q.s], c: q.c.clone(), b: q.b }));
-  let origen = copiar(); let destino = FORMAS[0]; let inicio = 0; let modo = 0; let morfando = true; let giro = FORMAS[0].giro; let giroOrigen = giro;
-  const inclinar = (g) => { giro = g; tablero.rotation.x = g; tablero.position.y = 0.01 + Math.sin(g) * 0.54; };
-  inclinar(giro);
+  let origen = copiar(); let destino = FORMAS[0]; let inicio = 0; let modo = 0; let morfando = true; let grabado = 0;
   const pintar = (i, q) => {
     aux.position.set(...q.p); aux.scale.set(...q.s); aux.updateMatrix(); tablero.setMatrixAt(i, aux.matrix);
     tablero.setColorAt(i, q.c); brillo.array[i] = q.b;
   };
   const morfar = (t) => {
-    let fin = true; const ke = MathUtils.smoothstep(t - inicio, 0, 0.9); inclinar(giroOrigen + (destino.giro - giroOrigen) * ke);
+    let fin = true; const ke = (t - inicio) / 0.9; matRotulo.opacity = MathUtils.clamp(Math.abs(ke - 0.45) * 2.6 - 0.15, 0, 1);
+    // El rótulo se apaga, cambia a oscuras y vuelve a encenderse.
+    if (ke >= 0.45 && grabado !== modo) { grabado = modo; grabar(destino); }
+    if (ke < 1) fin = false; else matRotulo.opacity = 1;
     for (let i = 0; i < PIEZAS; i += 1) {
       const k = MathUtils.clamp((t - inicio - (i % 14) * 0.022) / 0.85, 0, 1); if (k < 1) fin = false;
       const e = 1 - (1 - k) ** 3; const [a, b] = [origen[i], destino[i]]; const q = actual[i];
@@ -320,11 +318,11 @@ export async function crearEscena(lienzo, { alFallar = () => {}, movil = false }
     morfando = !fin;
   };
 
-  // Encuadre: caben los dos animales de cuernos a garras en cualquier proporción.
+  // Encuadre: caben el pedestal y las dos figuras en cualquier proporción.
   let densidad = Math.min(window.devicePixelRatio || 1, movil ? 1.5 : 1.75); let distancia = 12;
   const encuadrar = (ancho, alto) => {
     camara.aspect = ancho / alto; const v = Math.tan(MathUtils.degToRad(camara.fov / 2));
-    distancia = Math.max(2.98 / (v * camara.aspect), 1.72 / v); camara.updateProjectionMatrix();
+    distancia = 1.35 + Math.max(2.92 / (v * camara.aspect), 1.78 / v); camara.updateProjectionMatrix();
   };
   const medir = () => {
     const { clientWidth: w, clientHeight: h } = lienzo; if (!w || !h) return;
@@ -334,14 +332,13 @@ export async function crearEscena(lienzo, { alFallar = () => {}, movil = false }
   const raton = new Vector2(); const suave = new Vector2(); let t = 0;
   const dibujar = () => {
     const x = suave.x; const y = suave.y;
-    camara.position.set(Math.sin(x * 0.16) * distancia, 1.18 + distancia * (0.13 - y * 0.035), Math.cos(x * 0.16) * distancia);
-    camara.lookAt(0, 0.80, 0);
+    camara.position.set(Math.sin(x * 0.13) * distancia, 0.42 + distancia * (0.17 - y * 0.03), Math.cos(x * 0.13) * distancia);
+    camara.lookAt(0, 0.42, 0);
     for (const [a, lado] of [[toro, 1], [oso, -1]]) {
       a.uniformes.uT.value = t;
       // El toro gira hacia el ratón y el oso también; cada uno desde su lado.
       a.uniformes.uGiro.value.set(lado * (-0.10 + x * 0.16 * lado) + (lado > 0 ? -0.04 : 0.02), -y * 0.10 * -1);
     }
-    motas.position.y = Math.sin(t * 0.25) * 0.10; motas.rotation.y = Math.sin(t * 0.08) * 0.10;
     renderer.render(escena, camara);
   };
 
@@ -365,7 +362,7 @@ export async function crearEscena(lienzo, { alFallar = () => {}, movil = false }
   const api = {
     modo(i) {
       if (i === modo) return; modo = i; destino = FORMAS[i]; inicio = t; morfando = true;
-      origen = copiar(); giroOrigen = giro;
+      origen = copiar();
       if (!activa) { inicio = t - 5; morfar(t); dibujar(); }
     },
     activar(si) {
