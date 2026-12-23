@@ -1,6 +1,13 @@
 {
   "articulos": [
     {
+      "slug": "cartera-viva-sistema-nuevo",
+      "fecha": "2026-12-23",
+      "titulo": "Cartera viva, sistema nuevo: cómo integrarlo sin alterar el riesgo del conjunto",
+      "resumen": "Alta y baja de sistemas: qué mirar antes de cambiar una cartera que ya está operando. Correlación, riesgo, margen, límites y un protocolo para hacerlo sin improvisar.",
+      "url": "https://quantpowerbuilder.com/articulos/cartera-viva-sistema-nuevo/"
+    },
+    {
       "slug": "ratio-de-eficiencia-kaufman-er",
       "fecha": "2026-12-20",
       "titulo": "El Ratio de Eficiencia de Kaufman (ER): qué mide y cómo usarlo como filtro de tus sistemas",

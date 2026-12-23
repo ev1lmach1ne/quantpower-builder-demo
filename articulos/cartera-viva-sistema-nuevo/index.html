@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111828">
+  <meta name="description" content="Qué cambia al añadir o quitar un sistema de una cartera que ya opera: correlación, riesgo, margen, límites y un protocolo para hacerlo sin improvisar.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Cartera viva, sistema nuevo: cómo integrarlo sin alterar el riesgo del conjunto — QuantPower Builder">
+  <meta property="og:description" content="Qué cambia al añadir o quitar un sistema de una cartera que ya opera: correlación, riesgo, margen, límites y un protocolo para hacerlo sin improvisar.">
+  <meta property="og:url" content="https://quantpowerbuilder.com/articulos/cartera-viva-sistema-nuevo/">
+  <meta property="og:image" content="https://quantpowerbuilder.com/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://quantpowerbuilder.com/articulos/cartera-viva-sistema-nuevo/">
+  <link rel="icon" href="../../assets/images/favicon-circular.png" sizes="256x256" type="image/png">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/articles.css">
+  <script type="module" src="../../assets/js/articles.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cartera viva, sistema nuevo: cómo integrarlo sin alterar el riesgo del conjunto",
+  "description": "Qué cambia al añadir o quitar un sistema de una cartera que ya opera: correlación, riesgo, margen, límites y un protocolo para hacerlo sin improvisar.",
+  "datePublished": "2026-12-23",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Organization",
+    "name": "QuantPower Systems"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QuantPower Systems"
+  },
+  "mainEntityOfPage": "https://quantpowerbuilder.com/articulos/cartera-viva-sistema-nuevo/"
+}
+  </script>
+  <title>Cartera viva, sistema nuevo: cómo integrarlo sin alterar el riesgo del conjunto — QuantPower Builder</title>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="QuantPower Builder, inicio">
+        <img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="54" height="54" alt="Logo de QuantPower Systems">
+        <span><strong>QuantPower<span class="brand-light"> Builder</span></strong><small>by QuantPower Systems</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir navegación"><span></span><span></span><span></span></button>
+      <nav id="navegacion" class="main-nav" aria-label="Navegación principal">
+        <a href="../../#plataforma">Plataforma</a>
+        <a href="../../#analizador">Analizador</a>
+        <a href="../../#constructor">Constructor</a>
+        <a href="../../#backtesting">Backtesting</a>
+        <a href="../../#proyecto">Proyecto</a>
+        <a href="../" aria-current="page">Artículos</a>
+        <a class="button button-small button-outline nav-demo" href="../../#demo">Probar la demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="articles-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../../">Inicio</a><span aria-hidden="true">/</span><a href="../">Artículos</a></nav>
+      <article class="article" id="inicio">
+        <span class="eyebrow">Guía práctica · Carteras</span>
+        <h1 class="article-title">Cartera viva, sistema nuevo: cómo integrarlo sin alterar el riesgo del conjunto</h1>
+        <p class="article-subtitle">Alta y baja de sistemas: qué mirar antes de cambiar una cartera que ya está operando</p>
+        <p class="article-meta">Publicado el <time datetime="2026-12-23">23 de diciembre de 2026</time> <span class="reading-time">· 7 min de lectura</span></p>
+        <div class="article-body">
+          <p class="lead">Una cartera que ya está operando no es una hoja en blanco. Tiene posiciones abiertas, capital comprometido, márgenes ocupados y un riesgo que el mercado está usando en este momento. Añadir un sistema no es sumar una curva a una lista; quitar uno no es borrar una fila. Las dos decisiones cambian el riesgo del conjunto. Esta guía es corta a propósito: qué se mueve, qué mirar antes y cómo hacer el cambio sin improvisar.</p>
+          <aside class="callout"><strong>En pocas palabras.</strong> Un sistema nuevo entra en una cartera que ya tiene riesgo, no en un hueco libre. Antes de activarlo, mira su correlación, cuánto riesgo añade de verdad, de dónde sale su capital y qué pasa con la caída del conjunto. Para quitarlo, distingue pausar, cerrar y retirar: no dejan la cartera en el mismo sitio.</aside>
+
+          <h2 id="viva">1. La cartera viva no es la del backtest</h2>
+          <p>En el backtest todos los sistemas empiezan a la vez, con el mismo capital y sin posiciones abiertas. En una cartera viva, cada sistema ya tiene su historia: una posición con su stop y su objetivo, capital bloqueado en margen, una racha reciente y una correlación que puede haberse movido. El estado inicial de cualquier cambio es el estado final de todas las decisiones anteriores.</p>
+          <p>Por eso, antes de tocar nada, hay que responder a una pregunta incómoda: <strong>¿el sistema nuevo va a compartir el riesgo que ya está en el mercado o va a añadir más?</strong> No es lo mismo activarlo en una cuenta vacía que meterlo en una cartera con tres posiciones abiertas.</p>
+
+          <h2 id="alta">2. Alta: lo que cambia al añadir un sistema</h2>
+          <p>Un sistema nuevo tiene cuatro efectos, y solo uno se ve en su propia curva:</p>
+          <ul>
+            <li><strong>Riesgo simultáneo.</strong> Si los sistemas que ya operan arriesgan un 1 % cada uno y el nuevo entra con otro 1 % sin recortar a los demás, el riesgo simultáneo sube. Si se correlaciona con los existentes, el aumento no es de un 1 % cualquiera: es riesgo de la misma apuesta. Y si el cuarto se paga recortando el peso de todos, los antiguos pasan a operar más pequeños; las posiciones ya abiertas conservan su tamaño hasta que se cierren.</li>
+            <li><strong>Correlación y solapamiento.</strong> Que dos sistemas tengan curvas distintas no significa que sean apuestas distintas. Hay que mirar la correlación de retornos, la correlación en días malos, el tiempo que pasan en mercado a la vez, si coinciden en el mismo activo, dirección y sesión, y si sus pérdidas caen en las mismas fechas. Dos sistemas de tendencia en el mismo futuro y a la misma hora suelen ser el mismo riesgo con dos nombres.</li>
+            <li><strong>Capital y margen.</strong> El sistema nuevo consume margen, y su tamaño mínimo puede ser mayor que el riesgo que le quieres dar. Si el tamaño calculado no llega a un contrato o a una acción, se salta o se usa el micro; si el margen libre no llega, no se fuerza a los otros a soltar el suyo.</li>
+            <li><strong>Límites compartidos.</strong> La pérdida diaria, los contratos abiertos, las órdenes por minuto y el capital de la cuenta son de todos. Un sistema más consume ese presupuesto y puede provocar que la cuenta se pause antes. Revisa los límites como parte de la cartera, no como una propiedad aislada del sistema nuevo.</li>
+          </ul>
+          <figure><svg viewBox="0 0 720 236" role="img" aria-label="Tres formas de añadir un cuarto sistema al 1 %: sin recortar el riesgo sube del 3 % al 4 %; repartiendo el mismo presupuesto, los cuatro bajan a 0,75 %"><rect x="12" y="14" width="216" height="198" rx="10" fill="#111c30" stroke="#2a3a55"/><text x="28" y="37" fill="#4fc3f7" font-size="9.5" letter-spacing=".12em" font-family="Consolas, monospace">ANTES</text><text x="28" y="58" fill="#e6edf3" font-size="12.5" font-weight="600" font-family="Segoe UI, Arial, sans-serif">3 sistemas · 3 % en riesgo</text><text x="28" y="99" fill="#c8d6e5" font-size="12" font-family="Segoe UI, Arial, sans-serif">A</text><rect x="52" y="86" width="110" height="18" rx="4" fill="#4fc3f7" fill-opacity=".85"/><text x="170" y="100" fill="#c8d6e5" font-size="11" font-family="Segoe UI, Arial, sans-serif">+1 %</text><text x="28" y="131" fill="#c8d6e5" font-size="12" font-family="Segoe UI, Arial, sans-serif">B</text><rect x="52" y="118" width="110" height="18" rx="4" fill="#2ecc71" fill-opacity=".85"/><text x="170" y="132" fill="#c8d6e5" font-size="11" font-family="Segoe UI, Arial, sans-serif">+1 %</text><text x="28" y="163" fill="#c8d6e5" font-size="12" font-family="Segoe UI, Arial, sans-serif">C</text><rect x="52" y="150" width="110" height="18" rx="4" fill="#8fb3d9" fill-opacity=".85"/><text x="170" y="164" fill="#c8d6e5" font-size="11" font-family="Segoe UI, Arial, sans-serif">+1 %</text><text x="28" y="194" fill="#9aaec7" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">Riesgo simultáneo: 3 %</text><rect x="246" y="14" width="216" height="198" rx="10" fill="#111c30" stroke="#2a3a55"/><text x="262" y="37" fill="#f1c40f" font-size="9.5" letter-spacing=".12em" font-family="Consolas, monospace">AÑADIR SIN RECORTAR</text><text x="262" y="58" fill="#e6edf3" font-size="12.5" font-weight="600" font-family="Segoe UI, Arial, sans-serif">4 sistemas · 4 % en riesgo</text><text x="262" y="99" fill="#c8d6e5" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">A</text><rect x="282" y="86" width="72" height="15" rx="4" fill="#4fc3f7" fill-opacity=".85"/><text x="362" y="99" fill="#c8d6e5" font-size="10.5" font-family="Segoe UI, Arial, sans-serif">+1 %</text><text x="262" y="125" fill="#c8d6e5" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">B</text><rect x="282" y="112" width="72" height="15" rx="4" fill="#2ecc71" fill-opacity=".85"/><text x="362" y="125" fill="#c8d6e5" font-size="10.5" font-family="Segoe UI, Arial, sans-serif">+1 %</text><text x="262" y="151" fill="#c8d6e5" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">C</text><rect x="282" y="138" width="72" height="15" rx="4" fill="#8fb3d9" fill-opacity=".85"/><text x="362" y="151" fill="#c8d6e5" font-size="10.5" font-family="Segoe UI, Arial, sans-serif">+1 %</text><text x="262" y="177" fill="#f1c40f" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">D</text><rect x="282" y="164" width="72" height="15" rx="4" fill="#f1c40f" fill-opacity=".9"/><text x="362" y="177" fill="#f1c40f" font-size="10.5" font-family="Segoe UI, Arial, sans-serif">+1 %</text><text x="262" y="198" fill="#f1c40f" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">Riesgo simultáneo: 4 %</text><rect x="480" y="14" width="216" height="198" rx="10" fill="#111c30" stroke="#2a3a55"/><text x="496" y="37" fill="#2ecc71" font-size="9.5" letter-spacing=".12em" font-family="Consolas, monospace">REPARTIR EL MISMO 3 %</text><text x="496" y="58" fill="#e6edf3" font-size="12.5" font-weight="600" font-family="Segoe UI, Arial, sans-serif">4 sistemas · 0,75 % cada uno</text><text x="496" y="99" fill="#c8d6e5" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">A</text><rect x="516" y="86" width="54" height="15" rx="4" fill="#4fc3f7" fill-opacity=".85"/><text x="578" y="99" fill="#c8d6e5" font-size="10.5" font-family="Segoe UI, Arial, sans-serif">0,75 %</text><text x="496" y="125" fill="#c8d6e5" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">B</text><rect x="516" y="112" width="54" height="15" rx="4" fill="#2ecc71" fill-opacity=".85"/><text x="578" y="125" fill="#c8d6e5" font-size="10.5" font-family="Segoe UI, Arial, sans-serif">0,75 %</text><text x="496" y="151" fill="#c8d6e5" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">C</text><rect x="516" y="138" width="54" height="15" rx="4" fill="#8fb3d9" fill-opacity=".85"/><text x="578" y="151" fill="#c8d6e5" font-size="10.5" font-family="Segoe UI, Arial, sans-serif">0,75 %</text><text x="496" y="177" fill="#c8d6e5" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">D</text><rect x="516" y="164" width="54" height="15" rx="4" fill="#f1c40f" fill-opacity=".9"/><text x="578" y="177" fill="#c8d6e5" font-size="10.5" font-family="Segoe UI, Arial, sans-serif">0,75 %</text><text x="496" y="198" fill="#2ecc71" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">Riesgo simultáneo: 3 %</text></svg><figcaption>Ejemplo con tres sistemas al 1 % y un cuarto que también quiere un 1 %. Si no se recorta nada, el riesgo simultáneo sube; si se reparte el mismo presupuesto, los cuatro pesan menos. Cifras ilustrativas.</figcaption></figure>
+          <p><strong>¿De dónde sale el capital del nuevo?</strong> De recortar el peso de los que ya estaban, de efectivo que no estaba invertido o de subir el riesgo total. Las tres son decisiones válidas, pero hay que elegir una y escribirla. Lo que no vale es que el sistema nuevo coja su riesgo del aire y que los límites se enteren después.</p>
+          <div class="table-wrap" role="region" aria-label="Antes de activar un sistema: qué mirar y qué error evita" tabindex="0"><table><thead><tr><th>Comprobación</th><th>Qué mirar</th><th>Error que evita</th></tr></thead><tbody><tr><td>¿Es una apuesta distinta?</td><td>Correlación de retornos y en días malos; solapamiento; mismo activo, lado y horario</td><td>Sumar dos veces la misma apuesta</td></tr><tr><td>¿Cuánto añade al conjunto?</td><td>Curva y caída combinadas con y sin él; peor tramo común; aporte al riesgo</td><td>Mirar solo el backtest del nuevo</td></tr><tr><td>¿Cabe en la cuenta?</td><td>Margen libre, mínimo, tamaño por riesgo, contratos abiertos</td><td>Forzar un tamaño que no corresponde</td></tr><tr><td>¿Comparte límites?</td><td>Pérdida diaria, órdenes por minuto, pausas</td><td>Consumir el margen de seguridad de todos</td></tr><tr><td>¿Está listo para operar?</td><td>Cuenta y bróker, horario, etiquetas, conciliación</td><td>Duplicar órdenes o abrir en el sitio equivocado</td></tr><tr><td>¿Cuándo se revisa?</td><td>Fecha, tamaño inicial, criterio de pausa</td><td>Dejarlo crecer sin plan</td></tr></tbody></table></div>
+
+          <h2 id="entrar">3. Cómo entrar sin cambiar la cartera de golpe</h2>
+          <p>El alta no tiene por qué ser todo o nada. Hay tres formas de entrar, y la elección depende de cuánto te creas todavía el sistema y de lo que aguante la cartera:</p>
+          <ul>
+            <li><strong>Tamaño mínimo o fracción.</strong> Arrancar con una fracción del peso previsto, por ejemplo la mitad o el mínimo operable, y subir en fechas fijas si la ejecución y la paridad se cumplen. Es más lento, pero si algo falla el daño es menor.</li>
+            <li><strong>En simulación o demo primero.</strong> Si el sistema va a operar en real, se puede probar el alta completa en una cuenta simulada o en una demo del bróker. Eso no prueba la ventaja, pero prueba la operativa: horario, etiquetas, OCO, conciliación y límites.</li>
+            <li><strong>En el siguiente punto operativo.</strong> No hace falta añadirlo a mitad de una vela ni con una posición abierta del sistema nuevo. Se elige una fecha o un cierre de sesión y se ejecuta con calma. Esperar por una regla es distinto de esperar porque el sistema tuvo una buena semana: lo segundo es perseguir el mercado.</li>
+          </ul>
+
+          <h2 id="baja">4. Baja: pausar, cerrar y retirar no son lo mismo</h2>
+          <p>Dar de baja un sistema también es una decisión de cartera. Y no hay una sola baja: hay tres, con efectos distintos.</p>
+          <div class="table-wrap" role="region" aria-label="Tres formas de dar de baja un sistema y sus efectos" tabindex="0"><table><thead><tr><th>Forma</th><th>Posición abierta</th><th>Qué libera</th><th>Cuándo tiene sentido</th></tr></thead><tbody><tr><td>Pausar</td><td>Sigue con su stop y su objetivo</td><td>Deja de abrir nuevas entradas</td><td>Revisión, mantenimiento, duda temporal</td></tr><tr><td>Pausar y cerrar</td><td>Se cierra a mercado</td><td>Posición, margen y órdenes</td><td>Cambio de tesis, límite, fallo operativo</td></tr><tr><td>Retirar de la cartera</td><td>Ya cerrada</td><td>Peso, capital y hueco en la cartera</td><td>Decisión definitiva tras una revisión</td></tr></tbody></table></div>
+          <p>Cada una tiene un efecto distinto sobre el conjunto. Una pausa no cambia la curva ya realizada, pero deja de sumar diversificación o de consumir riesgo. Un cierre materializa el resultado y los costes; si el sistema estaba compensando a otros, el riesgo del resto sube. Y retirar un sistema obliga a decidir qué pasa con su peso: si se reparte entre los demás, vuelven a operar más grandes; si no se reparte, la cartera opera con menos riesgo. Las dos opciones son razonables; lo que no es razonable es que pase una u otra sin decidirlo.</p>
+          <p>Hay una trampa concreta: quitar el sistema que peor está funcionando cuando su caída está dentro de lo que el backtest y el Monte Carlo ya preveían. Si está en una racha normal y su correlación sigue aportando, puede ser justo el momento de no tocarlo. La baja debería venir de una revisión —paridad, ejecución, tesis o riesgo—, no de la última semana. Es la misma disciplina de <a href="../relanzar-un-backtest-sin-sobreajuste/">relanzar un backtest sin sobreajustar</a>.</p>
+
+          <h2 id="protocolo">5. El protocolo, en seis pasos</h2>
+          <ol>
+            <li><strong>Escribe la decisión.</strong> Alta, pausa, cierre o retirada, y el motivo, antes de mirar el resultado de hoy.</li>
+            <li><strong>Haz una foto de la cartera.</strong> Riesgo por sistema, posiciones abiertas, margen libre, caída conjunta y correlaciones actuales. Sin foto no sabrás qué cambió.</li>
+            <li><strong>Simula el después.</strong> Compara la cartera con y sin el sistema en el mismo periodo y con los mismos datos. Si hablas de quitar, recalcula la curva del resto; no restes mentalmente.</li>
+            <li><strong>Elige financiación y peso.</strong> ¿Se recorta a todos, se usa efectivo ocioso o se sube el riesgo total? ¿Con qué tamaño entra y cuánto tarda en llegar al peso objetivo?</li>
+            <li><strong>Ejecuta en el siguiente punto operativo.</strong> En simulación o demo si aún no está probado; en real, con el tamaño mínimo y los límites de la cuenta ya revisados. Si el sistema todavía no está listo, <a href="../arquitectura-de-sistemas-algoritmicos/">la lista de arquitectura</a> repasa lo que debe estar cerrado antes de activar un robot.</li>
+            <li><strong>Fija revisión y criterio de salida.</strong> Fecha, número de operaciones o desviación de ejecución. Si no cumple, se pausa y se revisa; no se compensa con otro cambio el mismo día.</li>
+          </ol>
+
+          <h2 id="builder">6. Dónde verlo en QuantPower Builder</h2>
+          <p>En la <strong>Cartera de sistemas</strong> del Comparador se marcan los sistemas guardados de cualquier activo y temporalidad y se cruzan en tiempo real común: correlación de retornos, correlación en días malos, tiempo que pasan en mercado a la vez, pérdidas que coinciden, solapamiento y mismo sentido. La vista permite probar pesos por igual volatilidad, igual aporte al riesgo o Kelly con correlaciones, aplicarlos y recalcular al momento la curva, la caída y el Sharpe de la cartera. Es el sitio para simular el alta o la baja antes de llevarla a una cuenta real; lo que no sustituye es la decisión de qué hacer con las posiciones que ya están abiertas.</p>
+
+          <h3>Lista corta antes de tocar la cartera</h3>
+          <ul>
+            <li>La decisión y el motivo están escritos antes de operar.</li>
+            <li>La correlación y el solapamiento con los sistemas actuales están medidos, también en días malos.</li>
+            <li>La curva y la caída del conjunto están comparadas con y sin el sistema.</li>
+            <li>El tamaño cabe en el margen, en los mínimos y en los límites de la cuenta.</li>
+            <li>Hay una forma de entrada clara: fracción, demo o punto operativo concreto.</li>
+            <li>Hay fecha de revisión y criterio de pausa o retirada.</li>
+          </ul>
+          <p class="note">Artículo divulgativo. Las cifras de la figura son un ejemplo ilustrativo y no resultados de backtest. Los resultados pasados no garantizan resultados futuros y este texto no es una recomendación de inversión.</p>
+        </div>
+        <div class="article-end">
+          <a class="button button-quiet" href="../">← Todos los artículos</a>
+          <a class="button button-outline" href="../../#demo">Probar la demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="../../"><img class="corporate-logo" src="../../assets/images/logo-corporativo.png" width="48" height="48" loading="lazy" alt="Logo de QuantPower Systems"><span><strong>QuantPower<span class="brand-light"> Systems</span></strong><small>Construyendo herramientas para investigar.</small></span></a><nav aria-label="Navegación del pie"><a href="../../#analizador">Analizador</a><a href="../../#constructor">Constructor</a><a href="../../#backtesting">Backtesting</a><a href="../">Artículos</a><a href="../../#demo">Demo</a><a href="mailto:info@quantpowerbuilder.com">Contacto</a><a href="https://github.com/ev1lmach1ne/quantpower-builder-demo" target="_blank" rel="noopener noreferrer">Proyecto web <svg class="icon"><use href="#i-external"/></svg></a></nav></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> QuantPower Systems</span><span>QuantPower Builder · Portfolio de producto</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body>
+</html>

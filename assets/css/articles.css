@@ -44,6 +44,7 @@
 
 .article { max-width: 760px; margin-inline: auto; }
 .article-title { font-size: clamp(34px, 4.2vw, 52px); line-height: 1.1; margin-bottom: 20px; }
+.article-subtitle { max-width: 720px; margin: -6px 0 20px; font-size: clamp(18px, 1.9vw, 22px); line-height: 1.45; color: var(--text-soft); }
 .article-meta { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--text-muted); margin-bottom: 38px; }
 
 .article-body p, .article-body li { color: var(--text); font-size: 17px; line-height: 1.8; }
