@@ -7,6 +7,24 @@
     "QuantPowerSystems_Windows_x64.zip"
   ],
   "highlights": {
+    "v0.8.4": [
+      {
+        "title": "Filtros con la vela cerrada",
+        "text": "Régimen, volatilidad, volumen y condiciones de entrada se comprobaban con el cierre de la propia vela de entrada, que al entrar aún no se conoce. Ahora usan la última vela cerrada. Los backtests con esos filtros cambian: vuelve a lanzarlos."
+      },
+      {
+        "title": "Más fallos del mismo tipo, corregidos",
+        "text": "Cancelación de órdenes pendientes, parciales y break-even con condición, y las primeras velas de ATR, Hurst y TPO ya no usan datos posteriores."
+      },
+      {
+        "title": "«¿Mira al futuro?» comprueba también la ejecución",
+        "text": "Cambia cómo termina la vela en la que se opera y exige que lo ya ejecutado salga igual."
+      },
+      {
+        "title": "Robots exportados",
+        "text": "NinjaTrader, MetaTrader y TradingView comprueban el día y la hora también en la vela donde entran, como el backtest. Vuelve a exportar los sistemas con esos filtros."
+      }
+    ],
     "v0.8.3": [
       {
         "title": "Prop firms en Resultados",
