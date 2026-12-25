@@ -12,6 +12,9 @@
 .download-panel[data-product="manager"] .download-card > :not(.mini-panel-title, .product-switch, .manager-download, :last-child) { display: none; }
 .download-panel[data-product="manager"] #release-highlights { display: none; }
 .download-card { display: flex; flex-direction: column; }
+.updater-box { margin: 0 0 16px; padding: 13px 14px; border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border)); border-radius: 9px; background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.updater-box strong { color: var(--text-strong); font-size: 13px; }
+.updater-box p { margin: 5px 0 11px; color: var(--text-muted); font-size: 11px; line-height: 1.6; }
 .download-card > :last-child { margin-top: auto; }
 
 .manager-status { background: #b38af60c; border-color: #b38af626; color: var(--text); }
