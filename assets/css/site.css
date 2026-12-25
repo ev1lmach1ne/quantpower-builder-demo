@@ -713,6 +713,9 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
 .release-highlights strong{display:block;margin-bottom:6px}
 .release-highlights ul{margin:0;padding-left:18px;display:grid;gap:6px}
 .release-highlights b{color:var(--accent,#4ea3ff)}
+.release-highlights ul.is-scrollable{max-height:min(330px,56vh);overflow-y:auto;overscroll-behavior:auto;padding-right:10px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent,#4ea3ff) 45%,transparent) transparent}
+.release-highlights ul.is-scrollable.has-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 42px),transparent);mask-image:linear-gradient(#000 calc(100% - 42px),transparent)}
+.release-highlights ul.is-scrollable:focus-visible{outline:2px solid var(--accent,#4ea3ff);outline-offset:4px;border-radius:4px}
 
 /* Lista completa de cambios de la versión, plegada bajo las novedades */
 .changelog { margin-top: 14px; border: 1px solid var(--border-soft); border-radius: 10px; background: #141e30cc; }

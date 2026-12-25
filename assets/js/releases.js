@@ -1,3 +1,4 @@
+import { listaDesplazable } from "./lista-desplazable.js";
 const API = "https://api.github.com/repos/";
 const repositoryPattern = /^[A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]*$/;
 
@@ -92,6 +93,7 @@ function renderHighlights(release) {
     list.append(li);
   }
   box.append(title, list);
+  listaDesplazable(list, title.textContent);
 }
 
 function displayRelease(release, { snapshot = false, latest = false, total = 1 } = {}) {

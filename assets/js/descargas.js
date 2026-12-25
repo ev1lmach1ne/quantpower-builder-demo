@@ -4,6 +4,7 @@
 // downloadUrl (ZIP publicado en GitHub), el botón queda como «Descarga próximamente».
 
 import { enhanceSelect } from "./desplegable.js";
+import { listaDesplazable } from "./lista-desplazable.js";
 
 const dateFormat = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -54,6 +55,7 @@ function renderChanges(box, release) {
     list.append(li);
   }
   box.append(title, list);
+  listaDesplazable(list, title.textContent);
 }
 
 function showRelease(release, latest) {
