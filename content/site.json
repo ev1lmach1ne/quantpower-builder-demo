@@ -7,6 +7,44 @@
     "QuantPowerSystems_Windows_x64.zip"
   ],
   "highlights": {
+    "v0.8.4 · revisión 2": [
+      {
+        "title": "Actualizar desde la app",
+        "text": "Cuando sale una versión nueva aparece «Actualizar» en el acceso y en la cabecera. Descarga, instala y vuelve a abrir la app, y conserva tus ajustes, sistemas y resultados."
+      },
+      {
+        "title": "Más archivos que se limpian sin tocarlos",
+        "text": "Investing.com, Binance Vision, NinjaTrader y MetaTrader se reconocen solos. Un día suelto sin datos ya no bloquea el backtest: se avisa. Los futuros de Databento funcionan en 1 día. Importar un archivo ya no puede borrar el original."
+      },
+      {
+        "title": "Backtest más rápido, con la curva en vivo",
+        "text": "La curva de la cuenta recorre todo el historial con un ritmo suave, aunque el cálculo ya haya acabado, y da paso a los resultados con un fundido. Repetir un backtest ya no vuelve a leer el archivo, y los filtros por fechas y los sistemas de swings tardan mucho menos."
+      },
+      {
+        "title": "Limpieza con picos corregidos",
+        "text": "Un cierre erróneo que la vela siguiente deshace se recalcula con las velas vecinas y queda marcado, con el original guardado. Los movimientos reales no se tocan. Si una limpieza falla, ahora se dice por qué."
+      },
+      {
+        "title": "Resultados más claros",
+        "text": "El beneficio neto destaca en %, se ve la lógica del sistema aplicado y el Montecarlo colorea las zonas p50, p95 y p99 del retorno y del drawdown."
+      },
+      {
+        "title": "Cambio de tema completo",
+        "text": "Al cambiar de tema ya no quedan trozos con los colores del anterior (barras, tarjetas, tablas y gráficos) y tarda alrededor de la mitad."
+      },
+      {
+        "title": "Futuros: por qué no hay operaciones",
+        "text": "Si la cuenta no llega a un contrato, el aviso lo dice lo primero, con lo que vale el contrato en esas fechas. Los cierres normales del mercado ya no se anuncian como huecos."
+      },
+      {
+        "title": "Stop Loss y Take Profit al momento",
+        "text": "Se puede escribir el número directamente o pulsar un valor predefinido. Los requisitos de entradas y salidas ya cuentan como filtros en la vista previa."
+      },
+      {
+        "title": "Filtros con la vela cerrada",
+        "text": "Régimen, volatilidad, volumen y condiciones de entrada se comprobaban con el cierre de la propia vela de entrada, que al entrar aún no se conoce. Ahora usan la última vela cerrada. Los backtests con esos filtros cambian: vuelve a lanzarlos."
+      }
+    ],
     "v0.8.4": [
       {
         "title": "Filtros con la vela cerrada",
@@ -23,6 +61,38 @@
       {
         "title": "Robots exportados",
         "text": "NinjaTrader, MetaTrader y TradingView comprueban el día y la hora también en la vela donde entran, como el backtest. Vuelve a exportar los sistemas con esos filtros."
+      },
+      {
+        "title": "Actualizar desde la app",
+        "text": "Cuando sale una versión nueva aparece «Actualizar» en el acceso y en la cabecera. Descarga, instala y vuelve a abrir la app, y conserva tus ajustes, sistemas y resultados."
+      },
+      {
+        "title": "Más archivos que se limpian sin tocarlos",
+        "text": "Investing.com, Binance Vision, NinjaTrader y MetaTrader se reconocen solos. Un día suelto sin datos ya no bloquea el backtest: se avisa. Los futuros de Databento funcionan en 1 día. Importar un archivo ya no puede borrar el original."
+      },
+      {
+        "title": "Backtest más rápido, con la curva en vivo",
+        "text": "La curva de la cuenta recorre todo el historial con un ritmo suave, aunque el cálculo ya haya acabado, y da paso a los resultados con un fundido. Repetir un backtest ya no vuelve a leer el archivo, y los filtros por fechas y los sistemas de swings tardan mucho menos."
+      },
+      {
+        "title": "Limpieza con picos corregidos",
+        "text": "Un cierre erróneo que la vela siguiente deshace se recalcula con las velas vecinas y queda marcado, con el original guardado. Los movimientos reales no se tocan. Si una limpieza falla, ahora se dice por qué."
+      },
+      {
+        "title": "Resultados más claros",
+        "text": "El beneficio neto destaca en %, se ve la lógica del sistema aplicado y el Montecarlo colorea las zonas p50, p95 y p99 del retorno y del drawdown."
+      },
+      {
+        "title": "Cambio de tema completo",
+        "text": "Al cambiar de tema ya no quedan trozos con los colores del anterior (barras, tarjetas, tablas y gráficos) y tarda alrededor de la mitad."
+      },
+      {
+        "title": "Futuros: por qué no hay operaciones",
+        "text": "Si la cuenta no llega a un contrato, el aviso lo dice lo primero, con lo que vale el contrato en esas fechas. Los cierres normales del mercado ya no se anuncian como huecos."
+      },
+      {
+        "title": "Stop Loss y Take Profit al momento",
+        "text": "Se puede escribir el número directamente o pulsar un valor predefinido. Los requisitos de entradas y salidas ya cuentan como filtros en la vista previa."
       }
     ],
     "v0.8.3": [
@@ -142,9 +212,9 @@
       {
         "name": "QuantPowerBuilder_Windows_x64.zip",
         "state": "uploaded",
-        "size": 406887051,
+        "size": 407216171,
         "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.4/QuantPowerBuilder_Windows_x64.zip",
-        "digest": "sha256:54f72ede624df7ef0b2d3cc13af40b59161a6e7fb806d4605aa05aba37089ef8"
+        "digest": "sha256:726aae96dded597e8b81003644c8609fe4af1dde854242811364438a89a20ad4"
       }
     ]
   },
