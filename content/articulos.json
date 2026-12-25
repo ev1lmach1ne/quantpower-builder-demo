@@ -3,7 +3,7 @@
     {
       "slug": "muestra-empirica-distribucion-discreta-vince",
       "fecha": "2026-12-27",
-      "titulo": "Tu backtest no es un número: muestra empírica frente a la Distribución Discreta Empírica de Ralph Vince",
+      "titulo": "Más allá de la curva: muestra empírica y Distribución Discreta Empírica de Ralph Vince",
       "resumen": "Dos formas de leer un backtest: la muestra empírica de operaciones o la EDD de Ralph Vince para dimensionar y combinar sistemas sin asumir una normal. Con un ejemplo numérico y límites claros.",
       "url": "https://quantpowerbuilder.com/articulos/muestra-empirica-distribucion-discreta-vince/"
     },
