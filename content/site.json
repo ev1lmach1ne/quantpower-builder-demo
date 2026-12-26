@@ -7,6 +7,42 @@
     "QuantPowerSystems_Windows_x64.zip"
   ],
   "highlights": {
+    "v0.8.5": [
+      {
+        "title": "Cada tarjeta abre su distribución",
+        "text": "Pulsa una métrica del Resumen (beneficio, profit factor, aciertos, drawdown, operaciones, SQN o Sharpe) y verás cómo se reparte, en IS, OOS, total, largos o cortos."
+      },
+      {
+        "title": "Escenarios y retornos por periodo",
+        "text": "Tabla y gráfico con la probabilidad y el retorno medio de cada escenario (Holding Period Returns)."
+      },
+      {
+        "title": "Un Resumen más corto",
+        "text": "Quedan a la vista las métricas que más pesan, con una tarjeta para el SQN. El resto está en las métricas avanzadas, y «Sistema aplicado» se puede plegar."
+      },
+      {
+        "title": "Actualizar sin salir del programa",
+        "text": "El aviso de versión nueva descarga, instala y vuelve a abrir la app desde la propia pantalla de acceso. Si entras mientras baja, sigue en la cabecera."
+      },
+      {
+        "title": "Actualizaciones más pequeñas",
+        "text": "Desde esta versión, las siguientes descargan solo los archivos que cambian. Funciona aunque te saltes varias versiones, y si se corta la red sigue por donde iba."
+      }
+    ],
+    "v0.8.5 · revisión 1": [
+      {
+        "title": "Se actualiza desde el launcher",
+        "text": "Descarga esta y las próximas se instalan desde la app."
+      },
+      {
+        "title": "Distribución de cada métrica",
+        "text": "Pulsa una tarjeta del Resumen y verás su reparto."
+      },
+      {
+        "title": "Escenarios y retornos por periodo",
+        "text": "Con tabla y gráfico, en un Resumen más corto."
+      }
+    ],
     "v0.8.4 · revisión 2": [
       {
         "title": "Se actualiza sola",
