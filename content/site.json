@@ -179,18 +179,18 @@
     ]
   },
   "fallbackRelease": {
-    "tag_name": "v0.8.4",
-    "html_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/tag/v0.8.4",
-    "published_at": "2026-12-23T13:27:12Z",
+    "tag_name": "v0.8.5",
+    "html_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/tag/v0.8.5",
+    "published_at": "2026-12-26T16:11:07Z",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
         "name": "QuantPowerBuilder_Windows_x64.zip",
         "state": "uploaded",
-        "size": 407216171,
-        "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.4/QuantPowerBuilder_Windows_x64.zip",
-        "digest": "sha256:726aae96dded597e8b81003644c8609fe4af1dde854242811364438a89a20ad4"
+        "size": 407378680,
+        "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.5/QuantPowerBuilder_Windows_x64.zip",
+        "digest": "sha256:24d6acb04bcf0ee78627e2fbd1f5442ef748b93b3f1d50e22ee1ee88d0425ca6"
       }
     ]
   },
