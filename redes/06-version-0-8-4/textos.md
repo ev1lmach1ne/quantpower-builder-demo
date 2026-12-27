@@ -3,7 +3,7 @@
 Borrador para revisar. No se ha publicado nada en redes.
 
 **Descarga:** https://quantpowerbuilder.com
-**Versión:** v0.8.4, Windows 64 bits. Actualización gratuita.
+**Versión:** v0.8.4, Windows 64 bits. Actualización disponible.
 **Fuente:** `docs/releases/v0.8.4.md` y `content/site.json` (novedades v0.8.4).
 
 ## Piezas
@@ -47,7 +47,7 @@ No cambian los sistemas que solo filtran por día u hora ni los que no usan esos
 
 Resultados guardados: se quedan como están; carga el sistema en el Constructor y lánzalo de nuevo para ver el resultado corregido. «¿Mira al futuro?» ahora también prueba la ejecución.
 
-Actualiza gratis en quantpowerbuilder.com (enlace en la bio). Windows 64 bits.
+Actualiza en quantpowerbuilder.com (enlace en la bio). Windows 64 bits.
 
 Si usas filtros de régimen, volatilidad, volumen o condiciones de entrada, los resultados guardados con versiones anteriores no son fiables. Los resultados pasados no garantizan resultados futuros. No es una recomendación de inversión.
 
@@ -55,7 +55,7 @@ Si usas filtros de régimen, volatilidad, volumen o condiciones de entrada, los 
 
 ## TikTok / historias
 
-Tu backtest salía mejor de lo que debía. La v0.8.4 corrige un fallo del motor: los filtros de entrada miraban el cierre y el volumen de la vela de entrada, que al entrar aún no existen. Si usas filtros de régimen, volatilidad, volumen o condiciones, vuelve a lanzar tus backtests. Gratis en quantpowerbuilder.com.
+Tu backtest salía mejor de lo que debía. La v0.8.4 corrige un fallo del motor: los filtros de entrada miraban el cierre y el volumen de la vela de entrada, que al entrar aún no existen. Si usas filtros de régimen, volatilidad, volumen o condiciones, vuelve a lanzar tus backtests. En quantpowerbuilder.com.
 
 No es una recomendación de inversión.
 
@@ -75,7 +75,7 @@ La v0.8.4 de QuantPower Builder corrige un fallo del motor de backtest que hací
 
 **Comprobación.** «¿Mira al futuro?» (Resultados → Análisis avanzado) prueba también la ejecución: cambia cómo termina la vela en la que se opera y exige que lo ya ejecutado salga igual. Se ha pasado a todas las plantillas y a un centenar de combinaciones de filtros, órdenes y gestión.
 
-Actualización gratuita, para Windows de 64 bits: https://quantpowerbuilder.com
+Actualización disponible, para Windows de 64 bits: https://quantpowerbuilder.com
 
 Para actualizar, conserva `config.json`, `Sistemas/`, `Favoritos/` y `Ejecuciones/` antes de sustituir los archivos.
 
@@ -92,7 +92,7 @@ QuantPower Builder v0.8.4 corrige un fallo del motor de backtest:
 - Los sistemas que solo filtran por día u hora no cambian.
 - «¿Mira al futuro?» ahora prueba también la ejecución.
 
-Actualización gratuita: https://quantpowerbuilder.com
+Actualización disponible: https://quantpowerbuilder.com
 
 No es una recomendación de inversión.
 

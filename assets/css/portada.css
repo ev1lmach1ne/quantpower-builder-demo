@@ -104,7 +104,6 @@
   .hero-copy .button-row { order: 1; }
   .hero-escena { order: 2; margin: 14px -18px 0; }
   .hero-funciones { order: 3; margin-top: 8px; }
-  .hero-copy .hero-gift { order: 4; margin: 22px 0 6px; max-width: none; }
   .escena-pausa { right: 18px; top: 4px; }
   .version-3d { width: 268px; height: 92px; }
   .hero .version-3d strong { font-size: 68px; }

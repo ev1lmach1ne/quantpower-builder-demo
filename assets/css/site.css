@@ -91,7 +91,7 @@ p { color: var(--text-muted); }
 .window-dots i:nth-child(2) { background: #eebc5899; }
 .window-dots i:nth-child(3) { background: #4fb99899; }
 .terminal-badge { color: var(--accent); font-size: 8px; letter-spacing: .11em; }
-/* Novedades y promoción en el hero */
+/* Novedades en el hero */
 .hero { padding-top: 56px; }
 .hero h1 { font-size: clamp(40px, 4vw, 58px); margin-bottom: 20px; }
 .hero .hero-identity { margin-bottom: 22px; gap: 16px; }
@@ -106,10 +106,6 @@ p { color: var(--text-muted); }
 .hero-version-meta span:last-child { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-strong); }
 .hero-version .icon { width: 14px; height: 14px; color: var(--accent); transition: transform .2s var(--ease); }
 .hero-version:hover .icon { transform: translateX(3px); }
-.hero-gift { display: flex; align-items: center; gap: 16px; max-width: 510px; margin-bottom: 22px; padding: 14px 18px; border: 1px solid #4fc3f755; border-radius: 12px; background: linear-gradient(90deg, #4fc3f716, #4fc3f705); }
-.hero-gift-count { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px; background: var(--accent); color: #0d1424; font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
-.hero-gift div strong { display: block; font-size: 16px; color: var(--text-strong); }
-.hero-gift div span { display: block; font-size: 13px; color: var(--text); }
 .hero-news { position: relative; margin-top: 8px; }
 .hero-news .eyebrow { margin-bottom: 14px; font-size: 10px; }
 .hero-news ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }

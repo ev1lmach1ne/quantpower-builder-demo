@@ -3,7 +3,7 @@
 Borrador para revisar. No se ha publicado nada en redes.
 
 **Descarga:** https://quantpowerbuilder.com
-**Versión:** v0.8.3, disponible para Windows de 64 bits. Gratuito actualmente.
+**Versión:** v0.8.3, disponible para Windows de 64 bits. Requiere licencia activa.
 
 ## Piezas
 
@@ -23,7 +23,7 @@ Borrador para revisar. No se ha publicado nada en redes.
 
 - Las maquetas de la matriz, los pesos y la evaluación son ejemplos ilustrativos, no resultados reales; las piezas lo indican.
 - No se prometen rentabilidades. Las menciones a prop firms son funciones de análisis, no una recomendación de contratar ninguna evaluación.
-- La v0.8.3 es gratuita actualmente. Para actualizar: conservar `config.json`, `Sistemas/`, `Favoritos/` y `Ejecuciones/` antes de sustituir los archivos.
+- La v0.8.3 requiere una licencia activa. Para actualizar: conservar `config.json`, `Sistemas/`, `Favoritos/` y `Ejecuciones/` antes de sustituir los archivos.
 - Fuente de las novedades: `docs/releases/v0.8.3.md` y la portada de quantpowerbuilder.com.
 
 ---
@@ -39,7 +39,7 @@ QuantPower Builder v0.8.3 ya está disponible. Estas son las novedades que más 
 - **Más indicadores y análisis.** Swing / Dow, ADR, octavos de Gann, divergencia triple de Kepka, hueco de escape de Gilliland, RSI por régimen de Mitchell y la entrada original de Sweeney.
 - **Exportación y biblioteca.** NinjaTrader 8 primero, comprobado vela a vela; también TradingView y MT5. Biblioteca con inventario y grupos.
 
-Gratuito actualmente. Descárgala en quantpowerbuilder.com (enlace en la bio). Windows de 64 bits.
+Descárgala en quantpowerbuilder.com (enlace en la bio). Windows de 64 bits.
 
 Ejemplos y datos de las maquetas con fines ilustrativos. Los resultados pasados no garantizan resultados futuros. No es una recomendación de inversión.
 
@@ -47,7 +47,7 @@ Ejemplos y datos de las maquetas con fines ilustrativos. Los resultados pasados 
 
 ## TikTok / historias
 
-¿Dos sistemas o la misma apuesta? La v0.8.3 de QuantPower Builder estrena cartera de sistemas con correlaciones, solapamiento y pesos sugeridos; análisis para prop firms, motor auditado, más indicadores y biblioteca con grupos. Gratis en quantpowerbuilder.com.
+¿Dos sistemas o la misma apuesta? La v0.8.3 de QuantPower Builder estrena cartera de sistemas con correlaciones, solapamiento y pesos sugeridos; análisis para prop firms, motor auditado, más indicadores y biblioteca con grupos. En quantpowerbuilder.com.
 
 Ejemplos ilustrativos. No es una recomendación de inversión.
 
@@ -63,7 +63,7 @@ QuantPower Builder v0.8.3 ya está disponible. La actualización reúne lo incor
 - **Indicadores y análisis.** Swing / Dow, ADR, posición en el rango mayor, octavos de Gann, divergencia triple de Kepka, hueco de escape de Gilliland, RSI por régimen de Mitchell y entrada original de Sweeney. «Análisis de patrones» como catálogo con tres vistas e hipótesis ordenables por ID y estado.
 - **Exportación y biblioteca.** NinjaTrader 8 primero: Swing / Dow, failure swing y más tipos de sistema, compilados y comprobados vela a vela frente al motor. También TradingView y MT5. Biblioteca con inventario de lo exportado y grupos con nombre y automáticos.
 
-Gratuita actualmente, para Windows de 64 bits: https://quantpowerbuilder.com
+Para Windows de 64 bits: https://quantpowerbuilder.com
 
 Para actualizar, conserva `config.json`, `Sistemas/`, `Favoritos/` y `Ejecuciones/` antes de sustituir los archivos.
 
@@ -73,7 +73,7 @@ Ejemplos y datos de las maquetas con fines ilustrativos. Los resultados pasados 
 
 ## X
 
-QuantPower Builder v0.8.3 ya disponible y gratis:
+QuantPower Builder v0.8.3 ya disponible:
 
 - Cartera de sistemas: correlación, solapamiento y pesos sugeridos
 - Prop firms: Funding Ratio y Monte Carlo
@@ -86,11 +86,11 @@ Ejemplos ilustrativos. No es una recomendación de inversión.
 
 ## Texto para la historia
 
-«Nueva versión v0.8.3 · Cartera de sistemas, prop firms y motor auditado · Descarga gratis en quantpowerbuilder.com»
+«Nueva versión v0.8.3 · Cartera de sistemas, prop firms y motor auditado · Descárgala en quantpowerbuilder.com»
 
 ## Antes de publicar
 
 - **Enlace:** en Instagram y TikTok, enlace en la bio; en LinkedIn y X, la web de descarga.
-- **Gratis:** QuantPower Builder es gratuito actualmente; no prometer que lo será siempre.
+- **Licencia:** QuantPower Builder requiere una licencia activa.
 - **Maquetas:** los datos de la matriz, pesos y evaluación son ejemplos ilustrativos; no presentarlos como resultados reales.
 - **Aviso:** incluir siempre «Los resultados pasados no garantizan resultados futuros. No es una recomendación de inversión».

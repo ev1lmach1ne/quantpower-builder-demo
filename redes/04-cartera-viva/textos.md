@@ -69,7 +69,7 @@ En QuantPower Builder v0.8.3, la Cartera de sistemas del Comparador cruza los si
 
 Guía completa: https://quantpowerbuilder.com/articulos/cartera-viva-sistema-nuevo/
 
-QuantPower Builder es gratuito actualmente. Artículo divulgativo: las cifras de la figura son un ejemplo ilustrativo, no resultados de backtest, y no es una recomendación de inversión.
+QuantPower Builder requiere una licencia activa. Artículo divulgativo: las cifras de la figura son un ejemplo ilustrativo, no resultados de backtest, y no es una recomendación de inversión.
 
 #TradingCuantitativo #Carteras #GestionDelRiesgo #TradingAlgoritmico #Backtesting
 
