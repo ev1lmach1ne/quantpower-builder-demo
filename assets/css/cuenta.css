@@ -15,7 +15,6 @@
 }
 .cuenta-form textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
 .cuenta-form input:focus-visible, .cuenta-form select:focus-visible, .cuenta-form textarea:focus-visible, .cuenta-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.cuenta-form input[name="clave"] { font-family: var(--font-mono); text-transform: uppercase; }
 .cuenta-form button[disabled] { opacity: .6; cursor: wait; }
 .cuenta-enlace { background: none; border: 0; padding: 0; cursor: pointer; width: fit-content; margin-top: 12px; }
 .cuenta-estado { min-height: 1.5em; margin: 0; font-size: .95rem; color: var(--text-muted); }
@@ -37,3 +36,5 @@
 .cuenta-equipos .on { color: var(--green); }
 .cuenta-nota, .cuenta-pie { color: var(--text-muted); font-size: .9rem; margin-top: 14px; }
 .cuenta-pie { margin-top: 36px; }
+#checkout-resumen { margin: 0; padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--bg-deep); color: var(--text-strong); font-size: .95rem; }
+.cuenta-card .button-row { margin-top: 14px; }

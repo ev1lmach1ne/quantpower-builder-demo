@@ -1,4 +1,5 @@
-// Panel de precios: cambia el periodo mostrado en las tarjetas Pro, Ultra y Live.
+// Panel de precios: cambia el periodo mostrado en las tarjetas Pro, Ultra y Live
+// y actualiza el enlace de contratación de cada tarjeta.
 // Los importes viven en los atributos data-price-* de cada tarjeta del HTML;
 // una tarjeta sin importe para un periodo muestra «Precio por anunciar».
 // El ahorro se calcula siempre frente a pagar el plan mensual el mismo tiempo.
@@ -82,6 +83,12 @@ function render(section, period) {
     const suffix = card.querySelector("[data-pricing-suffix]");
     const equivalent = card.querySelector("[data-pricing-equivalent]");
     const saving = ensureSavingNode(card);
+    const cta = card.querySelector("[data-pricing-cta]");
+    if (cta) {
+      cta.href = `./cuenta/?plan=${encodeURIComponent(card.dataset.pricingCard)}&periodo=${encodeURIComponent(period)}`;
+      const texto = cta.querySelector("[data-pricing-cta-text]");
+      if (texto) texto.textContent = period === "lifetime" ? "Comprar lifetime" : "Suscribirse";
+    }
     const price = priceOf(card, period);
     if (price === null) {
       amount.classList.add("is-pending");

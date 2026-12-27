@@ -2,12 +2,12 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Crea tu cuenta gratuita de QuantPower Builder, gestiona tu perfil y activa tu licencia.">
+  <meta name="description" content="Crea tu cuenta de QuantPower Builder, elige tu plan, gestiona tu suscripción y tu facturación.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://quantpowerbuilder.com/cuenta/">
   <link rel="icon" href="../assets/images/favicon-circular.png">
   <link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/cuenta.css"><link rel="stylesheet" href="../assets/css/legal.css">
-  <script src="../assets/js/cuenta.js?v=20261020-legal" defer></script>
+  <script src="../assets/js/cuenta.js?v=20261227-pagos" defer></script>
   <script type="module" src="../assets/js/discord.js"></script>
   <title>Cuenta — QuantPower Builder</title>
 </head>
@@ -19,7 +19,7 @@
     <!-- Acceso: iniciar sesión / crear cuenta -->
     <section id="vista-acceso" aria-labelledby="titulo-acceso">
       <h1 id="titulo-acceso">Tu <span class="text-accent">cuenta.</span></h1>
-      <p class="lead">Crear la cuenta es gratis. La clave de licencia se introduce después, aquí o en la propia aplicación.</p>
+      <p class="lead">Crea tu cuenta o inicia sesión. Elige tu plan y paga de forma segura con Stripe; la licencia se activa automáticamente.</p>
       <div class="cuenta-tabs" role="tablist" aria-label="Acceso">
         <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Iniciar sesión</button>
         <button type="button" role="tab" id="tab-alta" aria-selected="false" aria-controls="form-alta">Crear cuenta</button>
@@ -41,7 +41,7 @@
         <label>Contraseña <small>(mínimo 8 caracteres)</small><input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="200"></label>
         <label>Repite la contraseña<input name="password2" type="password" autocomplete="new-password" required maxlength="200"></label>
         <label class="consentimiento"><input name="acepta_legal" type="checkbox" required aria-describedby="alta-info-privacidad"><span>He leído y acepto los <a href="../terminos/" target="_blank">Términos y condiciones</a> y la <a href="../privacidad/" target="_blank">Política de privacidad</a>, y declaro ser mayor de 18 años.</span></label>
-        <button class="button button-primary" type="submit">Crear cuenta gratis</button>
+        <button class="button button-primary" type="submit">Crear cuenta</button>
         <p class="cuenta-nota" id="alta-datos-nota">Tu ubicación es declarada por ti y solo se usa con fines estadísticos. Saber cómo nos conociste nos ayuda a mejorar la difusión del software. Al usar la aplicación, el servidor estima el tiempo conectado a partir de sus sesiones y latidos.</p>
         <p class="cuenta-nota" id="alta-info-privacidad"><strong>Protección de datos:</strong> el responsable es QuantPower Systems. Usamos tus datos para crear y gestionar tu cuenta y tu licencia, y para estadísticas internas. No los cedemos a terceros salvo a los proveedores que prestan el servicio. Puedes acceder, rectificar o suprimir tus datos y ejercer tus demás derechos en <a href="mailto:info@quantpowerbuilder.com">info@quantpowerbuilder.com</a>. Más información en la <a href="../privacidad/">Política de privacidad</a>.</p>
         <p class="cuenta-estado" role="status" aria-live="polite"></p>
@@ -79,15 +79,40 @@
       </div>
 
       <article class="cuenta-card" aria-labelledby="h-licencia">
-        <h2 id="h-licencia">Licencia <span class="cuenta-badge" id="lic-estado"></span></h2>
+        <h2 id="h-licencia">Plan y acceso <span class="cuenta-badge" id="lic-estado"></span></h2>
         <dl class="cuenta-datos" id="lic-datos"></dl>
-        <form id="form-clave" class="cuenta-form cuenta-inline" novalidate>
-          <label>Clave de licencia <small>(los guiones se añaden solos)</small><input name="clave" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="QPB-XXXX-XXXX-XXXX-XXXX"></label>
-          <button class="button button-primary" type="submit">Activar licencia</button>
+        <p class="cuenta-nota" id="lic-nota"></p>
+      </article>
+
+      <article class="cuenta-card" aria-labelledby="h-facturacion">
+        <h2 id="h-facturacion">Facturación <span class="cuenta-badge" id="fac-estado"></span></h2>
+        <dl class="cuenta-datos" id="fac-datos"></dl>
+        <p class="cuenta-estado" id="fac-mensaje" role="status" aria-live="polite"></p>
+        <div class="button-row">
+          <button class="button button-primary" type="button" id="btn-portal" hidden>Gestionar plan, tarjeta y facturas</button>
+        </div>
+        <p class="cuenta-nota" id="fac-nota"></p>
+      </article>
+
+      <article class="cuenta-card" aria-labelledby="h-contratar" id="card-contratar">
+        <h2 id="h-contratar">Contratar un plan</h2>
+        <form id="form-checkout" class="cuenta-form" novalidate>
+          <label>Plan<select name="plan" id="checkout-plan">
+            <option value="pro">Pro · Quant Power Builder</option>
+            <option value="ultra">Ultra · Quant Power Builder + Quant Power Manager</option>
+            <option value="live">Live · Quant Power Manager</option>
+          </select></label>
+          <label>Periodo<select name="periodo" id="checkout-periodo">
+            <option value="mensual">Mensual</option>
+            <option value="trimestral">Trimestral</option>
+            <option value="anual">Anual</option>
+            <option value="lifetime">Lifetime · pago único</option>
+          </select></label>
+          <p class="cuenta-nota" id="checkout-resumen"></p>
+          <button class="button button-primary" type="submit" id="btn-checkout">Continuar al pago seguro</button>
           <p class="cuenta-estado" role="status" aria-live="polite"></p>
         </form>
-        <p class="cuenta-estado ok" id="aviso-promo" role="status" hidden>Te hemos enviado una clave de licencia a tu correo. Revisa también la carpeta de spam y pégala arriba para activarla.</p>
-        <p class="cuenta-nota" id="lic-nota"></p>
+        <p class="cuenta-nota">El pago se realiza en Stripe. La licencia se activa automáticamente al confirmarse el pago. Los precios están en dólares estadounidenses; las suscripciones se renuevan hasta que las canceles.</p>
       </article>
 
       <article class="cuenta-card" aria-labelledby="h-discord">
@@ -135,7 +160,7 @@
       </article>
     </section>
 
-    <p class="cuenta-pie">¿Sin clave de licencia? Escribe a <a href="mailto:info@quantpowerbuilder.com">info@quantpowerbuilder.com</a>. Las licencias se entregan manualmente.</p>
+    <p class="cuenta-pie">¿Dudas con tu plan, tu tarjeta o una factura? Escribe a <a href="mailto:info@quantpowerbuilder.com">info@quantpowerbuilder.com</a>. Consulta también la <a href="../reembolsos/">política de reembolsos</a>.</p>
   </main>
 
   <footer class="site-footer">
