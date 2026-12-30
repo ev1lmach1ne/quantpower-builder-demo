@@ -19,6 +19,12 @@ function priceOf(card, period) {
   return Number.isFinite(price) ? price : null;
 }
 
+function regularOf(card, period) {
+  const raw = card.dataset[`regular${period[0].toUpperCase()}${period.slice(1)}`];
+  const price = raw ? Number(raw) : NaN;
+  return Number.isFinite(price) ? price : null;
+}
+
 // Ahorro de un periodo frente a pagar mes a mes: { amount, percent } o null.
 function savingOf(card, period) {
   const monthly = priceOf(card, "mensual");
@@ -90,6 +96,11 @@ function render(section, period) {
       if (texto) texto.textContent = period === "lifetime" ? "Comprar lifetime" : "Suscribirse";
     }
     const price = priceOf(card, period);
+    const regular = regularOf(card, period);
+    const before = card.querySelector("[data-pricing-before]");
+    const discount = card.querySelector(".pricing-discount");
+    if (discount) discount.hidden = regular === null;
+    if (before) before.textContent = regular === null ? "" : `${money.format(regular)} $`;
     if (price === null) {
       amount.classList.add("is-pending");
       value.textContent = "Precio por anunciar";

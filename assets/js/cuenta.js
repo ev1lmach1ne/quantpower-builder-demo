@@ -5,20 +5,13 @@
   // Fecha de los textos legales aceptados en el alta (privacidad/términos).
   const VERSION_LEGAL = '2026-12-27';
   const $ = (id) => document.getElementById(id);
-  const PLANES = {
-    pro: { nombre: 'Pro', producto: 'Quant Power Builder', precios: { mensual: 20, trimestral: 55, anual: 200, lifetime: 250 } },
-    ultra: { nombre: 'Ultra', producto: 'Quant Power Builder + Quant Power Manager', precios: { mensual: 30, trimestral: 80, anual: 300, lifetime: 375 } },
-    live: { nombre: 'Live', producto: 'Quant Power Manager', precios: { mensual: 20, trimestral: 55, anual: 200, lifetime: 250 } },
-  };
-  const PERIODOS = { mensual: 'Mensual', trimestral: 'Trimestral', anual: 'Anual', lifetime: 'Lifetime (pago único)' };
-  const consulta = new URLSearchParams(location.search);
-  const planPedido = consulta.get('plan');
-  const periodoPedido = consulta.get('periodo');
-  const checkoutEstado = consulta.get('checkout');
-  let reintentosCheckout = 0;
   const hashEntrada = new URLSearchParams(location.hash.slice(1));
+  const paramsEntrada = new URLSearchParams(location.search);
+  const retornoCheckout = paramsEntrada.get('checkout') || '';
+  const retornoTarjeta = paramsEntrada.get('tarjeta') || '';
+  const sessionTarjeta = paramsEntrada.get('session_id') || '';
   const rutaRetorno = (() => {
-    const retorno = new URLSearchParams(location.search).get('return');
+    const retorno = paramsEntrada.get('return');
     if (!retorno) return '';
     try {
       const destino = new URL(retorno, location.origin);
@@ -42,7 +35,9 @@
         .map((codigo) => [codigo, nombres ? nombres.of(codigo) : codigo])
         .sort((a, b) => a[1].localeCompare(b[1], 'es'));
       paises.push(['OTRO', 'Otra / no aparece en la lista']);
-      for (const [campo, opciones] of [['residencia', paises], ['provincia_es', datos.provincias_es.map((p) => [p, p])],
+      const paisesFiscales = paises.filter(([codigo]) => codigo !== 'OTRO');
+      for (const [campo, opciones] of [['residencia', paises], ['pais', paisesFiscales],
+        ['provincia_es', datos.provincias_es.map((p) => [p, p])],
         ['origen', Object.entries(datos.origenes)]]) {
         document.querySelectorAll(`select[name="${campo}"]`).forEach((select) => {
           opciones.forEach(([valor, etiqueta]) => select.add(new Option(etiqueta, valor)));
@@ -61,7 +56,7 @@
         alternar();
       });
       return datos;
-  }).catch(() => null);
+    }).catch(() => null);
   const provinciaDe = (f) => String(f.get(f.get('residencia') === 'ES' ? 'provincia_es' : 'provincia') || '');
 
   const exigirCatalogo = async () => {
@@ -106,16 +101,75 @@
     p.textContent = texto || '';
     p.className = 'cuenta-estado' + (tipo ? ' ' + tipo : '');
   };
+  const mensajeEn = (id, texto, tipo) => {
+    const p = $(id);
+    if (!p) return;
+    p.textContent = texto || '';
+    p.className = 'cuenta-estado' + (tipo ? ' ' + tipo : '');
+  };
+  const avisoCuenta = (texto, tipo) => mensajeEn('cuenta-aviso', texto, tipo);
   const fecha = (ts) => new Date(ts * 1000).toLocaleDateString('es-ES', { dateStyle: 'long' });
+  const textoRestante = (expira) => {
+    const segundos = Math.floor(Number(expira) - Date.now() / 1000);
+    if (!Number.isFinite(segundos) || segundos <= 0) return 'caducado';
+    const d = Math.floor(segundos / 86400);
+    const h = Math.floor((segundos % 86400) / 3600);
+    const m = Math.floor((segundos % 3600) / 60);
+    const s = segundos % 60;
+    const partes = [];
+    if (d > 0) partes.push(`${d} d`);
+    partes.push(`${h} h`, `${m} min`, `${String(s).padStart(2, '0')} s`);
+    return `quedan ${partes.join(' ')}`;
+  };
+  let temporizadorRestante = null;
+  const actualizarRestantes = () => {
+    document.querySelectorAll('[data-expira]').forEach((nodo) => {
+      const expira = Number(nodo.dataset.expira);
+      if (Number.isFinite(expira)) nodo.textContent = textoRestante(expira);
+    });
+  };
+  const programarRestantes = () => {
+    if (temporizadorRestante) { clearInterval(temporizadorRestante); temporizadorRestante = null; }
+    if (!document.querySelector('[data-expira]')) return;
+    actualizarRestantes();
+    temporizadorRestante = setInterval(actualizarRestantes, 1000);
+  };
+  const ponerConRestante = (el, texto, expira) => {
+    el.replaceChildren(document.createTextNode(texto));
+    if (expira) {
+      const resto = document.createElement('strong');
+      resto.className = 'cuenta-restante';
+      resto.dataset.expira = expira;
+      el.append(' · ', resto);
+    }
+  };
+  const fragmentoConRestante = (texto, expira) => {
+    const frag = document.createDocumentFragment();
+    frag.append(document.createTextNode(texto));
+    if (expira) {
+      const resto = document.createElement('strong');
+      resto.className = 'cuenta-restante';
+      resto.dataset.expira = expira;
+      frag.append(' · ', resto);
+    }
+    return frag;
+  };
   const hace = (ts) => {
     const m = Math.round((Date.now() / 1000 - ts) / 60);
     return m < 1 ? 'ahora' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`;
+  };
+  const urlStripe = (valor) => {
+    const url = new URL(valor);
+    if (url.protocol !== 'https:' || !(url.hostname === 'stripe.com' || url.hostname.endsWith('.stripe.com'))) {
+      throw new Error('Stripe devolvió una dirección no válida.');
+    }
+    return url.href;
   };
   // Envuelve un envío de formulario: bloquea el botón y muestra errores.
   const enviar = (form, accion) => form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const boton = form.querySelector('button[type="submit"]');
-    boton.disabled = true;
+    if (boton) boton.disabled = true;
     mensaje(form, 'Procesando…');
     try {
       await accion(new FormData(form), form);
@@ -123,7 +177,7 @@
       if (e.codigo === 'token') { cerrarSesion(); }
       else mensaje(form, e.message, 'error');
     } finally {
-      boton.disabled = false;
+      if (boton) boton.disabled = false;
     }
   });
 
@@ -141,24 +195,301 @@
     $('vista-acceso').hidden = true; $('vista-cuenta').hidden = true;
     $('vista-recuperar').hidden = true; $('vista-restablecer').hidden = false;
   };
-  const cerrarSesion = () => { guardarSesion(null); mostrarAcceso(); };
+  const cerrarSesion = () => {
+    if (temporizadorRestante) { clearInterval(temporizadorRestante); temporizadorRestante = null; }
+    guardarSesion(null);
+    mostrarAcceso();
+  };
 
-  function actualizarResumenCheckout() {
-    const form = $('form-checkout');
+  // Precios con el descuento de bienvenida del 50 % ya aplicado: [actual, antes].
+  const PRECIOS_PLAN = {
+    pro: { mensual: [10, 20], trimestral: [27.5, 55], anual: [100, 200], lifetime: [125, 250] },
+    ultra: { mensual: [15, 30], trimestral: [40, 80], anual: [150, 300], lifetime: [187.5, 375] },
+    live: { mensual: [10, 20], trimestral: [27.5, 55], anual: [100, 200], lifetime: [125, 250] },
+  };
+  const SUFIJO_PERIODO = { mensual: '/ mes', trimestral: '/ trimestre', anual: '/ año', lifetime: 'pago único' };
+  const numeroPrecio = (valor) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(valor);
+  const pintarPreciosPlan = () => {
+    const form = $('form-plan');
     if (!form) return;
-    const plan = PLANES[form.plan.value] || PLANES.pro;
-    const periodo = form.periodo.value;
-    const precio = plan.precios[periodo];
-    const sufijo = periodo === 'lifetime' ? 'pago único'
-      : periodo === 'mensual' ? 'al mes' : periodo === 'trimestral' ? 'por trimestre' : 'al año';
-    const resumen = $('checkout-resumen');
-    if (resumen) resumen.textContent = `${plan.nombre} · ${plan.producto} · ${PERIODOS[periodo] || periodo} · ${precio} $ ${sufijo}`;
-    const boton = $('btn-checkout');
-    if (boton) boton.textContent = periodo === 'lifetime' ? 'Comprar lifetime' : 'Suscribirse';
-  }
+    const periodo = form.elements.periodo ? form.elements.periodo.value : 'mensual';
+    for (const [plan, precios] of Object.entries(PRECIOS_PLAN)) {
+      const [actual, antes] = precios[periodo] || precios.mensual;
+      const nodo = form.querySelector(`[data-plan-precio="${plan}"]`);
+      if (nodo) nodo.textContent = `${numeroPrecio(actual)} $`;
+      const nodoAntes = form.querySelector(`[data-plan-antes="${plan}"]`);
+      if (nodoAntes) nodoAntes.textContent = `${numeroPrecio(antes)} $`;
+      const sufijo = form.querySelector(`[data-plan-sufijo="${plan}"]`);
+      if (sufijo) sufijo.textContent = SUFIJO_PERIODO[periodo] || '';
+    }
+    const elegido = form.elements.plan.value;
+    const precio = PRECIOS_PLAN[elegido] && PRECIOS_PLAN[elegido][periodo];
+    const nombre = elegido && form.querySelector(`[data-plan="${elegido}"] .plan-nombre`).textContent;
+    $('plan-resumen').textContent = precio ? `${nombre} · ${numeroPrecio(precio[0])} $ ${SUFIJO_PERIODO[periodo]}` : '';
+  };
+  // Etiqueta de cada tarjeta: el plan que ya tienes o el que aún no se vende.
+  const pintarChips = (planActual) => {
+    document.querySelectorAll('#form-plan [data-plan-chip]').forEach((chip) => {
+      const plan = chip.dataset.planChip;
+      const proximo = document.querySelector(`#form-plan input[name="plan"][value="${plan}"]`).dataset.proximamente === 'true';
+      chip.textContent = plan === planActual ? 'Tu plan' : proximo ? 'Próximamente' : '';
+      chip.classList.toggle('es-actual', plan === planActual);
+    });
+  };
+
+  // Selección de plan recibida desde la página de tarifas (?plan=...&periodo=...)
+  let seleccionUrlAplicada = false;
+  const aplicarSeleccionUrl = () => {
+    if (seleccionUrlAplicada) return;
+    const form = $('form-plan');
+    const plan = paramsEntrada.get('plan');
+    const periodo = paramsEntrada.get('periodo');
+    if (plan && ['pro', 'ultra', 'live'].includes(plan)) {
+      const radio = form.querySelector(`input[name="plan"][value="${plan}"]`);
+      if (radio && !radio.disabled) radio.checked = true;
+      seleccionUrlAplicada = true;
+    }
+    if (periodo && ['mensual', 'trimestral', 'anual', 'lifetime'].includes(periodo)) {
+      form.elements.periodo.value = periodo;
+      seleccionUrlAplicada = true;
+    }
+  };
+
+  const pintarPlan = (p) => {
+    const form = $('form-plan');
+    const aviso = $('plan-aviso');
+    const fact = p.facturacion || {};
+    const pagos = p.pagos || {};
+    const lic = p.licencia || {};
+    const sub = fact.suscripcion;
+    const configurado = Boolean(fact.configurado ?? pagos.configurado);
+    const radios = [...form.querySelectorAll('input[name="plan"]')];
+    const selectPeriodo = form.elements.periodo;
+    const boton = form.querySelector('button[type="submit"]');
+    const opcionLifetime = selectPeriodo ? form.querySelector('input[name="periodo"][value="lifetime"]') : null;
+    const esProximamente = (r) => r.dataset.proximamente === 'true';
+    radios.forEach((r) => { r.disabled = esProximamente(r); });
+    if (opcionLifetime) opcionLifetime.disabled = false;
+
+    const subActiva = Boolean(sub && sub.activa);
+    const lifetimeActivo = lic.estado === 'activa' && Boolean(lic.lifetime);
+    const expirable = lic.estado === 'activa' && !lic.lifetime && Boolean(lic.expira);
+    let bloqueo = '';
+    let info = '';
+    if (lifetimeActivo) {
+      bloqueo = 'Tu cuenta ya tiene una licencia de por vida activa. No necesitas comprar otro plan.';
+    } else if (!configurado) {
+      bloqueo = 'El pago con tarjeta aún no está disponible. Si tienes una clave de licencia, actívala en «Licencia y plan».';
+    } else if (subActiva) {
+      const planActual = String(sub.plan || lic.plan_codigo || '').trim().toLowerCase();
+      radios.forEach((r) => { r.checked = (r.value === planActual); r.disabled = (r.value !== planActual); });
+      if (opcionLifetime) opcionLifetime.disabled = true;
+      if (selectPeriodo && selectPeriodo.value === 'lifetime') selectPeriodo.value = sub.periodo || 'mensual';
+      info = `Tienes una suscripción activa de ${sub.plan_nombre || planActual || 'tu plan'}. Puedes ampliar tiempo con el mismo plan (se sumará a tu vigencia) o cambiar de plan desde «Abrir portal de Stripe» en Facturación.`;
+      if (boton) boton.textContent = 'Ampliar tiempo';
+    } else if (expirable) {
+      const planActual = String(lic.plan_codigo || '').trim().toLowerCase();
+      radios.forEach((r) => { if (r.value === planActual) r.disabled = false; });
+      if (!seleccionUrlAplicada && planActual && radios.some((r) => r.value === planActual)) {
+        radios.forEach((r) => { r.checked = (r.value === planActual); });
+      }
+      if (opcionLifetime) opcionLifetime.disabled = true;
+      if (selectPeriodo && selectPeriodo.value === 'lifetime') selectPeriodo.value = 'mensual';
+      info = 'Puedes ampliar tu licencia actual: el tiempo comprado se sumará a su fecha de vigencia.';
+      if (boton) boton.textContent = 'Continuar al pago';
+    } else {
+      if (!radios.some((r) => r.checked && !r.disabled)) {
+        const pro = radios.find((r) => r.value === 'pro');
+        if (pro) pro.checked = true;
+      }
+      if (boton) boton.textContent = 'Continuar al pago';
+    }
+    pintarChips(lic.estado === 'activa' ? String((subActiva && sub.plan) || lic.plan_codigo || '').trim().toLowerCase() : '');
+    pintarPreciosPlan();
+    const texto = bloqueo || info;
+    form.hidden = Boolean(bloqueo);
+    aviso.hidden = !texto;
+    aviso.textContent = texto;
+  };
+
+  const pintarFacturacion = (p) => {
+    const fact = p.facturacion || {};
+    const pagos = { ...(p.pagos || {}), ...fact };
+    const configurado = Boolean(pagos.configurado);
+    const lic = p.licencia || {};
+    const sub = pagos.suscripcion || null;
+    const fiscal = pagos.fiscal || {};
+
+    const filaResumen = (clave, valor) => {
+      const dt = document.createElement('dt'); dt.textContent = clave;
+      const dd = document.createElement('dd');
+      if (valor instanceof Node) dd.appendChild(valor); else dd.textContent = valor;
+      $('facturacion-resumen').append(dt, dd);
+    };
+    $('facturacion-resumen').replaceChildren();
+    const plan = lic.estado === 'activa'
+      ? [lic.plan, ...(lic.otras || []).map((o) => o.plan)].join(' + ')
+      : 'Sin licencia activa';
+    filaResumen('Plan', plan);
+    const estados = { activa: 'Activa', sin_licencia: 'Sin licencia', caducada: 'Caducada', revocada: 'Revocada' };
+    let estado = estados[lic.estado] || lic.estado || 'Sin licencia';
+    if (sub && sub.activa && sub.cancel_at_period_end) estado += ' · cancelación programada';
+    filaResumen('Estado', estado);
+    if (sub && sub.activa) {
+      const prox = sub.expira_base || sub.expira;
+      if (sub.cancel_at_period_end) {
+        filaResumen('Facturación', fragmentoConRestante(
+          'No se renovará · acceso hasta el ' + (sub.expira ? fecha(sub.expira) : 'final del periodo'), sub.expira));
+      } else if (sub.extension_dias && sub.expira) {
+        filaResumen('Facturación', fragmentoConRestante(
+          'Renovación automática el ' + (prox ? fecha(prox) : '—') + ' · acceso ampliado hasta el ' + fecha(sub.expira),
+          sub.expira));
+      } else if (sub.expira) {
+        filaResumen('Facturación', fragmentoConRestante(
+          'Renovación automática el ' + fecha(prox || sub.expira), sub.expira));
+      } else {
+        filaResumen('Facturación', 'Suscripción activa');
+      }
+    } else if (lic.estado === 'activa') {
+      if (lic.lifetime) filaResumen('Facturación', 'Pago único (lifetime)');
+      else if (lic.expira) filaResumen('Facturación', fragmentoConRestante('Acceso hasta el ' + fecha(lic.expira), lic.expira));
+      else filaResumen('Facturación', 'Sin renovación automática');
+    } else {
+      filaResumen('Facturación', 'Sin suscripción activa');
+    }
+    if (fiscal.numero) filaResumen('Documento fiscal', `${String(fiscal.tipo || '').toUpperCase()} · ${fiscal.numero}`);
+    $('pagos-no-configurado').hidden = configurado;
+
+    const tarjeta = pagos.tarjeta;
+    $('tarjeta-info').textContent = tarjeta
+      ? `${tarjeta.marca} •••• ${tarjeta.ultimos4}${tarjeta.expira ? ' · caduca ' + tarjeta.expira : ''}`
+      : 'Sin tarjeta guardada';
+    $('btn-tarjeta').textContent = tarjeta ? 'Cambiar tarjeta' : 'Añadir tarjeta';
+    $('btn-tarjeta').disabled = !configurado;
+    $('btn-portal').hidden = !pagos.portal;
+    $('btn-portal').disabled = !configurado;
+
+    const activa = Boolean(sub && sub.activa);
+    const programada = Boolean(activa && sub.cancel_at_period_end);
+    const nombrePlan = sub && (sub.plan_nombre || sub.plan) ? ` ${sub.plan_nombre || sub.plan}` : '';
+    if (programada) {
+      ponerConRestante($('cancelar-info'),
+        `Suscripción${nombrePlan} cancelada. Mantienes el acceso hasta el ${sub.expira ? fecha(sub.expira) : 'final del periodo pagado'} y no se harán nuevos cargos.`,
+        sub.expira);
+      $('btn-cancelar').hidden = true;
+      $('btn-reanudar').hidden = false;
+      $('btn-reanudar').disabled = !configurado;
+    } else if (activa) {
+      const prox = sub.expira_base || sub.expira;
+      const extra = sub.extension_dias && sub.expira ? ` Acceso ampliado hasta el ${fecha(sub.expira)}.` : '';
+      ponerConRestante($('cancelar-info'),
+        `Suscripción${nombrePlan} activa${prox ? ' · próxima renovación: ' + fecha(prox) : ''}.${extra} Puedes ampliar tiempo en «Cuenta, plan y acceso» o cancelarla cuando quieras: mantendrás el acceso hasta el final del periodo ya pagado.`,
+        sub.expira);
+      $('btn-cancelar').hidden = false;
+      $('btn-reanudar').hidden = true;
+      $('btn-cancelar').disabled = !configurado;
+    } else if (lic.estado === 'activa') {
+      $('cancelar-info').textContent = lic.lifetime
+        ? 'Tu licencia es de pago único (lifetime): no hay ninguna suscripción que cancelar.'
+        : 'Tu licencia no tiene cobros recurrentes.';
+      $('btn-cancelar').hidden = true;
+      $('btn-reanudar').hidden = true;
+    } else {
+      $('cancelar-info').textContent = 'No tienes ninguna suscripción activa.';
+      $('btn-cancelar').hidden = true;
+      $('btn-reanudar').hidden = true;
+    }
+
+    const ff = $('form-fiscal');
+    const poner = (nombre, valor) => { if (ff.elements[nombre]) ff.elements[nombre].value = valor || ''; };
+    poner('tipo', fiscal.tipo || 'nif');
+    poner('numero', fiscal.numero);
+    poner('nombre', fiscal.nombre || (!fiscal.numero ? (p.nombre || p.empresa || '') : ''));
+    poner('direccion', fiscal.direccion);
+    poner('ciudad', fiscal.ciudad);
+    poner('cp', fiscal.cp);
+    catalogoListo.then(() => {
+      const pais = fiscal.pais || (p.residencia && p.residencia !== 'OTRO' ? p.residencia : '');
+      if (ff.elements.pais) ff.elements.pais.value = pais;
+    }).catch((e) => console.error(e));
+  };
+
+  const CERO_DECIMALES = new Set(['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF']);
+  const importeFactura = (centimos, moneda) => {
+    const m = String(moneda || 'USD').toUpperCase();
+    const valor = CERO_DECIMALES.has(m) ? Number(centimos || 0) : Number(centimos || 0) / 100;
+    try {
+      return new Intl.NumberFormat('es-ES', { style: 'currency', currency: m }).format(valor);
+    } catch (e) {
+      return `${valor.toFixed(2)} ${m}`;
+    }
+  };
+  const estadosFactura = { paid: 'Pagada', open: 'Pendiente', draft: 'Borrador', void: 'Anulada', uncollectible: 'Impagada' };
+  const pintarFacturas = (facturas) => {
+    const ul = $('lista-facturas');
+    ul.replaceChildren();
+    if (!facturas.length) {
+      const li = document.createElement('li');
+      li.className = 'cuenta-factura-vacia';
+      li.textContent = 'Aún no hay facturas de cobros.';
+      ul.appendChild(li);
+      return;
+    }
+    facturas.forEach((f) => {
+      const li = document.createElement('li');
+      li.className = 'cuenta-factura';
+      const datos = document.createElement('div');
+      datos.className = 'cuenta-factura-datos';
+      const titulo = document.createElement('strong');
+      titulo.textContent = `Factura ${f.numero || f.id || ''}`.trim();
+      datos.appendChild(titulo);
+      const detalle = document.createElement('span');
+      const partes = [];
+      if (f.fecha) partes.push(fecha(f.fecha));
+      partes.push(importeFactura(f.importe, f.moneda));
+      if (f.descripcion) partes.push(f.descripcion);
+      detalle.textContent = partes.join(' · ');
+      datos.appendChild(detalle);
+      const estado = document.createElement('span');
+      estado.className = 'cuenta-badge ' + (f.estado === 'paid' ? 'activa' : 'sin_licencia');
+      estado.textContent = estadosFactura[f.estado] || f.estado || 'Emitida';
+      datos.appendChild(estado);
+      li.appendChild(datos);
+      const acciones = document.createElement('div');
+      acciones.className = 'button-row';
+      const enlace = (href, texto, clase) => {
+        const a = document.createElement('a');
+        a.className = 'button button-small ' + clase;
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = texto;
+        acciones.appendChild(a);
+      };
+      if (f.pdf) enlace(f.pdf, 'Descargar factura', 'button-outline');
+      if (f.url) enlace(f.url, 'Ver factura', 'button-quiet');
+      if (acciones.children.length) li.appendChild(acciones);
+      ul.appendChild(li);
+    });
+  };
+  const cargarFacturas = async () => {
+    if (!sesion) return;
+    mensajeEn('facturas-estado', '');
+    try {
+      const datos = await conToken('/api/cuenta/facturacion/facturas');
+      if (!sesion) return;
+      pintarFacturas(datos.facturas || []);
+      if (datos.aviso) mensajeEn('facturas-estado', datos.aviso, 'error');
+    } catch (e) {
+      if (e.codigo === 'token') { cerrarSesion(); return; }
+      mensajeEn('facturas-estado', e.message, 'error');
+    }
+  };
 
   const pintarPerfil = (p) => {
     $('cuenta-email').textContent = p.email;
+    const avatar = $('cuenta-avatar');
+    if (avatar) avatar.textContent = String(p.email || 'Q').trim().slice(0, 1).toUpperCase() || 'Q';
     const discord = p.discord || {};
     $('btn-discord-vincular').hidden = Boolean(discord.vinculado);
     $('btn-discord-vincular').disabled = !discord.disponible;
@@ -174,102 +505,44 @@
     $('discord-estado').textContent = discord.vinculado
       ? `${discord.nombre || 'Cuenta de Discord'} · ${estadosDiscord[discord.estado] || 'Sincronización pendiente.'}`
       : discord.disponible ? 'Tu cuenta de Discord todavía no está vinculada.' : 'La vinculación con Discord estará disponible cuando el equipo complete la configuración.';
-    const lic = p.licencia || {};
+    const lic = p.licencia;
     const etiquetas = { activa: 'Activa', sin_licencia: 'Sin licencia', caducada: 'Caducada', revocada: 'Revocada' };
-    $('lic-estado').textContent = etiquetas[lic.estado] || lic.estado || 'Sin licencia';
-    $('lic-estado').className = 'cuenta-badge ' + (lic.estado || 'sin_licencia');
+    $('lic-estado').textContent = etiquetas[lic.estado] || lic.estado;
+    $('lic-estado').className = 'cuenta-badge ' + lic.estado;
     const datos = $('lic-datos');
     datos.replaceChildren();
-    const filaEn = (dl, k, v) => {
+    const fila = (k, v) => {
       const dt = document.createElement('dt'); dt.textContent = k;
-      const dd = document.createElement('dd'); dd.textContent = v;
-      dl.append(dt, dd);
+      const dd = document.createElement('dd');
+      if (v instanceof Node) dd.appendChild(v); else dd.textContent = v;
+      datos.append(dt, dd);
+      return dd;
     };
-    if (lic.plan) filaEn(datos, 'Plan', lic.plan + (lic.productos && lic.productos.length ? ' · ' + lic.productos.join(' + ') : ''));
+    if (lic.clave) fila('Clave', lic.clave);
     if (lic.estado === 'activa') {
-      if (lic.suscripcion) {
-        filaEn(datos, 'Suscripción', lic.cancel_at_period_end ? 'Cancelación programada' : 'Activa');
-        filaEn(datos, 'Vigente hasta', lic.expira ? fecha(lic.expira) : '—');
-      } else if (lic.lifetime || !lic.expira) {
-        filaEn(datos, 'Licencia', 'Lifetime · sin caducidad');
+      if (lic.productos) fila('Plan', [lic.plan, ...(lic.otras || []).map((o) => o.plan)].join(' + ') + ' · abre ' + lic.productos.join(' y '));
+      if (lic.expira) {
+        fila('Vigencia', fragmentoConRestante('Hasta el ' + fecha(lic.expira), lic.expira));
       } else {
-        filaEn(datos, 'Vigencia', 'hasta el ' + fecha(lic.expira));
+        fila('Vigencia', 'sin caducidad');
       }
-      filaEn(datos, 'Equipos', String(lic.max_equipos || 2));
-    } else if (lic.expira) {
-      filaEn(datos, 'Vigencia', 'hasta el ' + fecha(lic.expira));
+      if (lic.suscripcion && lic.cancel_at_period_end) fila('Renovación', 'cancelada al final del periodo');
+      fila('Equipos', String(lic.max_equipos));
     }
+    // Con licencia activa también se puede añadir una clave de otro programa (Pro + Live).
+    const ampliable = lic.estado === 'activa' && lic.completa === false;
+    const necesitaClave = lic.estado !== 'activa' || ampliable;
+    $('form-clave').hidden = !necesitaClave;
     $('lic-nota').textContent = lic.estado === 'activa'
       ? 'Ya puedes iniciar sesión en la aplicación con tu correo y contraseña.'
+        + (ampliable ? ' Si tienes una clave para otro programa, añádela aquí.' : '')
       : lic.estado === 'sin_licencia'
-        ? 'Tu cuenta no tiene una licencia activa. Elige un plan abajo para poder entrar en la aplicación.'
-        : lic.estado === 'caducada'
-          ? 'Tu suscripción o licencia ha caducado. Renueva abajo o desde Facturación para volver a entrar.'
-          : 'Tu licencia no está activa. Elige un plan o escribe a info@quantpowerbuilder.com.';
-
-    const pagos = p.pagos || {};
-    const facDatos = $('fac-datos');
-    facDatos.replaceChildren();
-    const tarjeta = pagos.tarjeta
-      ? `${pagos.tarjeta.marca} ···· ${pagos.tarjeta.ultimos4}${pagos.tarjeta.expira ? ' · ' + pagos.tarjeta.expira : ''}`
-      : '';
-    const esSuscripcion = Boolean(lic.suscripcion || lic.origen === 'stripe_suscripcion');
-    const esLifetime = Boolean(lic.lifetime || lic.origen === 'lifetime' || lic.origen === 'stripe_lifetime');
-    const activa = lic.estado === 'activa';
-    if (esSuscripcion) {
-      filaEn(facDatos, 'Plan', (lic.plan || '—') + (lic.periodo ? ' · ' + (PERIODOS[lic.periodo] || lic.periodo) : ''));
-      filaEn(facDatos, 'Estado', !activa ? (etiquetas[lic.estado] || lic.estado)
-        : lic.cancel_at_period_end ? 'Cancelación programada' : 'Activa');
-      if (lic.expira) filaEn(facDatos, lic.cancel_at_period_end ? 'Acceso hasta' : 'Próxima renovación', fecha(lic.expira));
-      if (tarjeta) filaEn(facDatos, 'Tarjeta', tarjeta);
-      $('fac-estado').textContent = !activa ? (etiquetas[lic.estado] || lic.estado)
-        : lic.cancel_at_period_end ? 'Cancelación programada' : 'Activa';
-      $('fac-estado').className = 'cuenta-badge ' + (activa ? 'activa' : (lic.estado || 'sin_licencia'));
-      $('fac-nota').textContent = 'Desde el portal seguro de Stripe puedes cambiar de plan, actualizar la tarjeta, descargar facturas o cancelar la suscripción. Si cancelas, mantienes el acceso hasta el final del periodo.';
-    } else if (esLifetime && activa) {
-      filaEn(facDatos, 'Plan', lic.plan || '—');
-      filaEn(facDatos, 'Modalidad', 'Licencia lifetime');
-      filaEn(facDatos, 'Renovación', 'No requiere suscripción ni tarjeta');
-      $('fac-estado').textContent = 'Lifetime';
-      $('fac-estado').className = 'cuenta-badge activa';
-      $('fac-nota').textContent = 'Tu licencia lifetime no caduca y no necesita renovación. Para facturas o datos de pago, usa el portal si está disponible.';
-    } else {
-      filaEn(facDatos, 'Suscripción', 'Sin suscripción activa');
-      $('fac-estado').textContent = 'Sin suscripción';
-      $('fac-estado').className = 'cuenta-badge sin_licencia';
-      $('fac-nota').textContent = 'Elige un plan abajo para contratar. El pago se realiza en Stripe y la licencia se activa automáticamente.';
-    }
-    $('btn-portal').hidden = !pagos.portal;
-    $('btn-portal').disabled = false;
-
-    const suscripcionActiva = esSuscripcion && activa;
-    const lifetimeCompleto = esLifetime && activa && lic.completa;
-    $('card-contratar').hidden = suscripcionActiva || lifetimeCompleto;
-    if (!suscripcionActiva && !lifetimeCompleto) {
-      const fCheckout = $('form-checkout');
-      const plan = PLANES[planPedido] ? planPedido : (PLANES[fCheckout.plan.value] ? fCheckout.plan.value : 'pro');
-      const periodo = PERIODOS[periodoPedido] ? periodoPedido : (PERIODOS[fCheckout.periodo.value] ? fCheckout.periodo.value : 'mensual');
-      fCheckout.plan.value = plan;
-      fCheckout.periodo.value = periodo;
-      actualizarResumenCheckout();
-    }
-    if (checkoutEstado === 'success') {
-      $('fac-mensaje').textContent = activa
-        ? 'Pago completado. Tu licencia ya está activa.'
-        : 'Pago completado. Estamos activando tu licencia; actualiza en unos segundos.';
-      $('fac-mensaje').className = 'cuenta-estado ok';
-      if (!activa && reintentosCheckout < 3) {
-        reintentosCheckout += 1;
-        setTimeout(() => { cargarCuenta(); }, 2500);
-      }
-    } else if (checkoutEstado === 'cancel') {
-      $('fac-mensaje').textContent = 'Pago cancelado. No se ha realizado ningún cargo.';
-      $('fac-mensaje').className = 'cuenta-estado';
-    }
+        ? 'Elige un plan aquí abajo o, si ya tienes una clave de licencia, actívala.'
+        : 'Tu licencia ya no es válida. Puedes activar una clave nueva.';
     const f = $('form-perfil');
     $('perfil-pendiente').hidden = Boolean(p.residencia);
     try {
-      f.nombre.value = p.nombre; f.empresa.value = p.empresa; f.ciudad.value = p.ciudad || '';
+      f.nombre.value = p.nombre || ''; f.empresa.value = p.empresa || ''; f.ciudad.value = p.ciudad || '';
       catalogoListo.then(() => {
         f.residencia.value = p.residencia || '';
         if (f.alternarProvincia) f.alternarProvincia();
@@ -288,6 +561,9 @@
       const u = document.createElement('span'); u.textContent = e.conectado ? 'conectado' : hace(e.ultimo); if (e.conectado) u.className = 'on';
       li.append(n, u); ul.appendChild(li);
     });
+    pintarPlan(p);
+    pintarFacturacion(p);
+    programarRestantes();
   };
 
   const cargarCuenta = async () => {
@@ -302,11 +578,45 @@
     // un fallo al dibujar la ficha NO debe parecer un login fallido (antes volvía al acceso en silencio)
     try { pintarPerfil(perfil); } catch (e) { console.error('No se pudo dibujar la cuenta:', e); }
     $('vista-acceso').hidden = true; $('vista-cuenta').hidden = false;
+    cargarFacturas();
   };
   const iniciar = (datos) => {
     guardarSesion({ token: datos.token, exp: datos.exp });
     if (volverASoporte()) return Promise.resolve();
-    return cargarCuenta();
+    return cargarCuenta().then(() => procesarRetornos());
+  };
+
+  const limpiarUrlRetorno = () => {
+    const url = new URL(location.href);
+    let cambio = false;
+    for (const clave of ['checkout', 'tarjeta', 'session_id']) {
+      if (url.searchParams.has(clave)) { url.searchParams.delete(clave); cambio = true; }
+    }
+    if (cambio) history.replaceState(null, '', url.pathname + url.search + url.hash);
+  };
+  const procesarRetornos = async () => {
+    if (!retornoCheckout && !retornoTarjeta) return;
+    limpiarUrlRetorno();
+    if (!sesion) return;
+    if (retornoCheckout === 'success') {
+      avisoCuenta('Pago completado. La licencia se activa automáticamente cuando Stripe confirma el cobro; si aún no aparece, se actualizará en unos segundos.');
+      setTimeout(() => { if (sesion) cargarCuenta(); }, 2500);
+    } else if (retornoCheckout === 'cancel') {
+      avisoCuenta('Pago cancelado. No se ha realizado ningún cargo.');
+    }
+    if (retornoTarjeta === 'ok' && sessionTarjeta) {
+      mensajeEn('tarjeta-estado', 'Guardando tarjeta…');
+      try {
+        await conToken('/api/cuenta/facturacion/tarjeta/confirmar', { session_id: sessionTarjeta });
+        await cargarCuenta();
+        mensajeEn('tarjeta-estado', 'Tarjeta guardada. Se usará en las próximas renovaciones.', 'ok');
+      } catch (e) {
+        if (e.codigo === 'token') { cerrarSesion(); return; }
+        mensajeEn('tarjeta-estado', e.message, 'error');
+      }
+    } else if (retornoTarjeta === 'cancel') {
+      mensajeEn('tarjeta-estado', 'No se ha guardado ninguna tarjeta.');
+    }
   };
 
   // ---- pestañas ------------------------------------------------------------
@@ -317,7 +627,7 @@
   };
   $('tab-login').addEventListener('click', () => pestana('login'));
   $('tab-alta').addEventListener('click', () => pestana('alta'));
-  if (location.hash === '#crear' || planPedido) pestana('alta');
+  if (location.hash === '#crear' || paramsEntrada.get('plan')) pestana('alta');
 
   // ---- formularios ---------------------------------------------------------
   enviar($('form-login'), async (f, form) => {
@@ -343,37 +653,81 @@
       acepta_legal: true, version_legal: VERSION_LEGAL });
     form.reset();
     if (form.alternarProvincia) form.alternarProvincia();
-    if (datos.pendiente) {            // servidor sin disponible: no se creó la cuenta
-      mensaje(form, datos.mensaje || 'No se pudo crear la cuenta. Inténtalo de nuevo más tarde.', 'error');
+    if (datos.pendiente) {            // servidor apagado: el buzón guardó el correo, sin cuenta todavía
+      mensaje(form, datos.mensaje || 'El servidor no está disponible. Inténtalo de nuevo más tarde.', 'error');
       return;
     }
     mensaje(form, '');
     await iniciar(datos);
   });
 
-  $('form-checkout').plan.addEventListener('change', actualizarResumenCheckout);
-  $('form-checkout').periodo.addEventListener('change', actualizarResumenCheckout);
-  actualizarResumenCheckout();
-  enviar($('form-checkout'), async (f) => {
+  // ---- clave de licencia: los guiones se añaden solos al teclear o pegar ----------
+  const PREFIJO = 'QPB';
+  const formatearClave = (texto) => {
+    const limpio = String(texto).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!limpio) return '';
+    if (PREFIJO.startsWith(limpio)) return limpio;            // «Q», «QP», «QPB» a medio escribir
+    const cuerpo = (limpio.startsWith(PREFIJO) ? limpio.slice(PREFIJO.length) : limpio).slice(0, 16);
+    const grupos = cuerpo.match(/.{1,4}/g) || [];
+    return PREFIJO + (grupos.length ? '-' + grupos.join('-') : '');
+  };
+  const campoClave = $('form-clave').elements.clave;
+  campoClave.addEventListener('input', () => {
+    const antes = campoClave.value;
+    const caretAlFinal = campoClave.selectionStart === antes.length;
+    // letras/dígitos a la izquierda del cursor (para recolocarlo tras reformatear)
+    const previos = antes.slice(0, campoClave.selectionStart).toUpperCase().replace(/[^A-Z0-9]/g, '').length;
+    const despues = formatearClave(antes);
+    if (despues === antes) return;
+    campoClave.value = despues;
+    let pos = despues.length;
+    if (!caretAlFinal) {
+      const anadidoPrefijo = !antes.toUpperCase().replace(/[^A-Z0-9]/g, '').startsWith(PREFIJO)
+        && despues.startsWith(PREFIJO) ? PREFIJO.length : 0;
+      let vistos = 0;
+      pos = 0;
+      while (pos < despues.length && vistos < previos + anadidoPrefijo) {
+        if (/[A-Z0-9]/.test(despues[pos])) vistos++;
+        pos++;
+      }
+    }
+    try { campoClave.setSelectionRange(pos, pos); } catch (e) { /* tipos de campo sin selección */ }
+  });
+
+  enviar($('form-clave'), async (f, form) => {
+    const clave = String(f.get('clave')).trim().toUpperCase();
+    if (!clave) throw new Error('Introduce tu clave de licencia.');
+    await conToken('/api/cuenta/activar', { clave });
+    form.reset();
+    await cargarCuenta();
+    mensaje(form, 'Licencia activada.', 'ok');
+  });
+
+  aplicarSeleccionUrl();
+  pintarPreciosPlan();
+  $('form-plan').addEventListener('change', pintarPreciosPlan);
+  enviar($('form-plan'), async (f) => {
     const plan = String(f.get('plan') || '');
     const periodo = String(f.get('periodo') || '');
+    if (!plan) throw new Error('Selecciona un plan.');
     const datos = await conToken('/api/cuenta/checkout', { plan, periodo });
-    location.assign(datos.url);
+    location.assign(urlStripe(datos.url));
   });
-  $('btn-portal').addEventListener('click', async () => {
-    const boton = $('btn-portal');
-    boton.disabled = true;
-    $('fac-mensaje').textContent = 'Abriendo el portal de facturación…';
-    $('fac-mensaje').className = 'cuenta-estado';
-    try {
-      const datos = await conToken('/api/cuenta/facturacion/portal');
-      location.assign(datos.url);
-    } catch (e) {
-      if (e.codigo === 'token') { cerrarSesion(); return; }
-      $('fac-mensaje').textContent = e.message;
-      $('fac-mensaje').className = 'cuenta-estado error';
-      boton.disabled = false;
-    }
+
+  enviar($('form-fiscal'), async (f, form) => {
+    const numero = String(f.get('numero') || '').trim();
+    if (!numero) throw new Error('Introduce el número de NIF, DNI u otro documento fiscal.');
+    const datos = await conToken('/api/cuenta/facturacion/datos-fiscales', {
+      tipo: String(f.get('tipo') || ''),
+      numero,
+      nombre: String(f.get('nombre') || ''),
+      direccion: String(f.get('direccion') || ''),
+      ciudad: String(f.get('ciudad') || ''),
+      cp: String(f.get('cp') || ''),
+      pais: String(f.get('pais') || ''),
+    });
+    await cargarCuenta();
+    mensaje(form, datos.aviso || 'Datos fiscales guardados. Se aplicarán a las próximas facturas.', 'ok');
   });
 
   enviar($('form-perfil'), async (f, form) => {
@@ -419,6 +773,84 @@
 
   $('btn-salir').addEventListener('click', cerrarSesion);
 
+  // ---- pestañas de Mi cuenta ------------------------------------------------
+  const pestanasCuenta = {
+    cuenta: ['tab-cuenta', 'seccion-acceso'],
+    facturacion: ['tab-facturacion', 'seccion-facturacion'],
+    ajustes: ['tab-ajustes', 'seccion-ajustes'],
+  };
+  const pestanaCuenta = (cual) => {
+    const elegida = Object.prototype.hasOwnProperty.call(pestanasCuenta, cual) ? cual : 'cuenta';
+    for (const [clave, [idTab, idPanel]] of Object.entries(pestanasCuenta)) {
+      const activa = clave === elegida;
+      const tab = $(idTab), panel = $(idPanel);
+      if (tab) tab.setAttribute('aria-selected', String(activa));
+      if (panel) panel.hidden = !activa;
+    }
+  };
+  for (const [clave, [idTab]] of Object.entries(pestanasCuenta)) {
+    const tab = $(idTab);
+    if (tab) tab.addEventListener('click', () => pestanaCuenta(clave));
+  }
+  pestanaCuenta(location.hash === '#facturacion' ? 'facturacion' : location.hash === '#ajustes' ? 'ajustes' : 'cuenta');
+
+  // ---- facturación: tarjeta, cancelación y portal de Stripe ---------------
+  $('btn-tarjeta').addEventListener('click', async () => {
+    const boton = $('btn-tarjeta');
+    boton.disabled = true;
+    mensajeEn('tarjeta-estado', 'Abriendo Stripe para añadir la tarjeta…');
+    try {
+      const datos = await conToken('/api/cuenta/facturacion/tarjeta');
+      location.assign(urlStripe(datos.url));
+    } catch (e) {
+      if (e.codigo === 'token') { cerrarSesion(); return; }
+      mensajeEn('tarjeta-estado', e.message, 'error');
+      boton.disabled = false;
+    }
+  });
+  $('btn-portal').addEventListener('click', async () => {
+    const boton = $('btn-portal');
+    boton.disabled = true;
+    mensajeEn('tarjeta-estado', 'Abriendo el portal de Stripe…');
+    try {
+      const datos = await conToken('/api/cuenta/facturacion/portal');
+      location.assign(urlStripe(datos.url));
+    } catch (e) {
+      if (e.codigo === 'token') { cerrarSesion(); return; }
+      mensajeEn('tarjeta-estado', e.message, 'error');
+      boton.disabled = false;
+    }
+  });
+  $('btn-cancelar').addEventListener('click', async () => {
+    if (!confirm('¿Cancelar la suscripción? Mantendrás el acceso hasta el final del periodo ya pagado y no se harán nuevos cargos.')) return;
+    const boton = $('btn-cancelar');
+    boton.disabled = true;
+    mensajeEn('cancelar-estado', 'Cancelando la suscripción…');
+    try {
+      await conToken('/api/cuenta/facturacion/cancelar', { inmediato: false });
+      await cargarCuenta();
+      mensajeEn('cancelar-estado', 'Suscripción cancelada. Mantienes el acceso hasta el final del periodo pagado.', 'ok');
+    } catch (e) {
+      if (e.codigo === 'token') { cerrarSesion(); return; }
+      mensajeEn('cancelar-estado', e.message, 'error');
+      boton.disabled = false;
+    }
+  });
+  $('btn-reanudar').addEventListener('click', async () => {
+    const boton = $('btn-reanudar');
+    boton.disabled = true;
+    mensajeEn('cancelar-estado', 'Reanudando la suscripción…');
+    try {
+      await conToken('/api/cuenta/facturacion/reanudar');
+      await cargarCuenta();
+      mensajeEn('cancelar-estado', 'Suscripción reanudada. Se renovará de nuevo al final del periodo.', 'ok');
+    } catch (e) {
+      if (e.codigo === 'token') { cerrarSesion(); return; }
+      mensajeEn('cancelar-estado', e.message, 'error');
+      boton.disabled = false;
+    }
+  });
+
   $('btn-discord-vincular').addEventListener('click', async () => {
     const boton = $('btn-discord-vincular');
     boton.disabled = true;
@@ -459,6 +891,7 @@
     if (volverASoporte()) return;
     cargarCuenta().then(() => {
       if (retornoDiscord === 'error') $('discord-estado').textContent = 'No se completó la vinculación de Discord. Vuelve a intentarlo.';
+      return procesarRetornos();
     });
   } else mostrarAcceso();
 })();

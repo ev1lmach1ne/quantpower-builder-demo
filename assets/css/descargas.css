@@ -45,7 +45,7 @@
 
 /* Desplegable de versiones con estilo propio (desplegable.js). Usa var(--accent),
    así que también pasa del azul al morado con el resto del panel. */
-.qp-select-native { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+select.qp-select-native.qp-select-native { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .qp-select { position: relative; }
 .qp-select-button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--panel-raised); color: var(--text-strong); font: 500 11px var(--font-mono); text-align: left; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
 .qp-select-button:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }

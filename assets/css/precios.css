@@ -1,5 +1,10 @@
 /* Panel de precios: tarifas de Pro, Ultra y Live. */
 .pricing-section { border-top: 1px solid var(--border-soft); }
+.pricing-welcome {
+  width: fit-content; max-width: 100%; margin: 0 auto 16px; padding: 7px 14px;
+  border: 1px solid #2ecc7140; border-radius: 999px; background: #2ecc710d;
+  color: var(--green); font-size: 12px; font-weight: 600; text-align: center;
+}
 .pricing-periods { display: flex; justify-content: center; gap: 5px; width: fit-content; margin: 0 auto 30px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 8px; background: var(--bg-deep); }
 .pricing-periods button { background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 9px 16px; font-size: 12px; color: var(--text-muted); cursor: pointer; }
 .pricing-periods button:hover { color: var(--accent); }
@@ -7,44 +12,70 @@
 .pricing-periods button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 1180px; margin-inline: auto; }
 @media (max-width: 1080px) { .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; } }
-.pricing-card { display: flex; flex-direction: column; position: relative; }
-/* Ultra lleva el morado de Quant Power Manager. */
-.pricing-card.is-featured { border-color: #b38af660; background: linear-gradient(180deg, #241f45 0%, var(--panel) 62%); }
-.pricing-card.is-featured .pricing-product { color: var(--purple); }
-.pricing-card.is-featured li .icon { color: var(--purple); }
-.pricing-card.is-featured .button-primary { background: var(--purple); color: #0d1424; box-shadow: 0 4px 18px #b38af614; }
-.pricing-card.is-featured .button-primary:hover { background: #c9abf9; }
-.pill-purple { color: var(--purple); background: #b38af60c; border-color: #b38af640; }
-.pricing-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-.pricing-title { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.pricing-icons { display: flex; flex: 0 0 auto; }
-.pricing-icons img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px var(--panel); }
-.pricing-icons img + img { margin-left: -12px; }
-.pricing-card h3 { font-size: 26px; color: var(--text-strong); font-weight: 600; margin: 0 0 6px; }
-.pricing-card .pricing-product { margin: 0; font-size: 13px; color: var(--text-soft); }
-.pricing-amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 18px 0 4px; }
-.pricing-amount strong { font-size: 46px; line-height: 1.1; font-weight: 600; color: var(--text-strong); font-variant-numeric: tabular-nums; }
-.pricing-amount span { font-size: 13px; color: var(--text-muted); }
-.pricing-equivalent { display: block; min-height: 22px; font-size: 12px; color: var(--text-muted); }
-.pricing-saving { display: inline-flex; align-items: center; min-height: 26px; margin-top: 8px; padding: 4px 10px; border: 1px solid #2ecc7140; border-radius: 6px; background: #2ecc710d; color: var(--green); font-size: 12px; font-weight: 600; line-height: 1.5; }
-.pricing-saving:empty { display: none; }
-.pricing-saving.is-hint { border-style: dashed; background: transparent; font-weight: 500; }
-.pricing-badge { display: inline-block; margin-left: 7px; padding: 1px 6px; border-radius: 4px; background: #2ecc711a; color: var(--green); font-family: var(--font-mono); font-size: 10px; font-weight: 600; }
+/* ── Tarjeta de plan: la misma en la portada y en «Mi cuenta» ── */
+.plan-card {
+  --plan: var(--accent);
+  position: relative; display: grid; align-content: start; min-width: 0; padding: 26px;
+  border: 1px solid var(--border-soft); border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--plan) 9%, var(--panel)) 0, var(--panel) 150px);
+}
+.plan-card[data-plan="ultra"] { --plan: var(--purple); }
+.plan-card[data-plan="live"] { --plan: var(--green); }
+.plan-card::before {
+  content: ""; position: absolute; inset: -1px 26px auto; height: 2px; border-radius: 0 0 2px 2px; background: var(--plan);
+}
+.plan-cab { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.plan-logos { display: flex; flex: none; }
+.plan-logos img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px var(--panel); }
+.plan-logos img + img { margin-left: -14px; }
+.plan-card h3, .plan-nombre { display: block; margin: 0; color: var(--text-strong); font-size: 22px; font-weight: 700; line-height: 1.2; }
+.plan-producto { display: block; margin: 3px 0 0; color: var(--plan); font-size: 12.5px; line-height: 1.35; }
+.plan-chip {
+  align-self: flex-start; margin-left: auto; padding: 3px 9px; border: 1px solid var(--border); border-radius: 999px;
+  color: var(--text-muted); font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.plan-chip:empty { display: none; }
+.plan-chip.es-actual { border-color: #2ecc7155; background: #2ecc710f; color: var(--green); }
+.plan-desc { margin: 16px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--text); }
+.plan-precio { display: block; margin-top: 20px; }
+.pricing-amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; }
+.pricing-amount strong {
+  color: var(--text-strong); font-family: var(--font-sans); font-size: 44px; font-weight: 700; line-height: 1.05;
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+.pricing-amount span { color: var(--text-muted); font-size: 13px; }
 .pricing-amount.is-pending strong { font-size: 26px; color: var(--text-soft); }
-.pricing-card ul { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; align-content: start; gap: 11px; flex: 1; }
-.pricing-card li { display: flex; gap: 11px; font-size: 13px; line-height: 1.6; }
-.pricing-card li .icon { width: 17px; height: 17px; margin-top: 2px; color: var(--accent); }
-.pricing-card li strong { color: var(--text-strong); font-weight: 600; }
+.pricing-discount { display: flex; align-items: center; gap: 9px; margin-top: 8px; font-size: 13px; white-space: nowrap; }
+.pricing-discount[hidden] { display: none; }
+.pricing-discount s { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.plan-dto { color: var(--green); font-weight: 600; }
+.plan-ahorro { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 12.5px; line-height: 1.55; }
+.pricing-equivalent { display: block; color: var(--text-muted); }
+.pricing-equivalent:empty { display: none; }
+.plan-card ul { display: grid; align-content: start; gap: 11px; margin: 18px 0 24px; padding: 0; list-style: none; }
+.plan-card li { display: flex; gap: 10px; font-size: 13px; line-height: 1.55; }
+.plan-card li .icon { flex: none; width: 17px; height: 17px; margin-top: 2px; color: var(--plan); }
+.plan-card li strong { color: var(--text-strong); font-weight: 600; }
+.plan-card > .button { align-self: end; }
+.pricing-cta-soon, .pricing-cta-soon:hover {
+  transform: none; border: 1px solid var(--border-soft); background: transparent; color: var(--text-muted); box-shadow: none; cursor: default;
+}
+/* Las tres comparten filas: precios, listas y botones quedan a la misma altura. */
+@supports (grid-template-rows: subgrid) {
+  .pricing-card { grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+  .pricing-grid { row-gap: 22px; }
+}
+.pricing-card .sr-only, .cuenta-card-planes .sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+@media (min-width: 761px) and (max-width: 1080px) { .pricing-card:last-child { grid-column: 1 / -1; } }
+.pricing-saving { display: block; margin-top: 3px; color: var(--green); font-weight: 600; }
+.pricing-saving:empty { display: none; }
+.pricing-saving.is-hint { margin-top: 0; color: var(--text-muted); font-weight: 400; }
+.pricing-badge { display: inline-block; margin-left: 7px; padding: 1px 6px; border-radius: 4px; background: #2ecc711a; color: var(--green); font-family: var(--font-mono); font-size: 10px; font-weight: 600; }
 .pricing-note { max-width: 980px; margin: 24px auto 0; text-align: center; font-size: 11px; line-height: 1.7; color: var(--text-muted); }
 @media (max-width: 760px) {
   .pricing-grid { grid-template-columns: 1fr; }
-  .pricing-title { flex-direction: column; align-items: flex-start; gap: 12px; }
   .pricing-periods { width: 100%; flex-wrap: wrap; }
   .pricing-periods button { flex: 1 1 40%; padding: 9px 4px; font-size: 11px; }
-  .pricing-amount strong { font-size: 40px; }
 }
-
-/* Aviso en las tarjetas del Manager mientras no se pueda descargar */
-.pricing-unavailable{display:flex;gap:.55rem;align-items:flex-start;margin:0 0 1rem;padding:.65rem .8rem;border:1px solid rgba(245,166,35,.45);border-radius:10px;background:rgba(245,166,35,.08);font-size:.86rem;line-height:1.45;color:var(--text,#e6edf3)}
-.pricing-unavailable .icon{flex:0 0 auto;width:1rem;height:1rem;margin-top:.15rem;color:#f5a623}
-.pricing-unavailable strong{color:#f5c26b}
