@@ -442,7 +442,6 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
 .footer-about-meta { margin-top: 8px; font-size: 10px; line-height: 1.6; color: var(--text-muted); }
 .footer-about-meta strong { color: var(--text-soft); font-weight: 600; }
 .footer-about-meta a { color: var(--accent); }
-.project-more { margin-top: 18px; }
 
 @media (min-width: 1550px) { .hero-layout { gap: 80px; } .hero { padding-top: 105px; } }
 @media (max-width: 1180px) {
