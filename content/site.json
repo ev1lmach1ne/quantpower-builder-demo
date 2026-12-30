@@ -39,16 +39,24 @@
       {
         "title": "Importar datos de MultiCharts y otros",
         "text": "Lee fechas con el día delante y el volumen total, y pasa a UTC la hora del archivo. Si no la puede deducir, te avisa y la eliges tú."
-      }
-    ],
-    "v0.8.6 · revisión 2": [
-      {
-        "title": "Importar de MultiCharts, corregido",
-        "text": "Lee bien la fecha, la hora de la bolsa y el volumen."
       },
       {
-        "title": "Constructor y Resultados nuevos",
-        "text": "Y un Analizador que contesta de un vistazo."
+        "title": "Informe del Limpiador, corregido",
+        "text": "En el programa descargado el análisis se paraba al empezar. Ya crea el informe."
+      },
+      {
+        "title": "Datos de MetaTrader 5",
+        "text": "Reconoce la hora del bróker en índices, oro y petróleo, y quita las velas de 1 hora o diarias que MetaTrader mezcla en un archivo de 1 minuto."
+      }
+    ],
+    "v0.8.6 · revisión 3": [
+      {
+        "title": "Informe del Limpiador, corregido",
+        "text": "El análisis se paraba al empezar. Ya termina."
+      },
+      {
+        "title": "Datos de MetaTrader y MultiCharts",
+        "text": "Se importan con su fecha, su hora y su volumen."
       },
       {
         "title": "Exportación fiel al backtest",
@@ -265,16 +273,16 @@
   "fallbackRelease": {
     "tag_name": "v0.8.6",
     "html_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/tag/v0.8.6",
-    "published_at": "2026-12-30T22:16:52Z",
+    "published_at": "2026-12-30T23:16:43Z",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
         "name": "QuantPowerBuilder_Windows_x64.zip",
         "state": "uploaded",
-        "size": 412219700,
+        "size": 412518468,
         "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.6/QuantPowerBuilder_Windows_x64.zip",
-        "digest": "sha256:bf99ad8e8cc41670a95c6d9f55ef3b54743bfd0e59d5d4132bccb074d5d45d35"
+        "digest": "sha256:b15231a53779ffba4fb64df6f95428a112b41ef04f4224a13e6fd4fe2394be1a"
       }
     ]
   },
