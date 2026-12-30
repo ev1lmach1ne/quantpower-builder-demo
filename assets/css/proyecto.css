@@ -2,9 +2,9 @@
 .project-page { max-width: 1000px; padding-block: 56px 80px; }
 .project-page h1 { font-size: clamp(36px, 4.2vw, 56px); margin-bottom: 12px; }
 .project-lead { max-width: 780px; font-size: 1rem; line-height: 1.75; margin-bottom: 36px; }
-.project-profile { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: start; padding: 30px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.project-profile { display: grid; grid-template-columns: 160px 1fr; gap: 28px; align-items: start; padding: 26px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
 .project-profile-photo { margin: 0; }
-.project-profile-photo img { width: 240px; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-deep); filter: grayscale(1); }
+.project-profile-photo img { width: 160px; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-deep); filter: grayscale(1); }
 .project-profile-photo figcaption { margin-top: 10px; font-family: var(--font-mono); font-size: 10px; line-height: 1.5; color: var(--text-muted); }
 .project-profile-copy .eyebrow { margin-bottom: 10px; }
 .project-profile-copy h2 { font-size: 32px; margin-bottom: 4px; }
@@ -24,6 +24,6 @@
 @media (max-width: 720px) {
   .project-page { padding-block: 36px 56px; }
   .project-profile { grid-template-columns: 1fr; gap: 22px; padding: 20px; }
-  .project-profile-photo img { width: 180px; }
+  .project-profile-photo img { width: 140px; }
   .project-facts div { grid-template-columns: 1fr; gap: 2px; }
 }
