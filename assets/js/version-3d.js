@@ -1,4 +1,4 @@
-// Número de versión en 3D: letras de bronce propias, con canto biselado.
+// Número de versión en 3D: cara oscura y canto de luz azul, con letras propias.
 // Lee el texto del enlace, así que una versión nueva no exige tocar este archivo.
 import {
   ACESFilmicToneMapping, Color, DirectionalLight, ExtrudeGeometry, Group, MathUtils, Mesh, MeshStandardMaterial, Path,
@@ -7,7 +7,7 @@ import {
 import { entorno } from "./portada-3d.js";
 
 // Trazos rectos en una caja de 1 × 1,5; las esquinas se achaflanan después.
-const G = 0.33; const D = 1 - G; const T = 1.5 - G; const B = 0.75 - G / 2; const A = 0.75 + G / 2;
+const G = 0.27; const D = 1 - G; const T = 1.5 - G; const B = 0.75 - G / 2; const A = 0.75 + G / 2;
 const marco = [[0, 0], [1, 0], [1, 1.5], [0, 1.5]];
 const hueco = (y0, y1) => [[G, y0], [D, y0], [D, y1], [G, y1]];
 const TIPOS = {
@@ -37,20 +37,20 @@ export function crearVersion(lienzo, texto, alFallar = () => {}) {
   const renderer = new WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true });
   renderer.debug.checkShaderErrors = false; renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const escena = new Scene(); escena.environment = entorno(renderer);
-  const bronce = new MeshStandardMaterial({ color: "#f0b562", metalness: 0.55, roughness: 0.34, flatShading: true });
-  const canto = new MeshStandardMaterial({ color: "#8a5626", metalness: 0.60, roughness: 0.42, flatShading: true });
+  const cara = new MeshStandardMaterial({ color: "#16233d", metalness: 0.50, roughness: 0.50, flatShading: true });
+  const canto = new MeshStandardMaterial({ color: "#4fc3f7", emissive: "#2aa7ea", emissiveIntensity: 1.1, metalness: 0.55, roughness: 0.34, flatShading: true });
   const letras = new Group(); let x = 0;
   for (const c of signos) {
     const [fuera, ...dentro] = TIPOS[c]; const forma = new Shape(achaflanar(fuera, 0.15));
     forma.holes = dentro.map((h) => new Path(achaflanar(h, 0.09)));
     const g = new ExtrudeGeometry(forma, { depth: 0.40, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.05, bevelSegments: 1 });
-    const m = new Mesh(g, [bronce, canto]); m.position.x = x; letras.add(m);
+    const m = new Mesh(g, [cara, canto]); m.position.x = x; letras.add(m);
     x += Math.max(...fuera.map((p) => p[0])) + 0.17;
   }
   const ancho = x - 0.17;
   for (const m of letras.children) { m.position.x -= ancho / 2; m.position.y = -0.75; m.position.z = -0.2; }
-  const luz = new DirectionalLight("#fff0d8", 3.4); luz.position.set(-2.4, 2.6, 5);
-  const brillo = new PointLight(new Color("#ffe2ad"), 16, 9, 2);
+  const luz = new DirectionalLight("#ffffff", 3.4); luz.position.set(-2.4, 2.6, 5);
+  const brillo = new PointLight(new Color("#4fc3f7"), 16, 9, 2);
   escena.add(letras, luz, brillo);
 
   const camara = new PerspectiveCamera(20, 1, 0.5, 60);
@@ -58,7 +58,7 @@ export function crearVersion(lienzo, texto, alFallar = () => {}) {
     const { clientWidth: w, clientHeight: h } = lienzo; if (!w || !h) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false);
     camara.aspect = w / h; const v = Math.tan(MathUtils.degToRad(10));
-    camara.position.z = 0.4 + Math.max((ancho / 2 + 0.16) / (v * camara.aspect), 0.98 / v); camara.updateProjectionMatrix();
+    camara.position.z = 0.4 + Math.max((ancho / 2 + 0.24) / (v * camara.aspect), 0.98 / v); camara.updateProjectionMatrix();
   };
   let t = 0; let previo = 0; let cuadro = 0; let activa = false; const meta = new Vector2(); const suave = new Vector2();
   const dibujar = () => {

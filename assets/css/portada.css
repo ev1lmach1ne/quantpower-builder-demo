@@ -4,17 +4,20 @@
 .hero .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-areas: "texto escena" "texto funciones"; gap: 0 44px; align-items: start; }
 .hero-copy { grid-area: texto; align-self: center; }
 
-/* Versión: texto con relieve por CSS y, encima, las letras de bronce en 3D. */
+/* Versión: texto con relieve por CSS y, encima, las letras de canto azul en 3D. */
 .hero-release { gap: 10px 22px; }
 .hero .hero-version { align-items: center; gap: 18px; border: 0; background: none; box-shadow: none; }
 .hero .hero-version:hover { box-shadow: none; }
-.version-3d { position: relative; display: block; width: 268px; height: 92px; margin-left: -8px; }
+.version-3d { position: relative; display: block; width: 284px; height: 98px; margin-left: -16px; }
 .version-3d strong, .version-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .6s; }
-.hero .version-3d strong { display: grid; place-items: center; padding: 0; font-family: var(--font-sans); font-size: 68px; font-weight: 800; line-height: 1; letter-spacing: -.03em; background: none; -webkit-text-fill-color: #d9a45f; color: #d9a45f; text-shadow: 1px 1px 0 #8a5a2b, 2px 2px 0 #7a4e25, 3px 3px 0 #69421f, 4px 4px 0 #573619, 5px 6px 9px #0008; }
+.hero .version-3d strong { display: grid; place-items: center; padding: 0; font-family: var(--font-sans); font-size: 68px; font-weight: 800; line-height: 1; letter-spacing: -.03em; background: none; -webkit-text-fill-color: #16233d; color: #16233d; -webkit-text-stroke: 1.5px #7fd6ff; text-shadow: 1px 1px 0 #2a8fc4, 2px 2px 0 #1f76a5, 3px 3px 0 #175e86, 5px 6px 9px #0008; }
 .version-3d canvas { opacity: 0; pointer-events: none; }
 .version-3d.is-viva canvas { opacity: 1; }
 .version-3d.is-viva strong { opacity: 0; }
-.hero .hero-version-meta { padding: 4px 0 4px 18px; border-left: 1px solid #c9914c66; }
+.hero .hero-version-meta { padding: 4px 0 4px 18px; border-left: 1px solid #4fc3f755; }
+.hero .hero-version-meta span:first-child { color: var(--accent); }
+.hero-version-meta .hero-correccion { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-strong); font-size: 12px; }
+.chapa-correccion { display: inline-block; padding: 1px 8px; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-size: 11.5px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
 
 /* La imagen fija reserva el hueco; el lienzo se funde encima cuando está listo. */
 .hero-escena { grid-area: escena; position: relative; margin: -30px -44px 0 -30px; aspect-ratio: 1320 / 620; min-width: 0; }
@@ -119,7 +122,7 @@
   .funciones-pestanas button { flex-direction: column; gap: 4px; min-height: 58px; }
 }
 @media (max-width: 520px) {
-  .version-3d { width: 196px; height: 70px; }
+  .version-3d { width: 200px; height: 72px; margin-left: -10px; }
   .hero .version-3d strong { font-size: 50px; }
   .hero .hero-version { gap: 12px; }
   .hero .hero-version-meta { padding-left: 14px; }

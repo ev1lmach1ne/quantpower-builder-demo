@@ -25,6 +25,7 @@ export function normalizeRelease(release, config) {
   return {
     version: release.tag_name,
     publishedAt: release.published_at,
+    updatedAt: asset?.updated_at || release.published_at,
     prerelease: Boolean(release.prerelease),
     body: typeof release.body === "string" ? release.body : "",
     pageUrl,
@@ -60,6 +61,13 @@ export function initDownloadFeedback() {
 }
 
 let releaseHighlights = {};
+
+// Veces que se ha vuelto a publicar una versión: «v0.8.6 · revisión 3» en site.json → 3.
+function correctionOf(version) {
+  const prefix = `${version} · revisión `;
+  return Math.max(1, ...Object.keys(releaseHighlights).filter((key) => key.startsWith(prefix)).map((key) => Number(key.slice(prefix.length)) || 1));
+}
+const versionName = (version) => (correctionOf(version) > 1 ? `${version} · Corrección ${correctionOf(version)}` : version);
 
 // Puntos «- **Título:** texto» de la nota de la Release, para versiones sin destacadas.
 function highlightsFromBody(body) {
@@ -97,16 +105,22 @@ function renderHighlights(release) {
 }
 
 function displayRelease(release, { snapshot = false, latest = false, total = 1 } = {}) {
-  document.getElementById("release-version").textContent = release.version;
+  const correction = correctionOf(release.version); const versionCell = document.getElementById("release-version");
+  versionCell.textContent = release.version;
+  if (correction > 1) {
+    const chip = document.createElement("b"); chip.className = "chapa-correccion"; chip.textContent = `Corrección ${correction}`;
+    versionCell.append(" ", chip);
+  }
   renderHighlights(release);
   document.getElementById("release-size").textContent = release.size
     ? `${new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 }).format(release.size / 1048576)} MiB` : "ZIP pendiente";
   const reqSize = document.getElementById("req-download-size");
   // Mismo cálculo que el panel; «MB» como lo muestra el Explorador de Windows.
   if (reqSize && release.size) reqSize.textContent = `${new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 }).format(release.size / 1048576)} MB`;
-  const published = new Date(release.publishedAt);
+  // Con correcciones, la fecha es la de la última; en hora de España, como los artículos.
+  const published = new Date(correction > 1 ? release.updatedAt : release.publishedAt);
   document.getElementById("release-date").textContent = Number.isNaN(published.getTime()) ? "Ver Release"
-    : new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(published);
+    : new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Madrid" }).format(published);
   document.getElementById("release-notes").href = release.pageUrl;
   const selectedInfo = latest
     ? `${release.prerelease ? "Última alpha publicada" : "Última versión publicada"} · `
@@ -146,7 +160,7 @@ function fillVersionSelector(releases, selectedTag, config) {
     const estado = release.version === selectedTag
       ? ` · Última Versión${release.prerelease ? " · Alpha" : ""}`
       : release.prerelease ? " · Alpha" : "";
-    option.textContent = `${release.version}${estado}${release.downloadUrl ? "" : " · ZIP pendiente"}`;
+    option.textContent = `${versionName(release.version)}${estado}${release.downloadUrl ? "" : " · ZIP pendiente"}`;
     option.dataset.releasePage = release.pageUrl;
     option.selected = release.version === selectedTag;
     return option;
