@@ -1,6 +1,13 @@
 {
   "articulos": [
     {
+      "slug": "rachas-adversas-geometrica-markov",
+      "fecha": "2026-12-30",
+      "titulo": "Descifrando rachas adversas con geométrica y Markov",
+      "resumen": "Qué son las rachas adversas de un backtest y cómo modelarlas con la distribución geométrica y las cadenas de Markov para estimar su probabilidad, duración y efecto en la caída y el crecimiento.",
+      "url": "https://quantpowerbuilder.com/articulos/rachas-adversas-geometrica-markov/"
+    },
+    {
       "slug": "muestra-empirica-distribucion-discreta-vince",
       "fecha": "2026-12-27",
       "titulo": "Más allá de la curva: muestra empírica y Distribución Discreta Empírica de Ralph Vince",
