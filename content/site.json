@@ -35,16 +35,20 @@
       {
         "title": "Cálculos revisados",
         "text": "Los retornos anuales usan las fechas reales y los indicadores, su fórmula oficial. Vuelve a analizar tus activos; los sistemas guardados conservan su fórmula."
-      }
-    ],
-    "v0.8.6 · revisión 1": [
-      {
-        "title": "Constructor y Resultados nuevos",
-        "text": "Todo en un tablero y las operaciones en el centro."
       },
       {
-        "title": "Analizador rediseñado",
-        "text": "Cuánto ha dado, cuánto cae y si un patrón funciona."
+        "title": "Importar datos de MultiCharts y otros",
+        "text": "Lee fechas con el día delante y el volumen total, y pasa a UTC la hora del archivo. Si no la puede deducir, te avisa y la eliges tú."
+      }
+    ],
+    "v0.8.6 · revisión 2": [
+      {
+        "title": "Importar de MultiCharts, corregido",
+        "text": "Lee bien la fecha, la hora de la bolsa y el volumen."
+      },
+      {
+        "title": "Constructor y Resultados nuevos",
+        "text": "Y un Analizador que contesta de un vistazo."
       },
       {
         "title": "Exportación fiel al backtest",
@@ -261,16 +265,16 @@
   "fallbackRelease": {
     "tag_name": "v0.8.6",
     "html_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/tag/v0.8.6",
-    "published_at": "2026-12-30T21:34:11Z",
+    "published_at": "2026-12-30T22:16:52Z",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
         "name": "QuantPowerBuilder_Windows_x64.zip",
         "state": "uploaded",
-        "size": 412180105,
+        "size": 412219700,
         "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.6/QuantPowerBuilder_Windows_x64.zip",
-        "digest": "sha256:180f3c747cdf4c0d5e5c582a2c171d98ae16b41dc667e2e43bcd9375d77335e8"
+        "digest": "sha256:bf99ad8e8cc41670a95c6d9f55ef3b54743bfd0e59d5d4132bccb074d5d45d35"
       }
     ]
   },
