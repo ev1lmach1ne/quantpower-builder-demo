@@ -7,6 +7,50 @@
     "QuantPowerSystems_Windows_x64.zip"
   ],
   "highlights": {
+    "v0.8.6": [
+      {
+        "title": "Constructor nuevo",
+        "text": "Toda la estrategia en un tablero de cuatro columnas, con un catálogo que dibuja cada indicador sobre tus datos antes de elegirlo."
+      },
+      {
+        "title": "Resultados con el gráfico en el centro",
+        "text": "Las operaciones y la curva, juntas en una pantalla. Tres formas de elegir resultado y prop firms según el día en que activas la cuenta."
+      },
+      {
+        "title": "Analizador rediseñado",
+        "text": "Métricas, Gráficos y Estudio de patrones contestan de un vistazo: cuánto ha dado el activo, cuánto puede caer y si un patrón funciona de verdad."
+      },
+      {
+        "title": "Optimizador y carteras de sistemas",
+        "text": "El Optimizador señala las zonas estables, no solo el mejor resultado. El Comparador te dice si añadir un sistema mejora tu cartera."
+      },
+      {
+        "title": "Guía paso a paso en cada pestaña",
+        "text": "El botón «Guía» señala en tu propia pantalla qué hace cada parte. Hay una para cada sección, del primer archivo al resultado del backtest."
+      },
+      {
+        "title": "Exportación fiel al backtest",
+        "text": "Horas, días, volumen, cierres y cruces se calculan igual en TradingView, MetaTrader 5 y NinjaTrader. Vuelve a exportar los robots que ya uses."
+      },
+      {
+        "title": "Cálculos revisados",
+        "text": "Los retornos anuales usan las fechas reales y los indicadores, su fórmula oficial. Vuelve a analizar tus activos; los sistemas guardados conservan su fórmula."
+      }
+    ],
+    "v0.8.6 · revisión 1": [
+      {
+        "title": "Constructor y Resultados nuevos",
+        "text": "Todo en un tablero y las operaciones en el centro."
+      },
+      {
+        "title": "Analizador rediseñado",
+        "text": "Cuánto ha dado, cuánto cae y si un patrón funciona."
+      },
+      {
+        "title": "Exportación fiel al backtest",
+        "text": "Vuelve a exportar los robots que ya uses."
+      }
+    ],
     "v0.8.5": [
       {
         "title": "Cada tarjeta abre su distribución",
@@ -215,18 +259,18 @@
     ]
   },
   "fallbackRelease": {
-    "tag_name": "v0.8.5",
-    "html_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/tag/v0.8.5",
-    "published_at": "2026-12-26T16:11:07Z",
+    "tag_name": "v0.8.6",
+    "html_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/tag/v0.8.6",
+    "published_at": "2026-12-30T21:34:11Z",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
         "name": "QuantPowerBuilder_Windows_x64.zip",
         "state": "uploaded",
-        "size": 407378680,
-        "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.5/QuantPowerBuilder_Windows_x64.zip",
-        "digest": "sha256:24d6acb04bcf0ee78627e2fbd1f5442ef748b93b3f1d50e22ee1ee88d0425ca6"
+        "size": 412180105,
+        "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.6/QuantPowerBuilder_Windows_x64.zip",
+        "digest": "sha256:180f3c747cdf4c0d5e5c582a2c171d98ae16b41dc667e2e43bcd9375d77335e8"
       }
     ]
   },
