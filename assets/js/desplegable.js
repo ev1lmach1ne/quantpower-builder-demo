@@ -18,7 +18,7 @@ function fill(target, text) {
   name.textContent = main;
   target.replaceChildren(name, ...tags.map((tag) => {
     const badge = document.createElement("span");
-    badge.className = `qp-select-tag${/última/i.test(tag) ? " is-latest" : ""}${/próximamente|pendiente/i.test(tag) ? " is-soon" : ""}`;
+    badge.className = `qp-select-tag${/última/i.test(tag) ? " is-latest" : ""}${/próximamente|pendiente/i.test(tag) ? " is-soon" : ""}${/^beta$/i.test(tag) ? " is-beta" : ""}`;
     badge.textContent = tag;
     return badge;
   }));

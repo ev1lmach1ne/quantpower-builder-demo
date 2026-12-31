@@ -65,5 +65,6 @@ select.qp-select-native.qp-select-native { position: absolute; width: 1px; heigh
 .qp-select-main { font-weight: 600; }
 .qp-select-tag { padding: 1px 6px; border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); font-size: 9px; letter-spacing: .03em; }
 .qp-select-tag.is-latest { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.qp-select-tag.is-beta { border-color: color-mix(in srgb, var(--amber) 55%, transparent); color: var(--amber); }
 .qp-select-tag.is-soon { border-color: #f1c40f44; color: var(--amber); }
 @media (prefers-reduced-motion: reduce) { .qp-select-list { animation: none; } .qp-select-chevron { transition: none; } }

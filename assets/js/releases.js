@@ -68,6 +68,14 @@ function correctionOf(version) {
   return Math.max(1, ...Object.keys(releaseHighlights).filter((key) => key.startsWith(prefix)).map((key) => Number(key.slice(prefix.length)) || 1));
 }
 
+// El programa lleva la etiqueta BETA desde la v0.8.6.2, igual que en su cabecera (core/version.py).
+function esBeta(release) {
+  const n = release.version.replace(/^v/, "").split(/[.-]/).map(Number);
+  const desde = [0, 8, 6, 2];
+  const i = desde.findIndex((x, k) => (n[k] || 0) !== x);
+  return !release.prerelease && (i < 0 || (n[i] || 0) > desde[i]);
+}
+
 // Puntos «- **Título:** texto» de la nota de la Release, para versiones sin destacadas.
 function highlightsFromBody(body) {
   const items = [];
@@ -105,7 +113,7 @@ function renderHighlights(release) {
 
 function displayRelease(release, { snapshot = false, latest = false, total = 1 } = {}) {
   const correction = correctionOf(release.version); const versionCell = document.getElementById("release-version");
-  versionCell.textContent = release.version;
+  versionCell.textContent = `${release.version}${esBeta(release) ? " · Beta" : ""}`;
   renderHighlights(release);
   document.getElementById("release-size").textContent = release.size
     ? `${new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 }).format(release.size / 1048576)} MiB` : "ZIP pendiente";
@@ -152,9 +160,10 @@ function fillVersionSelector(releases, selectedTag, config) {
   picker.replaceChildren(...versions.map((release) => {
     const option = document.createElement("option");
     option.value = release.version;
+    const etapa = release.prerelease ? " · Alpha" : esBeta(release) ? " · Beta" : "";
     const estado = release.version === selectedTag
-      ? ` · Última Versión${release.prerelease ? " · Alpha" : ""}`
-      : release.prerelease ? " · Alpha" : "";
+      ? ` · Última Versión${etapa}`
+      : etapa;
     option.textContent = `${release.version}${estado}${release.downloadUrl ? "" : " · ZIP pendiente"}`;
     option.dataset.releasePage = release.pageUrl;
     option.selected = release.version === selectedTag;

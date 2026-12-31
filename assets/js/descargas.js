@@ -3,7 +3,7 @@
 // de la clave "manager" de content/site.json. Mientras una versión no tenga
 // downloadUrl (ZIP publicado en GitHub), el botón queda como «Descarga próximamente».
 
-import { enhanceSelect } from "./desplegable.js";
+import { enhanceSelect } from "./desplegable.js?v=20261231-beta2";
 import { listaDesplazable } from "./lista-desplazable.js";
 
 const dateFormat = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
