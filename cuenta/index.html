@@ -7,7 +7,9 @@
   <link rel="canonical" href="https://quantpowerbuilder.com/cuenta/">
   <link rel="icon" href="../assets/images/favicon-circular.png">
   <link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/site.css?v=20261231-tk"><link rel="stylesheet" href="../assets/css/precios.css?v=20261230-planes"><link rel="stylesheet" href="../assets/css/cuenta.css?v=20261230-planes"><link rel="stylesheet" href="../assets/css/legal.css">
-  <script src="../assets/js/cuenta.js?v=20261230-planes" defer></script>
+  <link rel="stylesheet" href="../assets/css/avatares.css?v=20261231-0862">
+  <script src="../assets/js/avatares.js?v=20261231-0862" defer></script>
+  <script src="../assets/js/cuenta.js?v=20261231-0862" defer></script>
   <script type="module" src="../assets/js/discord.js"></script>
   <title>Cuenta — QuantPower Builder</title>
 </head>
@@ -24,14 +26,14 @@
         <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Iniciar sesión</button>
         <button type="button" role="tab" id="tab-alta" aria-selected="false" aria-controls="form-alta">Crear cuenta</button>
       </div>
-      <form id="form-login" class="cuenta-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+      <form id="form-login" method="post" class="cuenta-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
         <label>Correo electrónico<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
         <label>Contraseña<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
         <button class="text-link cuenta-enlace" type="button" id="btn-recuperar">¿Olvidaste tu contraseña?</button>
         <button class="button button-primary" type="submit">Entrar</button>
         <p class="cuenta-estado" role="status" aria-live="polite"></p>
       </form>
-      <form id="form-alta" class="cuenta-form" role="tabpanel" aria-labelledby="tab-alta" hidden novalidate>
+      <form id="form-alta" method="post" class="cuenta-form" role="tabpanel" aria-labelledby="tab-alta" hidden novalidate>
         <label>Correo electrónico<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
         <label>Nombre <small>(opcional)</small><input name="nombre" type="text" autocomplete="name" maxlength="80"></label>
         <label>País de residencia <small>(obligatorio)</small><select name="residencia" required aria-describedby="alta-datos-nota"><option value="">Selecciona tu país</option></select></label>
@@ -51,7 +53,7 @@
     <section id="vista-recuperar" hidden aria-labelledby="titulo-recuperar">
       <h1 id="titulo-recuperar">Recupera tu <span class="text-accent">contraseña.</span></h1>
       <p class="lead">Introduce el correo de tu cuenta. Recibirás un enlace de un solo uso que caduca en 30 minutos.</p>
-      <form id="form-recuperar" class="cuenta-form" novalidate>
+      <form id="form-recuperar" method="post" class="cuenta-form" novalidate>
         <label>Correo electrónico<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
         <button class="button button-primary" type="submit">Enviar enlace de recuperación</button>
         <p class="cuenta-estado" role="status" aria-live="polite"></p>
@@ -62,7 +64,7 @@
 
     <section id="vista-restablecer" hidden aria-labelledby="titulo-restablecer">
       <h1 id="titulo-restablecer">Tu nueva <span class="text-accent">contraseña.</span></h1>
-      <form id="form-restablecer" class="cuenta-form" novalidate>
+      <form id="form-restablecer" method="post" class="cuenta-form" novalidate>
         <label>Contraseña nueva <small>(mínimo 8 caracteres)</small><input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="200"></label>
         <label>Repite la contraseña nueva<input name="password2" type="password" autocomplete="new-password" required minlength="8" maxlength="200"></label>
         <button class="button button-primary" type="submit">Guardar contraseña nueva</button>
@@ -75,7 +77,7 @@
     <section id="vista-cuenta" hidden aria-labelledby="titulo-cuenta">
       <header class="cuenta-banner">
         <div class="cuenta-identidad">
-          <span class="cuenta-avatar" id="cuenta-avatar" aria-hidden="true">Q</span>
+          <button type="button" class="cuenta-avatar" id="cuenta-avatar" aria-label="Cambiar avatar" title="Cambiar avatar" aria-haspopup="dialog" disabled>Q</button>
           <div class="cuenta-identidad-texto">
             <span class="cuenta-eyebrow">Panel de cuenta</span>
             <h1 id="titulo-cuenta">Mi <span class="text-accent">cuenta</span></h1>
@@ -85,6 +87,13 @@
         <button type="button" class="button button-quiet button-small" id="btn-salir">Cerrar sesión</button>
       </header>
       <p class="cuenta-estado cuenta-aviso-global" id="cuenta-aviso" role="status" aria-live="polite"></p>
+
+      <section class="cuenta-card" id="correo-sin-confirmar" aria-labelledby="h-confirmar-correo" hidden>
+        <h2 id="h-confirmar-correo">Confirma tu correo</h2>
+        <p class="cuenta-nota">Para entrar en los programas, abre el enlace que te hemos enviado. Mira también en spam.</p>
+        <div class="button-row"><button class="button button-outline" type="button" id="btn-confirmar-correo">Enviar otro enlace</button></div>
+        <p class="cuenta-estado" id="confirmar-correo-estado" role="status" aria-live="polite"></p>
+      </section>
 
       <nav class="cuenta-tabbar" role="tablist" aria-label="Secciones de mi cuenta">
         <button type="button" role="tab" id="tab-cuenta" aria-selected="true" aria-controls="seccion-acceso">Cuenta, plan y acceso</button>
@@ -102,7 +111,7 @@
                 <span class="cuenta-badge" id="lic-estado"></span>
               </div>
               <dl class="cuenta-datos" id="lic-datos"></dl>
-              <form id="form-clave" class="cuenta-form cuenta-inline" novalidate>
+              <form id="form-clave" method="post" class="cuenta-form cuenta-inline" novalidate>
                 <label>Activar clave de licencia <small>(los guiones se añaden solos)</small>
                   <div class="cuenta-campo-accion">
                     <input name="clave" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="QPB-XXXX-XXXX-XXXX-XXXX">
@@ -132,7 +141,7 @@
             <h3 id="h-planes">Plan y pago</h3>
           </div>
           <p class="cuenta-nota" id="plan-aviso" hidden></p>
-          <form id="form-plan" class="cuenta-form" novalidate>
+          <form id="form-plan" method="post" class="cuenta-form" novalidate>
             <fieldset class="plan-periodos">
               <legend class="sr-only">Periodo de facturación</legend>
               <label><input type="radio" name="periodo" value="mensual" checked><span>Mensual</span></label>
@@ -226,7 +235,7 @@
                 <h3 id="h-fiscal">Datos fiscales</h3>
               </div>
               <p class="cuenta-nota">Añade tu NIF, DNI, NIE, CIF, VAT u otro documento para que aparezca en tus facturas.</p>
-              <form id="form-fiscal" class="cuenta-form" novalidate>
+              <form id="form-fiscal" method="post" class="cuenta-form" novalidate>
                 <div class="cuenta-campos-dos">
                   <label>Tipo de documento
                     <select name="tipo">
@@ -272,7 +281,7 @@
               <h3 id="h-perfil">Perfil y cómo nos conociste</h3>
             </div>
             <p class="cuenta-nota" id="perfil-pendiente" hidden>Tu cuenta es anterior a estos campos. Puedes completar aquí tu país de residencia; tu acceso y licencia se mantienen.</p>
-            <form id="form-perfil" class="cuenta-form" novalidate>
+            <form id="form-perfil" method="post" class="cuenta-form" novalidate>
               <label>Nombre<input name="nombre" type="text" autocomplete="name" maxlength="80"></label>
               <label>País de residencia<select name="residencia" required><option value="">Selecciona tu país</option></select></label>
               <label>Provincia, estado o región <small>(opcional)</small><select name="provincia_es" hidden><option value="">Selecciona tu provincia</option></select><input name="provincia" type="text" autocomplete="address-level1" maxlength="80"></label>
@@ -303,7 +312,7 @@
             <div class="cuenta-card-cab">
               <h3 id="h-seguridad">Cambiar contraseña</h3>
             </div>
-            <form id="form-password" class="cuenta-form" novalidate>
+            <form id="form-password" method="post" class="cuenta-form" novalidate>
               <label>Contraseña actual<input name="actual" type="password" autocomplete="current-password" maxlength="200"></label>
               <label>Contraseña nueva <small>(mínimo 8 caracteres)</small><input name="nueva" type="password" autocomplete="new-password" maxlength="200"></label>
               <button class="button button-outline button-small" type="submit">Cambiar contraseña</button>
@@ -313,6 +322,27 @@
         </div>
       </section>
     </section>
+
+    <dialog class="av-caja" id="dialogo-avatar" aria-labelledby="titulo-avatar">
+      <form id="form-avatar" method="post" novalidate>
+        <div class="av-cab"><h2 id="titulo-avatar">Elige tu avatar</h2><button type="button" class="av-x" id="avatar-cerrar" aria-label="Cerrar">×</button></div>
+        <div class="av-cuerpo">
+          <div class="av-previa">
+            <img id="avatar-previa" alt="">
+            <div aria-live="polite"><strong id="avatar-nombre"></strong><small id="avatar-familia"></small></div>
+            <div class="av-chica"><img id="avatar-previa-chica" alt=""><span>Así se ve en pequeño</span></div>
+          </div>
+          <div class="av-lista">
+            <div class="av-fam" id="avatar-familias" role="tablist" aria-label="Familias de avatares"></div>
+            <div class="av-rejilla" id="avatar-rejilla" role="tabpanel"></div>
+          </div>
+        </div>
+        <div class="av-pie">
+          <div><p>Se guarda en tu cuenta y se ve en cualquier equipo.</p><p class="cuenta-estado" id="avatar-estado" role="status" aria-live="polite"></p></div>
+          <button class="button button-primary" type="submit" id="avatar-usar">Usar este avatar</button>
+        </div>
+      </form>
+    </dialog>
 
     <p class="cuenta-pie">¿Dudas con tu plan, tu tarjeta o una factura? Escribe a <a href="mailto:info@quantpowerbuilder.com">info@quantpowerbuilder.com</a>. Consulta también la <a href="../reembolsos/">política de reembolsos</a>.</p>
   </main>

@@ -1,0 +1,61 @@
+/* Avatar de «Mi cuenta»: botón de la cabecera y selector. */
+button.cuenta-avatar { position: relative; padding: 0; font-family: var(--font-sans); }
+button.cuenta-avatar:disabled { cursor: default; }
+button.cuenta-avatar.con-avatar { width: 64px; height: 64px; border: 0; background: none; cursor: pointer; }
+.cuenta-avatar img { width: 100%; height: 100%; display: block; }
+.cuenta-avatar i {
+  position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent); color: #06101d;
+  border: 2px solid var(--panel); font: 700 13px var(--font-sans);
+}
+.cuenta-avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.av-caja {
+  width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto;
+  color: var(--text); background: var(--panel); border: 1px solid #4fc3f74a; border-radius: 20px;
+  box-shadow: 0 24px 70px #000a;
+}
+.av-caja::backdrop { background: #060b16c4; }
+html:has(.av-caja[open]) { overflow: hidden; }
+.av-cab { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--border-soft); }
+.av-cab h2 { margin: 0; font-size: 1.25rem; color: var(--text-strong); }
+.av-x { background: none; border: 0; padding: 0 6px; cursor: pointer; color: var(--text-muted); font: 400 26px/1 var(--font-sans); }
+.av-x:hover { color: var(--text-strong); }
+.av-cuerpo { display: grid; grid-template-columns: 180px minmax(0, 1fr); }
+.av-previa { padding: 20px 16px; border-right: 1px solid var(--border-soft); text-align: center; }
+.av-previa > img { width: 128px; height: 128px; }
+.av-previa strong { display: block; margin: 10px 0 2px; color: var(--text-strong); }
+.av-previa small { color: var(--text-muted); }
+.av-chica { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 10px; font-size: .78rem; color: var(--text-muted); text-align: left; }
+.av-chica img { width: 36px; height: 36px; flex: none; }
+.av-lista { padding: 14px 18px 18px; min-width: 0; }
+.av-fam { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 14px; }
+.av-fam button { border: 0; background: none; cursor: pointer; padding: 6px 11px; border-radius: 9px; font: 600 .8rem var(--font-sans); color: var(--text-muted); }
+.av-fam button:hover { color: var(--text-strong); }
+.av-fam button[aria-selected="true"] { background: #4fc3f714; color: var(--accent); box-shadow: inset 0 0 0 1px #4fc3f733; }
+/* alto de dos filas siempre: la ventana no salta al cambiar de familia */
+.av-rejilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-content: start; min-height: 268px; }
+.av-op { position: relative; aspect-ratio: 1; border-radius: 50%; padding: 3px; border: 2px solid transparent; cursor: pointer; }
+.av-op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.av-op img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.av-op:hover { border-color: #4fc3f766; }
+.av-op:has(input:checked) { border-color: #e9c27a; box-shadow: 0 0 0 3px #e9c27a33; }
+.av-op:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.av-pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px; border-top: 1px solid var(--border-soft); font-size: .82rem; color: var(--text-muted); }
+.av-pie p { margin: 0; }
+.av-pie .button { flex: none; min-height: 40px; padding: 9px 18px; }
+.av-pie .button:disabled { opacity: .6; cursor: wait; }
+
+@media (max-width: 620px) {
+  /* hoja inferior */
+  .av-caja { width: 100%; max-width: 100%; max-height: 94dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; border-width: 1px 0 0; }
+  .av-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .av-previa { display: flex; align-items: center; gap: 14px; text-align: left; border-right: 0; border-bottom: 1px solid var(--border-soft); padding: 14px 18px; }
+  .av-previa > img { width: 72px; height: 72px; flex: none; }
+  .av-previa strong { margin-top: 0; }
+  .av-chica { display: none; }
+  .av-fam button { padding: 6px 9px; }
+  .av-rejilla { gap: 12px; min-height: 180px; }
+  .av-pie { flex-direction: column-reverse; }
+  .av-pie .button { width: 100%; }
+}

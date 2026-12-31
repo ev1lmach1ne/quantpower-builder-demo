@@ -11,7 +11,8 @@ const dateFormat = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "sh
 function trustedDownload(value) {
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && url.hostname === "github.com" && url.pathname.includes("/releases/download/") ? url.href : null;
+    return url.protocol === "https:" && url.hostname === "github.com" && url.pathname.startsWith("/ev1lmach1ne/")
+      && url.pathname.includes("/releases/download/") ? url.href : null;
   } catch { return null; }
 }
 

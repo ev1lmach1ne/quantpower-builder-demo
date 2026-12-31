@@ -4,7 +4,7 @@ import {
   ACESFilmicToneMapping, Color, DirectionalLight, ExtrudeGeometry, Group, MathUtils, Mesh, MeshStandardMaterial, Path,
   PerspectiveCamera, PointLight, Scene, Shape, Vector2, WebGLRenderer,
 } from "./vendor/three/three.module.min.js";
-import { entorno } from "./portada-3d.js?v=20261231-v2";
+import { entorno } from "./portada-3d.js?v=20261231-0862";
 
 // Trazos rectos en una caja de 1 × 1,5; las esquinas se achaflanan después.
 const G = 0.27; const D = 1 - G; const T = 1.5 - G; const B = 0.75 - G / 2; const A = 0.75 + G / 2;

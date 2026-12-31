@@ -7,6 +7,90 @@
     "QuantPowerSystems_Windows_x64.zip"
   ],
   "highlights": {
+    "v0.8.6.2": [
+      {
+        "title": "Constructor nuevo",
+        "text": "Toda la estrategia en un tablero de cuatro columnas, con un catálogo que dibuja cada indicador sobre tus datos antes de elegirlo."
+      },
+      {
+        "title": "Resultados con el gráfico en el centro",
+        "text": "Las operaciones y la curva, juntas en una pantalla. Tres formas de elegir resultado y prop firms según el día en que activas la cuenta."
+      },
+      {
+        "title": "Analizador rediseñado",
+        "text": "Métricas, Gráficos y Estudio de patrones contestan de un vistazo: cuánto ha dado el activo, cuánto puede caer y si un patrón funciona de verdad."
+      },
+      {
+        "title": "Optimizador y carteras de sistemas",
+        "text": "El Optimizador señala las zonas estables, no solo el mejor resultado. El Comparador te dice si añadir un sistema mejora tu cartera."
+      },
+      {
+        "title": "Guía paso a paso en cada pestaña",
+        "text": "El botón «Guía» señala en tu propia pantalla qué hace cada parte. Hay una para cada sección, del primer archivo al resultado del backtest."
+      },
+      {
+        "title": "Exportación fiel al backtest",
+        "text": "Horas, días, volumen, cierres y cruces se calculan igual en TradingView, MetaTrader 5 y NinjaTrader. Vuelve a exportar los robots que ya uses."
+      },
+      {
+        "title": "Cálculos revisados",
+        "text": "Los retornos anuales usan las fechas reales y los indicadores, su fórmula oficial. Vuelve a analizar tus activos; los sistemas guardados conservan su fórmula."
+      },
+      {
+        "title": "Importar datos de MultiCharts y otros",
+        "text": "Lee fechas con el día delante y el volumen total, y pasa a UTC la hora del archivo. Si no la puede deducir, te avisa y la eliges tú."
+      },
+      {
+        "title": "Informe del Limpiador, corregido",
+        "text": "En el programa descargado el análisis se paraba al empezar. Ya crea el informe."
+      },
+      {
+        "title": "Datos de MetaTrader 5",
+        "text": "Reconoce la hora del bróker en índices, oro y petróleo, y quita las velas de 1 hora o diarias que MetaTrader mezcla en un archivo de 1 minuto."
+      },
+      {
+        "title": "Importar y analizar, de una vez",
+        "text": "Un solo botón limpia el archivo y analiza todo el histórico. El Limpiador enseña en «Recientes» lo último que has importado."
+      },
+      {
+        "title": "Avisa si ya tienes el archivo",
+        "text": "Antes de repetir una importación idéntica te lo dice y te lleva a la que ya tienes. Si la limpieza ha mejorado, te ofrece hacerla de nuevo."
+      },
+      {
+        "title": "El histórico ampliado sustituye al antiguo",
+        "text": "Si importas el mismo activo con más fechas, comprueba que las contiene todas y manda el anterior a la Papelera. Lo que usan tus sistemas se queda."
+      },
+      {
+        "title": "Importar ocupa menos y ordena mejor",
+        "text": "Ya no deja copias de los datos. El nombre sale del archivo, no de la carpeta, y se guarda en futuros, acciones, cripto o forex según el tipo."
+      },
+      {
+        "title": "Más seguridad en todo el programa",
+        "text": "Tus claves de proveedores pasan al almacén cifrado de Windows, y la base de datos local estrena contraseña propia. Abrir un sistema de otra persona es más seguro."
+      },
+      {
+        "title": "Confirma tu correo una sola vez",
+        "text": "Las cuentas nuevas confirman su correo antes de entrar. Si ya tienes una licencia, no tienes que hacer nada."
+      },
+      {
+        "title": "Beta abierta: cuéntanos lo que veas",
+        "text": "El programa pasa de demo a beta. Escríbenos desde «Solicita un cambio o reporta un bug» las veces que quieras. También recuerda tu plataforma al exportar."
+      }
+    ],
+    "v0.8.6.2 · revisión 1": [
+      {
+        "title": "Importar y analizar, de una vez",
+        "text": "Un solo botón limpia el archivo y lo analiza."
+      },
+      {
+        "title": "No repite lo que ya tienes",
+        "text": "Avisa si el archivo ya está importado."
+      },
+      {
+        "title": "Constructor y Resultados nuevos",
+        "text": "Toda la estrategia y sus operaciones, a la vista."
+      }
+    ],
     "v0.8.6": [
       {
         "title": "Constructor nuevo",
@@ -47,20 +131,6 @@
       {
         "title": "Datos de MetaTrader 5",
         "text": "Reconoce la hora del bróker en índices, oro y petróleo, y quita las velas de 1 hora o diarias que MetaTrader mezcla en un archivo de 1 minuto."
-      }
-    ],
-    "v0.8.6 · revisión 3": [
-      {
-        "title": "Informe del Limpiador, corregido",
-        "text": "El análisis se paraba al empezar. Ya termina."
-      },
-      {
-        "title": "Datos de MetaTrader y MultiCharts",
-        "text": "Se importan con su fecha, su hora y su volumen."
-      },
-      {
-        "title": "Exportación fiel al backtest",
-        "text": "Vuelve a exportar los robots que ya uses."
       }
     ],
     "v0.8.5": [
@@ -271,18 +341,18 @@
     ]
   },
   "fallbackRelease": {
-    "tag_name": "v0.8.6",
-    "html_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/tag/v0.8.6",
-    "published_at": "2026-12-30T23:16:43Z",
+    "tag_name": "v0.8.6.2",
+    "html_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/tag/v0.8.6.2",
+    "published_at": "2026-12-31T15:07:59Z",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
         "name": "QuantPowerBuilder_Windows_x64.zip",
         "state": "uploaded",
-        "size": 412518468,
-        "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.6/QuantPowerBuilder_Windows_x64.zip",
-        "digest": "sha256:b15231a53779ffba4fb64df6f95428a112b41ef04f4224a13e6fd4fe2394be1a"
+        "size": 413587672,
+        "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.6.2/QuantPowerBuilder_Windows_x64.zip",
+        "digest": "sha256:2e1c217fb62467210f593d1aae5225d9680c73aa3977acc9ecfc6f46d907bf09"
       }
     ]
   },

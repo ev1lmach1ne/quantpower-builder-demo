@@ -1,6 +1,6 @@
 import { initBuilder } from "./builder.js";
 import { initGallery } from "./gallery.js";
-import { initDownloadFeedback, initReleases } from "./releases.js?v=20261231-r3";
+import { initDownloadFeedback, initReleases } from "./releases.js?v=20261231-0862";
 import { initExportExample, initNavigation } from "./ui.js";
 import { initAnalyzer } from "./analyzer.js";
 import { initVentaja } from "./ventaja.js";

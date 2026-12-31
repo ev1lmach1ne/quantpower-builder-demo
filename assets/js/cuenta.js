@@ -93,7 +93,20 @@
     }
     return datos;
   };
-  const conToken = (ruta, extra = {}) => api(ruta, { token: sesion.token, ...extra });
+  // Una respuesta que llega cuando ya se ha cerrado la sesión (o entrado con otra) no se usa.
+  const conToken = async (ruta, extra = {}) => {
+    const token = sesion && sesion.token;
+    const vigente = () => Boolean(sesion && sesion.token === token);
+    const obsoleta = () => Object.assign(new Error('La sesión ha cambiado.'), { codigo: 'obsoleta' });
+    if (!token) throw obsoleta();
+    try {
+      const datos = await api(ruta, { token, ...extra });
+      if (!vigente()) throw obsoleta();
+      return datos;
+    } catch (e) {
+      throw vigente() ? e : obsoleta();
+    }
+  };
 
   // ---- utilidades de UI ----------------------------------------------------
   const mensaje = (form, texto, tipo) => {
@@ -175,6 +188,7 @@
       await accion(new FormData(form), form);
     } catch (e) {
       if (e.codigo === 'token') { cerrarSesion(); }
+      else if (e.codigo === 'obsoleta') mensaje(form, '');
       else mensaje(form, e.message, 'error');
     } finally {
       if (boton) boton.disabled = false;
@@ -195,9 +209,20 @@
     $('vista-acceso').hidden = true; $('vista-cuenta').hidden = true;
     $('vista-recuperar').hidden = true; $('vista-restablecer').hidden = false;
   };
+  // Nada de una cuenta queda en la página para quien entre después en este equipo.
+  const limpiarCuenta = () => {
+    for (const id of ['lista-facturas', 'lista-equipos', 'lic-datos', 'cuenta-email', 'cuenta-avatar', 'lic-estado',
+      'lic-nota', 'discord-estado', 'plan-resumen', 'tarjeta-info', 'cancelar-info']) {
+      if ($(id)) $(id).replaceChildren();
+    }
+    $('vista-cuenta').querySelectorAll('form').forEach((f) => f.reset());
+    $('vista-cuenta').querySelectorAll('.cuenta-estado').forEach((p) => { p.textContent = ''; });
+  };
   const cerrarSesion = () => {
+    window.QPAvatares?.cerrar();
     if (temporizadorRestante) { clearInterval(temporizadorRestante); temporizadorRestante = null; }
     guardarSesion(null);
+    limpiarCuenta();
     mostrarAcceso();
   };
 
@@ -482,14 +507,16 @@
       if (datos.aviso) mensajeEn('facturas-estado', datos.aviso, 'error');
     } catch (e) {
       if (e.codigo === 'token') { cerrarSesion(); return; }
+      if (e.codigo === 'obsoleta') return;
+      $('lista-facturas').replaceChildren();
       mensajeEn('facturas-estado', e.message, 'error');
     }
   };
 
   const pintarPerfil = (p) => {
+    $('correo-sin-confirmar').hidden = p.email_verificado !== false;
     $('cuenta-email').textContent = p.email;
-    const avatar = $('cuenta-avatar');
-    if (avatar) avatar.textContent = String(p.email || 'Q').trim().slice(0, 1).toUpperCase() || 'Q';
+    window.QPAvatares?.pintar(p.avatar, p.email);
     const discord = p.discord || {};
     $('btn-discord-vincular').hidden = Boolean(discord.vinculado);
     $('btn-discord-vincular').disabled = !discord.disponible;
@@ -571,6 +598,7 @@
     try {
       perfil = await conToken('/api/cuenta/perfil');
     } catch (e) {
+      if (e.codigo === 'obsoleta') return;
       cerrarSesion();
       if (e.codigo === 'red') mensaje($('form-login'), e.message, 'error');
       return;
@@ -619,6 +647,15 @@
     }
   };
 
+  window.QPAvatares?.alGuardar(async (avatar) => {
+    try {
+      await conToken('/api/cuenta/avatar', { avatar });
+    } catch (e) {
+      if (e.codigo === 'token') cerrarSesion();
+      throw e;
+    }
+  });
+
   // ---- pestañas ------------------------------------------------------------
   const pestana = (cual) => {
     const login = cual === 'login';
@@ -638,6 +675,40 @@
     await iniciar(datos);
   });
 
+  // Control contra bots: el servidor pone un reto y el navegador lo resuelve (1-2 s) mientras se rellena el formulario.
+  const resolverReto = async () => {
+    let datos;
+    try { datos = await api('/api/registro/reto', {}); } catch (e) {
+      if (e.codigo === 'red') throw e;
+      return {};                                    // servidor sin este control
+    }
+    const texto = new TextEncoder(), LOTE = 256;
+    for (let inicio = 0; ; inicio += LOTE) {
+      const lote = await Promise.all(Array.from({ length: LOTE }, (_, i) => crypto.subtle.digest('SHA-256', texto.encode(datos.reto + ':' + (inicio + i)))));
+      const i = lote.findIndex((h) => new DataView(h).getUint32(0) >>> (32 - datos.bits) === 0);
+      if (i >= 0) return { reto: datos.reto, solucion: inicio + i };
+    }
+  };
+  let retoListo = null;
+  const prepararReto = () => {
+    if (!retoListo || Date.now() - retoListo.desde > 600000) {
+      retoListo = { desde: Date.now(), valor: resolverReto() };
+      retoListo.valor.catch(() => { retoListo = null; });
+    }
+    return retoListo.valor;
+  };
+  $('form-alta').addEventListener('focusin', prepararReto);
+  const registrar = async (cuerpo, repetir = true) => {
+    const solucion = await prepararReto();
+    retoListo = null;                               // cada reto vale una vez
+    try {
+      return await api('/api/registro', { ...cuerpo, ...solucion });
+    } catch (e) {
+      if (e.codigo !== 'reto' || !repetir) throw e; // caducado o servidor reiniciado: se resuelve otro
+      return registrar(cuerpo, false);
+    }
+  };
+
   enviar($('form-alta'), async (f, form) => {
     await exigirCatalogo();
     const email = String(f.get('email')).trim(), password = String(f.get('password'));
@@ -647,7 +718,7 @@
     const residencia = String(f.get('residencia') || '');
     if (!residencia) throw new Error('Selecciona tu país de residencia.');
     if (!f.get('acepta_legal')) throw new Error('Para crear la cuenta debes aceptar los Términos y condiciones y la Política de privacidad.');
-    const datos = await api('/api/registro', { email, password, residencia,
+    const datos = await registrar({ email, password, residencia,
       provincia: provinciaDe(f), ciudad: String(f.get('ciudad') || ''),
       nombre: String(f.get('nombre') || ''), origen: String(f.get('origen') || ''),
       acepta_legal: true, version_legal: VERSION_LEGAL });
@@ -876,6 +947,15 @@
       if (e.codigo === 'token') cerrarSesion();
       $('btn-discord-desvincular').disabled = false;
     }
+  });
+  $('btn-confirmar-correo').addEventListener('click', async () => {
+    const boton = $('btn-confirmar-correo');
+    boton.disabled = true;
+    try {
+      mensajeEn('confirmar-correo-estado', (await conToken('/api/cuenta/correo/reenviar')).mensaje);
+    } catch (e) {
+      if (e.codigo === 'token') cerrarSesion(); else if (e.codigo !== 'obsoleta') mensajeEn('confirmar-correo-estado', e.message, 'error');
+    } finally { boton.disabled = false; }
   });
   $('btn-discord-refrescar').addEventListener('click', cargarCuenta);
 
