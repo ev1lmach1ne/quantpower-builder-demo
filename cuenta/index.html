@@ -8,8 +8,10 @@
   <link rel="icon" href="../assets/images/favicon-circular.png">
   <link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/site.css?v=20261231-tk"><link rel="stylesheet" href="../assets/css/precios.css?v=20261230-planes"><link rel="stylesheet" href="../assets/css/cuenta.css?v=20261230-planes"><link rel="stylesheet" href="../assets/css/legal.css">
   <link rel="stylesheet" href="../assets/css/avatares.css?v=20261231-0862">
+  <link rel="stylesheet" href="../assets/css/mensajes.css?v=1">
+  <script src="../assets/js/mensajes.js?v=1" defer></script>
   <script src="../assets/js/avatares.js?v=20261231-0862" defer></script>
-  <script src="../assets/js/cuenta.js?v=20261231-regalo" defer></script>
+  <script src="../assets/js/cuenta.js?v=20270101-mensajes" defer></script>
   <script type="module" src="../assets/js/discord.js"></script>
   <title>Cuenta — QuantPower Builder</title>
 </head>
@@ -99,7 +101,33 @@
         <button type="button" role="tab" id="tab-cuenta" aria-selected="true" aria-controls="seccion-acceso">Cuenta, plan y acceso</button>
         <button type="button" role="tab" id="tab-facturacion" aria-selected="false" aria-controls="seccion-facturacion">Facturación</button>
         <button type="button" role="tab" id="tab-ajustes" aria-selected="false" aria-controls="seccion-ajustes">Perfil y seguridad</button>
+        <button type="button" role="tab" id="tab-mensajes" aria-selected="false" aria-controls="seccion-mensajes">Mensajes<span class="msj-numero" id="msj-numero" hidden></span></button>
       </nav>
+
+      <!-- Mensajes con soporte: la misma conversación que en el programa -->
+      <section id="seccion-mensajes" class="cuenta-tabpanel" role="tabpanel" aria-labelledby="tab-mensajes" hidden>
+        <div class="msj">
+          <div class="msj-lado">
+            <a class="button button-primary" href="../soporte/">+ Nuevo mensaje</a>
+            <p class="cuenta-nota" id="msj-cargando" role="status">Cargando tus mensajes…</p>
+            <div class="msj-lista" id="msj-lista" role="group" aria-label="Tus conversaciones"></div>
+          </div>
+          <div class="msj-derecha">
+            <p class="msj-vacio" id="msj-vacio">Aquí verás lo que nos escribas desde el programa o la web, y nuestras respuestas.</p>
+            <div class="msj-chat" id="msj-chat" hidden>
+              <div class="msj-cab"><div><h2 id="msj-asunto"></h2><p id="msj-abierto"></p></div><span id="msj-estado"></span></div>
+              <div class="msj-hilo" id="msj-hilo" role="log" aria-label="Conversación" tabindex="0"></div>
+              <div class="msj-pie">
+                <p class="cuenta-estado" id="msj-aviso" role="status" aria-live="polite"></p>
+                <form id="msj-form" method="post" novalidate>
+                  <textarea id="msj-texto" rows="1" maxlength="8000" aria-label="Escribe tu respuesta" placeholder="Escribe tu respuesta…"></textarea>
+                  <button class="button button-primary" type="submit" id="msj-enviar" disabled>Enviar</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- Pestaña 1: cuenta, plan y acceso -->
       <section id="seccion-acceso" class="cuenta-tabpanel" role="tabpanel" aria-labelledby="tab-cuenta">

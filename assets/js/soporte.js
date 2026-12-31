@@ -116,8 +116,17 @@
         }
         throw new Error(resultado.mensaje || 'No se pudo enviar la solicitud. Inténtalo de nuevo.');
       }
+      // La une a la cuenta para poder seguirla; si falla, la solicitud ya está enviada.
+      fetch(API + '/api/cuenta/soporte/enviado', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: sesion.token, reporte: resultado.id }),
+      }).catch(() => {});
       form.reset();
-      $('soporte-estado').textContent = `Solicitud enviada al equipo. Referencia: ${resultado.id}`;
+      $('soporte-estado').textContent = 'Solicitud enviada al equipo. En un minuto podrás seguirla en ';
+      const enlace = document.createElement('a');
+      enlace.href = '../cuenta/#mensajes';
+      enlace.textContent = 'Mi cuenta → Mensajes';
+      $('soporte-estado').append(enlace, `. Referencia: ${resultado.id}`);
       $('soporte-estado').className = 'cuenta-estado ok';
     } catch (error) {
       $('soporte-estado').textContent = error.message || 'No se pudo conectar con el servicio de soporte.';

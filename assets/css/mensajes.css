@@ -1,0 +1,52 @@
+/* Mi cuenta → Mensajes: lista a la izquierda, conversación a la derecha (como en el programa). */
+.cuenta-tabbar .msj-numero { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 7px; padding: 0 5px; border-radius: 9px; background: #d8363c; color: #fff; font-size: .7rem; font-weight: 700; }
+.msj { display: grid; grid-template-columns: 290px minmax(0, 1fr); height: min(620px, 78vh); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
+.msj-lado { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 16px 12px 12px; background: var(--bg-deep); border-right: 1px solid var(--border-soft); }
+.msj-lado .button { width: 100%; justify-content: center; text-align: center; }
+.msj-lista { display: grid; gap: 7px; align-content: start; overflow-y: auto; min-height: 0; }
+.msj-fila { position: relative; display: grid; gap: 6px; width: 100%; padding: 10px 26px 10px 12px; text-align: left; font: inherit; color: var(--text-muted); background: none; border: 1px solid transparent; border-radius: 9px; cursor: pointer; }
+.msj-fila strong { overflow: hidden; color: var(--text-strong); font-size: .86rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.msj-fila:hover { background: #4fc3f712; }
+.msj-fila[aria-pressed="true"] { background: #4fc3f729; border-color: var(--accent); }
+.msj-fila:focus-visible, .msj-pie textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.msj-fila-pie { display: flex; align-items: center; gap: 8px; font-size: .76rem; }
+.msj-punto { position: absolute; top: 14px; right: 11px; width: 9px; height: 9px; border-radius: 50%; background: #ff5a5f; }
+.msj-estado { padding: 2px 9px; border-radius: 9px; font-size: .7rem; font-weight: 600; white-space: nowrap; background: #9aaec72e; color: var(--text-muted); }
+.msj-estado.verde { background: #2ecc712e; color: #4be08d; }
+.msj-estado.ambar { background: #f0b84a2e; color: #f3c566; }
+.msj-derecha { display: flex; min-width: 0; min-height: 0; }
+.msj-vacio { margin: auto; padding: 24px; max-width: 380px; text-align: center; color: var(--text-muted); }
+.msj-chat { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.msj-cab { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border-soft); }
+.msj-cab > div { flex: 1; min-width: 0; }
+.msj-cab h2 { margin: 0; overflow: hidden; color: var(--text-strong); font-size: 1rem; white-space: nowrap; text-overflow: ellipsis; }
+.msj-cab p { margin: 2px 0 0; color: var(--text-muted); font-size: .78rem; }
+.msj-hilo { display: flex; flex: 1; flex-direction: column; gap: 13px; min-height: 0; padding: 18px 20px; overflow-y: auto; }
+.msj-hilo > :first-child { margin-top: auto; }
+.msj-mensaje { display: flex; align-items: flex-end; gap: 10px; flex: none; }
+.msj-mensaje.yo { justify-content: flex-end; }
+.msj-mensaje img { flex: none; border-radius: 50%; background: #eef1f6; }
+.msj-burbuja { max-width: 74%; padding: 10px 14px; border-radius: 13px; background: var(--panel-raised); color: var(--text-strong); }
+.msj-burbuja strong { display: block; font-size: .86rem; }
+.msj-burbuja p { margin: 0; color: inherit; font-size: .87rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msj-burbuja small { display: block; margin-top: 4px; color: var(--text-muted); font-size: .72rem; }
+.msj-mensaje.equipo .msj-burbuja { border-bottom-left-radius: 4px; }
+.msj-mensaje.yo .msj-burbuja { background: #1d5e86; border-bottom-right-radius: 4px; }
+.msj-mensaje.yo small { color: #cfe6f4; text-align: right; }
+.msj-raya { display: flex; align-items: center; gap: 12px; flex: none; color: #ff8a8d; font-size: .72rem; font-weight: 600; }
+.msj-raya::before, .msj-raya::after { content: ""; flex: 1; height: 1px; background: #ff5a5f73; }
+.msj-pie { padding: 14px 20px; border-top: 1px solid var(--border-soft); }
+.msj-pie form { display: flex; align-items: flex-end; gap: 10px; margin: 0; }
+.msj-pie textarea { flex: 1; min-width: 0; min-height: 44px; padding: 10px 14px; resize: none; color: var(--text-strong); background: var(--bg-deep); border: 1px solid var(--border); border-radius: 9px; font: inherit; font-size: .9rem; line-height: 1.5; }
+.msj-pie button { min-height: 44px; }
+.msj-pie button:disabled { opacity: .45; cursor: default; }
+.msj-pie .cuenta-estado:not(:empty) { margin-bottom: 8px; }
+@media (max-width: 760px) {
+  .msj { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .msj-lado { border-right: 0; border-bottom: 1px solid var(--border-soft); }
+  .msj-lista { max-height: 214px; }
+  .msj-derecha { height: min(560px, 74vh); }
+  .msj-cab, .msj-hilo, .msj-pie { padding-inline: 14px; }
+  .msj-burbuja { max-width: 86%; }
+  .msj-pie textarea { font-size: 16px; }        /* menos, y el iPhone amplía la página al escribir */
+}

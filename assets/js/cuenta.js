@@ -211,6 +211,7 @@
   };
   // Nada de una cuenta queda en la página para quien entre después en este equipo.
   const limpiarCuenta = () => {
+    QPMensajes.limpiar();
     for (const id of ['lista-facturas', 'lista-equipos', 'lic-datos', 'cuenta-email', 'cuenta-avatar', 'lic-estado',
       'lic-nota', 'discord-estado', 'plan-resumen', 'tarjeta-info', 'cancelar-info']) {
       if ($(id)) $(id).replaceChildren();
@@ -622,6 +623,8 @@
     // un fallo al dibujar la ficha NO debe parecer un login fallido (antes volvía al acceso en silencio)
     try { pintarPerfil(perfil); } catch (e) { console.error('No se pudo dibujar la cuenta:', e); }
     $('vista-acceso').hidden = true; $('vista-cuenta').hidden = false;
+    QPMensajes.numero(perfil.soporte_sin_leer);
+    if (!$('seccion-mensajes').hidden) QPMensajes.abrir();
     cargarFacturas();
   };
   const iniciar = (datos) => {
@@ -865,6 +868,7 @@
     cuenta: ['tab-cuenta', 'seccion-acceso'],
     facturacion: ['tab-facturacion', 'seccion-facturacion'],
     ajustes: ['tab-ajustes', 'seccion-ajustes'],
+    mensajes: ['tab-mensajes', 'seccion-mensajes'],
   };
   const pestanaCuenta = (cual) => {
     const elegida = Object.prototype.hasOwnProperty.call(pestanasCuenta, cual) ? cual : 'cuenta';
@@ -874,12 +878,15 @@
       if (tab) tab.setAttribute('aria-selected', String(activa));
       if (panel) panel.hidden = !activa;
     }
+    if (elegida === 'mensajes' && sesion) QPMensajes.abrir(); else QPMensajes.cerrar();
   };
   for (const [clave, [idTab]] of Object.entries(pestanasCuenta)) {
     const tab = $(idTab);
     if (tab) tab.addEventListener('click', () => pestanaCuenta(clave));
   }
-  pestanaCuenta(location.hash === '#facturacion' ? 'facturacion' : location.hash === '#ajustes' ? 'ajustes' : 'cuenta');
+  QPMensajes.iniciar({ pedir: conToken, salir: cerrarSesion });
+  pestanaCuenta(location.hash.slice(1));
+  addEventListener('hashchange', () => { if (location.hash === '#mensajes') pestanaCuenta('mensajes'); });
 
   // ---- facturación: tarjeta, cancelación y portal de Stripe ---------------
   $('btn-tarjeta').addEventListener('click', async () => {
