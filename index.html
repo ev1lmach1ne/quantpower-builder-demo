@@ -35,10 +35,10 @@
   <link rel="stylesheet" href="./assets/css/gracias.css?v=20261231-g3">
   <noscript><style>.hero-copy{align-self:start!important;padding-top:40px}.funciones-pestanas{display:none!important}.funciones-paneles{display:block!important}.funcion{visibility:visible!important;opacity:1!important;border-top:1px solid var(--border-soft)}</style></noscript>
   <link rel="preload" href="./assets/images/logo-corporativo.png" as="image" type="image/png">
-  <script type="module" src="./assets/js/main.js?v=20261231-0862"></script>
+  <script type="module" src="./assets/js/main.js?v=20261231-beta"></script>
   <script type="module" src="./assets/js/portada.js?v=20261231-0862"></script>
   <script type="module" src="./assets/js/precios.js?v=20261231-bienvenida"></script>
-  <script type="module" src="./assets/js/descargas.js"></script>
+  <script type="module" src="./assets/js/descargas.js?v=20261231-beta"></script>
   <script type="module" src="./assets/js/gracias.js?v=20261231-g3"></script>
   <title>QuantPower Builder — Analiza y construye tu ventaja.</title>
 </head>
@@ -188,7 +188,7 @@
           <summary>Todos los cambios de la v0.8.5 <span class="changelog-hint">desde la v0.8.4</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
           <div class="changelog-body"><section class="changelog-area"><h3><span class="changelog-num">1</span>Resultados</h3><div class="changelog-cols"><section class="changelog-group"><h4>Distribuciones y escenarios</h4><ul><li><strong>Distribución de cada tarjeta:</strong> beneficio, profit factor, aciertos, drawdown, operaciones, SQN y Sharpe.</li><li><strong>Por tramos:</strong> IS, OOS, total, largos o cortos.</li><li><strong>Holding Period Returns:</strong> tabla y gráfico de escenarios.</li></ul></section><section class="changelog-group"><h4>Resumen</h4><ul><li>Quedan a la vista las métricas que más pesan; el resto pasa a métricas avanzadas.</li><li>Tarjeta nueva para el SQN.</li><li>«Sistema aplicado» se puede plegar y lo recuerda.</li><li>Prop firms, marcado como ALPHA.</li></ul></section></div></section><section class="changelog-area"><h3><span class="changelog-num">2</span>Actualizaciones</h3><div class="changelog-cols"><section class="changelog-group"><h4>Dentro del programa</h4><ul><li>El aviso de versión nueva está en la pantalla de acceso y muestra el progreso.</li><li>Si entras mientras descarga, sigue en la cabecera.</li><li>Conserva tus ajustes, sistemas y resultados.</li></ul></section><section class="changelog-group"><h4>Descargas más pequeñas</h4><ul><li>A partir de la v0.8.5, las siguientes bajan solo los archivos que cambian, aunque te saltes varias versiones.</li><li>Si se corta la red, siguen por donde iban.</li></ul></section></div></section></div>
         </details>
-        <span class="label edge-more" id="novedad-v084">CORRECCIÓN IMPORTANTE EN LA v0.8.4</span>
+        <span class="label edge-more" id="novedad-v084">IMPORTANTE EN LA v0.8.4</span>
         <ul>
           <li><span class="news-icon"><svg class="icon"><use href="#i-sliders"/></svg></span><div><strong>Filtros con la vela cerrada</strong><p>Régimen, volatilidad, volumen y condiciones de entrada usaban el cierre de la propia vela de entrada, que al entrar aún no se conoce. El backtest salía mejor de lo que debía.</p></div></li>
           <li><span class="news-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>Vuelve a lanzar tus backtests</strong><p>Si usas esos filtros, los resultados guardados con versiones anteriores no son fiables. Los sistemas que solo filtran por día u hora no cambian por esto.</p></div></li>
@@ -436,12 +436,12 @@ if ta.crossover(fast, slow) and confirm
             <div class="mini-panel-title"><span>ÚLTIMA VERSIÓN PUBLICADA</span><svg class="icon"><use href="#i-download"/></svg></div>
             <div id="download-product" class="product-switch" role="group" aria-label="Programa que quieres descargar"><button type="button" data-product="builder" aria-pressed="true"><img src="./assets/images/logo-corporativo.png" width="24" height="24" loading="lazy" alt=""><span>Builder</span></button><button type="button" data-product="manager" aria-pressed="false" aria-controls="manager-download"><img src="./assets/images/logo-manager.png" width="24" height="24" loading="lazy" alt=""><span>Manager</span></button></div>
             <div id="manager-download" class="manager-download" hidden>
-              <div class="release-status manager-status" id="manager-status" role="status" aria-live="polite">Demo de Quant Power Manager · Dashboard de monitorización de sistemas.</div>
+              <div class="release-status manager-status" id="manager-status" role="status" aria-live="polite">Beta de Quant Power Manager · Dashboard de monitorización de sistemas.</div>
               <label class="release-version-picker" for="manager-version-select">Elige una versión<select id="manager-version-select" aria-describedby="manager-version-help"><option>Cargando versiones…</option></select></label><span id="manager-version-help" class="release-version-help">La última versión aparece seleccionada.</span>
-              <div class="release-platform"><span class="platform-icon" aria-hidden="true">⊞</span><div><strong>Windows x64</strong><span>Demo · Incluido en la tarifa Ultra</span></div></div>
+              <div class="release-platform"><span class="platform-icon" aria-hidden="true">⊞</span><div><strong>Windows x64</strong><span>Beta · Incluido en la tarifa Ultra</span></div></div>
               <dl class="release-facts"><div><dt>Versión</dt><dd id="manager-version">—</dd></div><div><dt>Publicación</dt><dd id="manager-date">—</dd></div><div><dt>Estado</dt><dd id="manager-state">—</dd></div></dl>
-              <a id="manager-download-button" class="button button-full manager-button" aria-disabled="true" aria-describedby="manager-note"><svg class="icon"><use href="#i-clock"/></svg><span>Demo próximamente</span></a>
-              <p id="manager-note" class="download-note" role="status" aria-live="polite">La demo del Manager para Windows se publicará aquí.</p>
+              <a id="manager-download-button" class="button button-full manager-button" aria-disabled="true" aria-describedby="manager-note"><svg class="icon"><use href="#i-clock"/></svg><span>Beta próximamente</span></a>
+              <p id="manager-note" class="download-note" role="status" aria-live="polite">La beta del Manager para Windows se publicará aquí.</p>
             </div>
             <div class="release-status" id="release-status" role="status" aria-live="polite">v0.8.6.2 disponible · Descarga directa.</div>
             <label class="release-version-picker" for="release-version-select">Elige una versión<select id="release-version-select" aria-describedby="release-version-help"><option value="v0.8.6.2" selected>v0.8.6.2 · Última Versión</option></select></label><span id="release-version-help" class="release-version-help">La última versión publicada aparece seleccionada.</span>

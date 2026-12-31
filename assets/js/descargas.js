@@ -64,7 +64,7 @@ function showRelease(release, latest) {
   const date = new Date(release.publishedAt);
   document.getElementById("manager-date").textContent = Number.isNaN(date.getTime()) ? "—" : dateFormat.format(date);
   document.getElementById("manager-state").textContent = release.downloadUrl ? "Disponible" : "Próximamente";
-  document.getElementById("manager-status").textContent = `Demo · ${latest ? "Última versión" : "Versión anterior"} del dashboard de monitorización de sistemas.`;
+  document.getElementById("manager-status").textContent = `Beta · ${latest ? "Última versión" : "Versión anterior"} del dashboard de monitorización de sistemas.`;
   renderChanges(changesBox(), release);
   const button = document.getElementById("manager-download-button");
   const label = button.querySelector("span");
@@ -74,16 +74,16 @@ function showRelease(release, latest) {
     button.href = release.downloadUrl;
     button.removeAttribute("aria-disabled");
     button.setAttribute("download", "QuantPowerManager_Windows_x64.zip");
-    label.textContent = "Descargar demo del Manager";
+    label.textContent = "Descargar la beta del Manager";
     icon.setAttribute("href", "#i-download");
-    note.textContent = "Demo del Manager · Descarga directa desde GitHub Releases. Usa la misma cuenta que el Builder.";
+    note.textContent = "Beta del Manager · Descarga directa desde GitHub Releases. Usa la misma cuenta que el Builder.";
   } else {
     button.removeAttribute("href");
     button.removeAttribute("download");
     button.setAttribute("aria-disabled", "true");
-    label.textContent = "Demo próximamente";
+    label.textContent = "Beta próximamente";
     icon.setAttribute("href", "#i-clock");
-    note.textContent = "La demo del Manager para Windows se publicará aquí. Usa la misma cuenta que el Builder.";
+    note.textContent = "La beta del Manager para Windows se publicará aquí. Usa la misma cuenta que el Builder.";
   }
 }
 
@@ -99,8 +99,8 @@ function swapCopy(panel, product, original) {
     accent.className = "text-accent manager-accent";
     accent.textContent = "Quant Power Manager.";
     heading.replaceChildren("Monitoriza tus sistemas.", document.createElement("br"), accent);
-    lead.textContent = "Demo del dashboard que pone en vivo, en modo sombra, los sistemas que construyes con el Builder: cuentas, carteras y viabilidad de cada sistema.";
-    if (title) title.textContent = "DEMO · QUANT POWER MANAGER";
+    lead.textContent = "Beta del dashboard que pone en vivo, en modo sombra, los sistemas que construyes con el Builder: cuentas, carteras y viabilidad de cada sistema.";
+    if (title) title.textContent = "BETA · QUANT POWER MANAGER";
   } else {
     heading.replaceChildren(...original.heading.map((node) => node.cloneNode(true)));
     lead.textContent = original.lead;
