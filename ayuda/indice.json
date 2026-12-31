@@ -44,6 +44,83 @@
       "description": "Construir un sistema regla a regla."
     },
     {
+      "title": "Guía: Prueba de parametrización",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/",
+      "keywords": "optimizador parametrizacion optimizar parametros guia barrido meseta",
+      "description": "Qué parámetros probar y cómo leer las zonas estables."
+    },
+    {
+      "title": "Para qué sirve",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/#para-que",
+      "keywords": "optimizador optimizar parametros ajustar que es",
+      "description": "Guía de la prueba de parametrización."
+    },
+    {
+      "title": "Antes de empezar",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/#antes",
+      "keywords": "requisitos oos costes prueba de ventaja",
+      "description": "Guía de la prueba de parametrización."
+    },
+    {
+      "title": "Qué parámetros probar",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/#que-probar",
+      "keywords": "cuantos parametros orden señal stop riesgo",
+      "description": "Guía de la prueba de parametrización."
+    },
+    {
+      "title": "Rangos, pasos y perfiles",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/#rangos",
+      "keywords": "rango paso perfiles rapida estandar malla fina integral 2000 combinaciones limite",
+      "description": "Guía de la prueba de parametrización."
+    },
+    {
+      "title": "Cómo leer los resultados",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/#leer",
+      "keywords": "mapa calor dispersion evolucion sharpe tabla medir con",
+      "description": "Guía de la prueba de parametrización."
+    },
+    {
+      "title": "Busca una zona, no un punto",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/#meseta",
+      "keywords": "meseta zona estable vecinas pico consejo sobreajuste",
+      "description": "Guía de la prueba de parametrización."
+    },
+    {
+      "title": "Prueba el stop aparte",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/#stop",
+      "keywords": "stop loss atr sin stop",
+      "description": "Guía de la prueba de parametrización."
+    },
+    {
+      "title": "La vista Robustez",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/#robustez",
+      "keywords": "robustez salud conjunto mediana",
+      "description": "Guía de la prueba de parametrización."
+    },
+    {
+      "title": "Comprueba con el tramo reservado",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/#comprobar",
+      "keywords": "oos is validar walk-forward fuera de muestra",
+      "description": "Guía de la prueba de parametrización."
+    },
+    {
+      "title": "Errores frecuentes",
+      "section": "Prueba de parametrización",
+      "url": "backtester/parametrizacion/#errores",
+      "keywords": "sobreajuste overfitting errores primera tabla",
+      "description": "Guía de la prueba de parametrización."
+    },
+    {
       "title": "Guía: Backtester",
       "section": "Backtester",
       "url": "backtester/",

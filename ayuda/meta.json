@@ -68,6 +68,10 @@
     "preguntas-frecuentes": {
       "writtenOn": "2026-12-10",
       "writtenLabel": "10 de diciembre de 2026"
+    },
+    "backtester-parametrizacion": {
+      "writtenOn": "2026-12-31",
+      "writtenLabel": "31 de diciembre de 2026"
     }
   }
 }
