@@ -51,7 +51,7 @@
       <h1>Del CSV<br><span class="text-accent">al histórico limpio.</span></h1>
       <p class="lead">Revisa lo que entra, confirma cómo se interpreta y conserva un histórico validado para analizar y ejecutar.</p>
       <div class="help-doc-meta" data-help-meta="importar-limpiar" aria-label="Versión de la aplicación y fecha de redacción">
-        <span><strong>Versión:</strong> <span data-software-version>v0.8.6.2</span></span>
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.6</span></span>
         <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-12-10">10 de diciembre de 2026</time></span>
       </div>
       <div class="help-search" role="search" aria-label="Buscar en la ayuda">
@@ -70,7 +70,7 @@
         <li>Pulsa <strong>Seleccionar archivo</strong> para elegir un CSV del equipo o navega por las fuentes obtenidas desde contenedores.</li>
         <li>Usa <strong>Vista previa CSV</strong> para comprobar cabeceras, separador, orden de columnas y primeras filas. La ventana se puede dejar abierta mientras sigues trabajando.</li>
       </ol>
-      <p>El archivo de origen no se modifica. Si viene de fuera de tu carpeta de datos, se guarda una copia del original por si borras el tuyo.</p>
+      <p>El Importador copia el original a <code>Importados</code> y trabaja sobre esa copia. El archivo de origen no se modifica.</p>
 
       <h2 id="metadatos">2. Revisa los metadatos</h2>
       <div class="help-table-wrap"><table><thead><tr><th>Campo</th><th>Qué debes comprobar</th></tr></thead><tbody>
@@ -84,18 +84,17 @@
       </tbody></table></div>
       <p><strong>Opciones avanzadas</strong> abre los controles específicos del calendario y de la estructura del archivo. Cámbialos solo si conoces la procedencia de los datos; una detección automática incorrecta suele venir de un CSV con fechas, zona horaria o columnas atípicas.</p>
 
-      <h2 id="limpiar">3. Importa y analiza</h2>
+      <h2 id="limpiar">3. Limpia e incorpora</h2>
       <ol>
-        <li>Pulsa <strong>Importar y analizar</strong>. La aplicación valida el archivo, lo limpia y analiza todo el histórico. Con <strong>Solo importar</strong> lo dejas para analizarlo después.</li>
+        <li>Pulsa <strong>Limpiar</strong>. La aplicación valida el archivo, normaliza fechas y columnas y comprueba la continuidad de la serie.</li>
         <li>La primera vez puede preparar QuestDB y tardar más. El panel de actividad muestra el paso real y permite desplegar el registro técnico.</li>
-        <li>Al terminar se abre el Analizador. Si lo detienes durante el análisis, el archivo importado se conserva.</li>
-<li>Si ya tienes ese archivo importado, te avisa y te lleva a él. Si es el mismo activo con más fechas, sustituye al anterior, que va a la Papelera; lo que usa un sistema o un resultado guardado se queda.</li>
+        <li>Espera a <strong>Importación completada</strong>. Puedes detener el proceso, pero revisa después el estado del archivo.</li>
         <li>El resultado queda en <code>Limpiados/&lt;categoría&gt;/&lt;activo&gt;/</code> y aparece en el Limpiador.</li>
       </ol>
       <p>La limpieza no completa huecos ni inventa precios: conserva la información disponible y deja las advertencias para que las veas en el análisis o en el backtest. Si el archivo tiene un problema estructural, revisa la vista previa y la consola antes de repetir el proceso.</p>
 
       <h2 id="limpiador">4. Trabaja desde el Limpiador</h2>
-      <p>La pestaña <strong>Limpiador</strong> reúne los históricos ya procesados: en <strong>Recientes</strong>, lo último que has importado; en <strong>Carpetas</strong>, todo, por tipo y activo.</p>
+      <p>La pestaña <strong>Limpiador</strong> reúne los históricos ya procesados, organizados por categoría y activo.</p>
       <ul>
         <li><strong>Buscar:</strong> filtra por archivo o activo.</li>
         <li><strong>Vista previa CSV:</strong> comprueba que la importación terminó correctamente.</li>
@@ -110,7 +109,7 @@
         <li>Un archivo, un activo y una temporalidad. Mezclar símbolos o escalas en el mismo CSV complica la validación.</li>
         <li>Conserva las fechas en UTC o en una zona horaria declarada y coherente. La aplicación normaliza, pero no adivina una zona mal etiquetada.</li>
         <li>Revisa la primera y la última fecha, los duplicados y los huecos antes de confiar en un backtest.</li>
-        <li>Conserva el CSV original: te permite repetir la limpieza con otra configuración.</li>
+        <li>No borres el CSV original de <code>Importados</code>: te permite repetir la limpieza con otra configuración.</li>
         <li>Si vas a comparar activos, procura que compartan periodo y frecuencia; el Comparador puede alinear, pero no recuperar datos que no existen.</li>
       </ul>
 
