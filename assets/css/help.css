@@ -101,3 +101,14 @@
   .help-sidebar nav { grid-template-columns: 1fr; }
 }
 @media print { .help-sidebar, .help-header, .help-related, .help-footer, .help-search { display: none; } .help-shell { display: block; } }
+/* Guía para formar un sistema */
+.help-figure a { display: block; cursor: zoom-in; }
+.help-content .help-contenido { border: 1px solid var(--border-soft); border-radius: 8px; padding: 16px 20px; margin: 23px 0; background: var(--panel); }
+.help-contenido ol { columns: 2; column-gap: 34px; margin: 10px 0 0; }
+.help-content .help-contenido li { font-size: 13.5px; margin-bottom: 4px; line-height: 1.6; break-inside: avoid; }
+.help-mal { border: 1px solid var(--border-soft); border-left: 3px solid #ef6a6a; border-radius: 8px; padding: 4px 20px 16px; margin: 18px 0; background: var(--panel); scroll-margin-top: 90px; }
+.help-content .help-mal h3 { margin-top: 14px; }
+.help-content .help-arreglo { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+.help-content .help-arreglo strong { color: #45c98a; }
+.help-content .mucho { color: #f2b84b; }
+@media (max-width: 560px) { .help-contenido ol { columns: 1; } .help-content .help-dos table { min-width: 0; } }

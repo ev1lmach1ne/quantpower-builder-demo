@@ -366,6 +366,90 @@
       "description": "Empieza simple y valida fuera de muestra."
     },
     {
+      "title": "Guía: Formar un sistema",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/",
+      "keywords": "ejemplos sistemas combinar series indicadores guia formar crear estrategia",
+      "description": "Seis sistemas montados y qué combinaciones no tienen sentido."
+    },
+    {
+      "title": "Qué mide cada serie",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#series",
+      "keywords": "series indicadores tendencia oscilador volatilidad volumen correlacion repetidos",
+      "description": "Junta series que respondan a preguntas distintas."
+    },
+    {
+      "title": "Estado, evento y cruces",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#estado-evento",
+      "keywords": "cruza por encima estado evento condicion al menos velas",
+      "description": "Un solo evento por grupo; lo demás, estados."
+    },
+    {
+      "title": "Grupos y Siempre",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#grupos",
+      "keywords": "grupos siempre todas cualquiera and or caminos",
+      "description": "Cada grupo es un camino; Siempre se exige en todos."
+    },
+    {
+      "title": "Ejemplo: retroceso en tendencia",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#ej-retroceso",
+      "keywords": "rsi sma 200 retroceso tendencia pullback",
+      "description": "RSI con media larga."
+    },
+    {
+      "title": "Ejemplo: vuelta a la media",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#ej-rango",
+      "keywords": "bollinger adx rango lateral reversion media",
+      "description": "Bollinger con ADX bajo."
+    },
+    {
+      "title": "Ejemplo: ruptura con volumen",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#ej-ruptura",
+      "keywords": "donchian volumen relativo ruptura breakout",
+      "description": "Donchian con volumen relativo."
+    },
+    {
+      "title": "Ejemplo: compresión",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#ej-compresion",
+      "keywords": "ttm squeeze momentum compresion volatilidad",
+      "description": "TTM Squeeze con momentum."
+    },
+    {
+      "title": "Ejemplo: primera hora",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#ej-sesion",
+      "keywords": "initial balance ib vwap sesion nueva york intradia",
+      "description": "Initial Balance con VWAP."
+    },
+    {
+      "title": "Ejemplo: área de valor",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#ej-valor",
+      "keywords": "perfil volumen val vah poc valor",
+      "description": "Regreso al valor de ayer."
+    },
+    {
+      "title": "Combinaciones sin sentido",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#sin-sentido",
+      "keywords": "contradiccion redundante cero operaciones errores combinar sobrecompra",
+      "description": "Lo que se repite, se anula o no significa nada."
+    },
+    {
+      "title": "Tabla de combinaciones",
+      "section": "Formar un sistema",
+      "url": "constructor/sistemas/#tabla",
+      "keywords": "tabla combinar bien evitar",
+      "description": "Qué va bien con cada tipo de entrada."
+    },
+    {
       "title": "Preparar activo y muestra",
       "section": "Backtester",
       "url": "backtester/#datos",
