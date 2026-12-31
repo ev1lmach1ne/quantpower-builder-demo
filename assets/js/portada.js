@@ -57,7 +57,7 @@ if (caja && funciones) {
       const { crearEscena } = await import("./portada-3d.js");
       escena = await crearEscena(lienzo, { alFallar: volverAImagen, movil: window.matchMedia("(max-width: 760px)").matches });
       caja.classList.add("is-viva"); pausa.hidden = false;
-      const { crearVersion } = await import("./version-3d.js?v=20261231-r3");
+      const { crearVersion } = await import("./version-3d.js?v=20261231-0862");
       version = crearVersion(cajaVersion.querySelector("canvas"), cajaVersion.querySelector("strong").textContent, quitarVersion);
       if (version) cajaVersion.classList.add("is-viva");
     } catch {
