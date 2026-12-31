@@ -57,6 +57,8 @@ p { color: var(--text-muted); }
 .social-link img { width: 24px; height: 24px; }
 .instagram-link { border-color: #e1306c55; background: #e1306c10; }
 .instagram-link:hover { background: #e1306c22; border-color: #ff7ab0; }
+.tiktok-link { border-color: #25f4ee45; background: #25f4ee0d; }
+.tiktok-link:hover { background: #25f4ee1c; border-color: #25f4ee; }
 .discord-link { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid #5865f255; border-radius: 8px; background: #5865f212; transition: background .2s, border-color .2s; }
 .discord-link:hover { background: #5865f235; border-color: #8b95ff; }
 .discord-link img { width: 24px; height: 24px; }
