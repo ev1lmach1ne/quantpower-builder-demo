@@ -524,7 +524,7 @@
     $('btn-discord-desvincular').disabled = Boolean(discord.desvinculando);
     const estadosDiscord = {
       pendiente: 'Sincronización pendiente.',
-      activa: 'Rol «Licencia activa» asignado.',
+      activa: 'Rol de licencia asignado.',
       sin_licencia: 'Cuenta vinculada. El rol se asignará cuando tengas una licencia activa.',
       no_miembro: 'Únete al servidor de Discord para recibir el rol.',
       desvinculando: 'Retirando el rol y desvinculando la cuenta…',
