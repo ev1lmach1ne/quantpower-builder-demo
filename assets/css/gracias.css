@@ -1,0 +1,35 @@
+/* Mensaje de agradecimiento y oferta de lanzamiento */
+.con-gracias { overflow: hidden; }
+.gracias { width: min(1080px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid #2a4264; border-radius: 16px; background: #131d30; color: #b7c7dc; box-shadow: 0 30px 90px rgb(0 0 0 / .6); }
+.gracias[open] { display: grid; grid-template-columns: 440px minmax(0, 1fr); animation: gracias-entra .35s ease-out; }
+.gracias::backdrop { background: rgb(6 11 20 / .76); }
+.gracias-escena { position: relative; min-height: 612px; overflow: hidden; background: #0b111e; }
+.gracias-escena > img, .gracias-escena > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gracias-escena > video { opacity: 0; } .gracias-escena > video.se-ve { opacity: 1; }
+.gracias-escena::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 90px; background: linear-gradient(90deg, transparent, #131d30); }
+.gracias-marca { position: absolute; z-index: 1; left: 24px; top: 20px; display: flex; align-items: center; gap: 12px; color: #fff; font-size: 19px; font-weight: 600; }
+.gracias-marca img { border-radius: 50%; } .gracias-marca b { color: #4fc3f7; font-weight: 600; }
+.gracias-texto { padding: 42px 44px 34px 30px; }
+.gracias h2 { margin: 0 40px 12px 0; color: #fff; font-size: 34px; line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; } .gracias h2 span { color: #4fc3f7; }
+.gracias p { margin: 0; font-size: 16px; line-height: 1.55; } .gracias .gracias-oferta { margin: 20px 0 12px; color: #fff; font-weight: 600; }
+.gracias-planes { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #233754; }
+.gracias-planes li { display: grid; grid-template-columns: 104px 1fr auto; align-items: center; gap: 8px; min-height: 54px; border-top: 1px solid #233754; font-size: 16px; }
+.gracias-planes strong, .gracias-precio b { color: #fff; } .gracias-dias { color: #5fd6a0; font-size: 18px; white-space: nowrap; } .gracias-precio { white-space: nowrap; } .gracias-precio b { margin-left: 8px; font-size: 19px; } .gracias-precio s { color: #93a6c0; }
+.gracias .gracias-nota { margin: 14px 0 22px; color: #93a6c0; font-size: 13px; line-height: 1.5; }
+.gracias-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.gracias-cerrar { position: absolute; z-index: 2; right: 16px; top: 16px; width: 40px; height: 40px; border: 1px solid #2a4264; border-radius: 9px; background: rgb(20 32 52 / .85); color: #cfe0f3; font-size: 17px; cursor: pointer; }
+.gracias-cerrar:hover { border-color: #4fc3f7; }
+.pricing-regalo { flex: 1 1 100%; margin: 10px 0 0; padding: 9px 12px; border-radius: 9px; background: rgb(95 214 160 / .12); color: #c4ecd9; font-size: 14px; line-height: 1.4; } .pricing-regalo b { color: #5fd6a0; } .pricing-regalo[hidden] { display: none; }
+@keyframes gracias-entra { from { opacity: 0; transform: translateY(14px); } }
+@media (max-width: 900px) {
+  .gracias[open] { grid-template-columns: minmax(0, 1fr); width: min(560px, calc(100vw - 24px)); }
+  .gracias-escena { min-height: 0; height: 196px; } .gracias-escena > img, .gracias-escena > video { object-position: 50% 62%; }
+  .gracias-escena::after { inset: auto 0 0; width: auto; height: 60px; background: linear-gradient(transparent, #131d30); }
+  .gracias-marca { left: 16px; top: 14px; } .gracias-marca span { display: none; } .gracias-marca img { width: 40px; height: 40px; }
+  .gracias-texto { padding: 14px 20px 22px; } .gracias h2 { margin-right: 0; font-size: 27px; } .gracias p { font-size: 15px; }
+}
+@media (max-width: 420px) { .gracias-planes li { grid-template-columns: 86px 1fr auto; font-size: 14px; gap: 4px; } .gracias-dias { font-size: 15.5px; } .gracias-precio b { font-size: 16px; margin-left: 4px; } .gracias-botones .button { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .gracias[open] { animation: none; } }
+.gracias-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gracias-botones button.button { border: 1px solid #35507a; background: transparent; color: #cfe0f3; cursor: pointer; } .gracias-botones button.button:hover { border-color: #4fc3f7; color: #fff; }
+@media (max-width: 420px) { .gracias-planes li { grid-template-columns: 76px 1fr auto; font-size: 13.5px; min-height: 48px; } .gracias-planes li > span:first-of-type { white-space: nowrap; } .gracias-dias { font-size: 14.5px; } .gracias-precio b { font-size: 15.5px; } .gracias-precio s { font-size: 12.5px; } .gracias p { line-height: 1.45; } }
