@@ -120,9 +120,27 @@ function render(section, period) {
   });
 }
 
+// Fin del descuento de bienvenida: 31 de enero de 2027 a las 24:00 (península). El servidor de
+// licencias cambia lo que cobra en ese mismo instante (servidor_licencias/oferta.py).
+const FIN_BIENVENIDA = 1801436400;
+
+function quitarBienvenida(section) {
+  section.querySelectorAll("[data-pricing-card]").forEach((card) => {
+    for (const period of Object.keys(PERIODS)) {
+      const key = `${period[0].toUpperCase()}${period.slice(1)}`;
+      if (card.dataset[`regular${key}`]) card.dataset[`price${key}`] = card.dataset[`regular${key}`];
+      delete card.dataset[`regular${key}`];
+    }
+  });
+  section.querySelectorAll("[data-bienvenida]").forEach((nodo) => {
+    if (nodo.dataset.bienvenida) nodo.textContent = nodo.dataset.bienvenida; else nodo.remove();
+  });
+}
+
 export function initPricing() {
   const section = document.getElementById("precios");
   if (!section) return;
+  if (Date.now() / 1000 >= FIN_BIENVENIDA) quitarBienvenida(section);
   addPeriodBadges(section);
   section.querySelectorAll("[data-pricing-period]").forEach((button) => {
     button.addEventListener("click", () => render(section, button.dataset.pricingPeriod));

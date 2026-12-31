@@ -220,6 +220,7 @@
   };
   const cerrarSesion = () => {
     window.QPAvatares?.cerrar();
+    diasOferta = {};
     if (temporizadorRestante) { clearInterval(temporizadorRestante); temporizadorRestante = null; }
     guardarSesion(null);
     limpiarCuenta();
@@ -232,25 +233,38 @@
     ultra: { mensual: [15, 30], trimestral: [40, 80], anual: [150, 300], lifetime: [187.5, 375] },
     live: { mensual: [10, 20], trimestral: [27.5, 55], anual: [100, 200], lifetime: [125, 250] },
   };
+  // El descuento acaba el 31 de enero de 2027 a las 24:00 (península). Manda el servidor, que es quien cobra.
+  let bienvenida = Date.now() / 1000 < 1801436400;
   const SUFIJO_PERIODO = { mensual: '/ mes', trimestral: '/ trimestre', anual: '/ año', lifetime: 'pago único' };
   const numeroPrecio = (valor) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(valor);
+  // Días de cada periodo con la oferta de lanzamiento. Los da el servidor, y solo si la cuenta aún puede usarla.
+  let diasOferta = {};
+  const textoRegalo = (dias) => (dias > 0 ? ` · incluye ${dias} días de regalo` : '');
+  const textoDias = (periodo) => {
+    const d = diasOferta[periodo];
+    return d && d.extra > 0 ? ` · ${d.base + d.extra} días (${d.base} + ${d.extra} de regalo)` : '';
+  };
   const pintarPreciosPlan = () => {
     const form = $('form-plan');
     if (!form) return;
     const periodo = form.elements.periodo ? form.elements.periodo.value : 'mensual';
     for (const [plan, precios] of Object.entries(PRECIOS_PLAN)) {
-      const [actual, antes] = precios[periodo] || precios.mensual;
+      const [rebajado, antes] = precios[periodo] || precios.mensual;
+      const actual = bienvenida ? rebajado : antes;
       const nodo = form.querySelector(`[data-plan-precio="${plan}"]`);
       if (nodo) nodo.textContent = `${numeroPrecio(actual)} $`;
       const nodoAntes = form.querySelector(`[data-plan-antes="${plan}"]`);
-      if (nodoAntes) nodoAntes.textContent = `${numeroPrecio(antes)} $`;
+      if (nodoAntes) {
+        nodoAntes.textContent = `${numeroPrecio(antes)} $`;
+        nodoAntes.closest('.pricing-discount').hidden = !bienvenida;
+      }
       const sufijo = form.querySelector(`[data-plan-sufijo="${plan}"]`);
       if (sufijo) sufijo.textContent = SUFIJO_PERIODO[periodo] || '';
     }
     const elegido = form.elements.plan.value;
     const precio = PRECIOS_PLAN[elegido] && PRECIOS_PLAN[elegido][periodo];
     const nombre = elegido && form.querySelector(`[data-plan="${elegido}"] .plan-nombre`).textContent;
-    $('plan-resumen').textContent = precio ? `${nombre} · ${numeroPrecio(precio[0])} $ ${SUFIJO_PERIODO[periodo]}` : '';
+    $('plan-resumen').textContent = precio ? `${nombre} · ${numeroPrecio(precio[bienvenida ? 0 : 1])} $ ${SUFIJO_PERIODO[periodo]}${textoDias(periodo)}` : '';
   };
   // Etiqueta de cada tarjeta: el plan que ya tienes o el que aún no se vende.
   const pintarChips = (planActual) => {
@@ -281,6 +295,8 @@
   };
 
   const pintarPlan = (p) => {
+    diasOferta = p.oferta || {};
+    if (typeof p.bienvenida === 'boolean') bienvenida = p.bienvenida;
     const form = $('form-plan');
     const aviso = $('plan-aviso');
     const fact = p.facturacion || {};
@@ -367,17 +383,17 @@
           'No se renovará · acceso hasta el ' + (sub.expira ? fecha(sub.expira) : 'final del periodo'), sub.expira));
       } else if (sub.extension_dias && sub.expira) {
         filaResumen('Facturación', fragmentoConRestante(
-          'Renovación automática el ' + (prox ? fecha(prox) : '—') + ' · acceso ampliado hasta el ' + fecha(sub.expira),
+          'Renovación automática el ' + (prox ? fecha(prox) : '—') + ' · acceso ampliado hasta el ' + fecha(sub.expira) + textoRegalo(sub.regalo_dias),
           sub.expira));
       } else if (sub.expira) {
         filaResumen('Facturación', fragmentoConRestante(
-          'Renovación automática el ' + fecha(prox || sub.expira), sub.expira));
+          'Renovación automática el ' + fecha(prox || sub.expira) + textoRegalo(sub.regalo_dias), sub.expira));
       } else {
         filaResumen('Facturación', 'Suscripción activa');
       }
     } else if (lic.estado === 'activa') {
       if (lic.lifetime) filaResumen('Facturación', 'Pago único (lifetime)');
-      else if (lic.expira) filaResumen('Facturación', fragmentoConRestante('Acceso hasta el ' + fecha(lic.expira), lic.expira));
+      else if (lic.expira) filaResumen('Facturación', fragmentoConRestante('Acceso hasta el ' + fecha(lic.expira) + textoRegalo(lic.regalo_dias), lic.expira));
       else filaResumen('Facturación', 'Sin renovación automática');
     } else {
       filaResumen('Facturación', 'Sin suscripción activa');
@@ -549,7 +565,7 @@
     if (lic.estado === 'activa') {
       if (lic.productos) fila('Plan', [lic.plan, ...(lic.otras || []).map((o) => o.plan)].join(' + ') + ' · abre ' + lic.productos.join(' y '));
       if (lic.expira) {
-        fila('Vigencia', fragmentoConRestante('Hasta el ' + fecha(lic.expira), lic.expira));
+        fila('Vigencia', fragmentoConRestante('Hasta el ' + fecha(lic.expira) + textoRegalo(lic.regalo_dias), lic.expira));
       } else {
         fila('Vigencia', 'sin caducidad');
       }
