@@ -4,7 +4,7 @@
       "slug": "umbrales-desactivacion-algoritmo-cartera",
       "fecha": "2027-01-03",
       "titulo": "Umbrales definitivos para la desactivación de un algoritmo dentro de una cartera de sistemas",
-      "resumen": "Qué límites fijar antes de activar un sistema, cuáles deben actuar solos y cómo distinguir una mala racha de un sistema que ya ha superado sus condiciones de cancelación. Con simulación de cinco reglas.",
+      "resumen": "Qué límites fijar antes de activar un sistema, cuáles deben actuar solos y cómo distinguir una mala racha de un sistema que ya ha superado sus condiciones de cancelación. Con simulación de siete reglas.",
       "url": "https://quantpowerbuilder.com/articulos/umbrales-desactivacion-algoritmo-cartera/"
     },
     {
