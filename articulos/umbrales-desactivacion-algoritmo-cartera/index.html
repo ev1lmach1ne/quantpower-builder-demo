@@ -75,8 +75,10 @@
         <h1 class="article-title">Umbrales definitivos para la desactivación de un algoritmo dentro de una cartera de sistemas</h1>
         <p class="article-meta">Publicado el <time datetime="2027-01-03">3 de enero de 2027</time> <span class="reading-time">· 15 min de lectura</span></p>
         <div class="article-body">
-          <p class="lead">Decidir cuándo apagar un algoritmo es más difícil que decidir cuándo encenderlo. Si el límite es estrecho, se eliminan sistemas buenos en su primera mala racha; si es amplio, un sistema roto sigue consumiendo capital durante meses. La única forma de no decidirlo bajo presión es escribir los límites antes de activar el sistema y dejar que actúen solos.</p>
+          <p class="lead">Decidir cuándo apagar un algoritmo es más difícil que decidir cuándo encenderlo. Si el límite es estrecho, se eliminan sistemas buenos en su primera mala racha; si es amplio, un sistema roto sigue consumiendo capital durante meses. Una forma de no decidirlo bajo presión es escribir los límites antes de activar el sistema y dejar que actúen solos.</p>
           <aside class="callout"><strong>En pocas palabras.</strong> El límite de caída debe depender del tiempo que el sistema lleva en real y de su volatilidad, no ser un porcentaje fijo. Ninguna regla separa con seguridad la mala suerte de la avería: hay que elegir cuántos falsos apagados se aceptan. Lo práctico es un semáforo: aviso, reducción a la mitad, parada y emergencia operativa. Y la caída no basta: hay que vigilar también la evidencia acumulada, la forma de las operaciones, la ejecución y la cartera.</aside>
+
+          <p>Lo que sigue es <strong>un modo de hacerlo, no el único ni una verdad absoluta</strong>. La matemática no se acaba: hay otros modelos, otros supuestos y otros umbrales igual de defendibles. Tómalo como un punto de partida que adaptar a tus sistemas y discutir.</p>
 
           <h2 id="pregunta">1. Dos preguntas distintas: ¿se ha desviado o ya está cancelado?</h2>
           <p><strong>Desviación</strong> es que el sistema se comporta peor de lo esperado, pero todavía dentro de lo que el azar puede producir o de forma aún no demostrada. Pide vigilar y reducir. <strong>Cancelación</strong> es que se ha cruzado una condición escrita de antemano. No se discute, se ejecuta. Confundirlas lleva a los dos errores habituales: apagar por miedo o mantener por esperanza.</p>
@@ -169,6 +171,8 @@
             <li>Emergencias operativas definidas y probadas.</li>
             <li>Fecha de revisión fija; los límites no se cambian durante una caída.</li>
           </ul>
+          <h2 id="otros">13. Otras formas de abordarlo</h2>
+          <p>Aquí hemos usado caídas según el tiempo y evidencia acumulada sobre rentabilidades simuladas. También puede plantearse como una actualización bayesiana de lo que crees sobre el sistema, como un contraste secuencial de hipótesis, con modelos de cambio de régimen como los de Markov o remuestreando tus propias operaciones en lugar de suponer una distribución normal. Cada camino responde con supuestos distintos y puede dar límites distintos. Lo importante es que los tuyos estén razonados, escritos antes de necesitarlos y abiertos a mejorar.</p>
           <p class="note">Artículo divulgativo. Los límites proceden de simulaciones con rentabilidad diaria normal, independiente y de volatilidad constante; los mercados tienen colas más pesadas y rachas de volatilidad, así que en la práctica las caídas pueden ser mayores. No es un backtest de ninguna estrategia ni una recomendación de inversión. Los resultados pasados no garantizan resultados futuros.</p>
           <h2 id="referencias">Referencias</h2>
           <ul>
