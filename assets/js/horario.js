@@ -112,7 +112,7 @@ export function textoHorario(zona, ahora = new Date()) {
 // País elegido a mano cuando la zona horaria no lo dice (se recuerda en este navegador).
 const CLAVE = "qp-pais-horario";
 const ZONA_DE = (k) => (k === "AR" ? "America/Argentina/Buenos_Aires" : ZONAS[k].split(" ")[0]);
-const DETALLE = { US: " (Este)", CA: " (Este)", MX: " (centro)", BR: " (Brasilia)", ES: " (península)" };
+const DETALLE = { US: ", este", CA: ", este", MX: ", centro", BR: ", Brasilia", ES: ", península" };
 
 function guardado() {
   try { const k = localStorage.getItem(CLAVE); return k in ZONAS ? k : undefined; } catch { return undefined; }
