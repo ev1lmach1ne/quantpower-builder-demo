@@ -7,7 +7,39 @@
     "QuantPowerSystems_Windows_x64.zip"
   ],
   "highlights": {
-    "v0.8.6.2": [
+    "v0.8.6.3": [
+      {
+        "title": "Resultados, sin desplazarte",
+        "text": "Cada pestaña de la parte inferior cabe entera: elige el apartado en la barra y los gráficos se ajustan al hueco, sin cortarse."
+      },
+      {
+        "title": "HistData y FXCM",
+        "text": "Dos fuentes gratis y sin registro para divisas, oro e índices. Sustituyen a Dukascopy, que ha cerrado su descarga gratuita."
+      },
+      {
+        "title": "Acciones de ejemplo",
+        "text": "La primera vez que entras tienes ya varias acciones, en diario e intradía, para probar el programa sin descargar nada."
+      },
+      {
+        "title": "Preset de sistemas",
+        "text": "Sistemas completos listos para cargar en el Constructor: entrada, salida y filtros. La biblioteca enseña solo lo que has exportado."
+      },
+      {
+        "title": "De cuántas operaciones depende",
+        "text": "Resultados te dice cuánto beneficio queda si quitas las mejores operaciones, para saber si el sistema vive de dos o tres."
+      },
+      {
+        "title": "Elige el periodo a tu manera",
+        "text": "En el Analizador escribes las fechas exactas o usas los atajos, y ves el tramo sobre el gráfico."
+      },
+      {
+        "title": "Habla con soporte desde el programa",
+        "text": "Lee las respuestas a tus mensajes y sigue la conversación sin salir del programa."
+      },
+      {
+        "title": "Métricas más claras",
+        "text": "Caída máxima y ER enseñan siempre en qué zona están, y las explicaciones de cada dato tienen un diseño nuevo."
+      },
       {
         "title": "Constructor nuevo",
         "text": "Toda la estrategia en un tablero de cuatro columnas, con un catálogo que dibuja cada indicador sobre tus datos antes de elegirlo."
@@ -77,18 +109,88 @@
         "text": "El programa pasa de demo a beta. Escríbenos desde «Solicita un cambio o reporta un bug» las veces que quieras. También recuerda tu plataforma al exportar."
       }
     ],
-    "v0.8.6.2 · revisión 1": [
+    "v0.8.6.3 · revisión 1": [
+      {
+        "title": "Resultados, sin desplazarte",
+        "text": "Cada pestaña inferior cabe entera, sin cortes."
+      },
+      {
+        "title": "HistData y FXCM, gratis",
+        "text": "Divisas, oro e índices. Sustituyen a Dukascopy."
+      },
+      {
+        "title": "Preset de sistemas y ejemplos",
+        "text": "Prueba sin descargar nada."
+      }
+    ],
+    "v0.8.6.2": [
+      {
+        "title": "Constructor nuevo",
+        "text": "Toda la estrategia en un tablero de cuatro columnas, con un catálogo que dibuja cada indicador sobre tus datos antes de elegirlo."
+      },
+      {
+        "title": "Resultados con el gráfico en el centro",
+        "text": "Las operaciones y la curva, juntas en una pantalla. Tres formas de elegir resultado y prop firms según el día en que activas la cuenta."
+      },
+      {
+        "title": "Analizador rediseñado",
+        "text": "Métricas, Gráficos y Estudio de patrones contestan de un vistazo: cuánto ha dado el activo, cuánto puede caer y si un patrón funciona de verdad."
+      },
+      {
+        "title": "Optimizador y carteras de sistemas",
+        "text": "El Optimizador señala las zonas estables, no solo el mejor resultado. El Comparador te dice si añadir un sistema mejora tu cartera."
+      },
+      {
+        "title": "Guía paso a paso en cada pestaña",
+        "text": "El botón «Guía» señala en tu propia pantalla qué hace cada parte. Hay una para cada sección, del primer archivo al resultado del backtest."
+      },
+      {
+        "title": "Exportación fiel al backtest",
+        "text": "Horas, días, volumen, cierres y cruces se calculan igual en TradingView, MetaTrader 5 y NinjaTrader. Vuelve a exportar los robots que ya uses."
+      },
+      {
+        "title": "Cálculos revisados",
+        "text": "Los retornos anuales usan las fechas reales y los indicadores, su fórmula oficial. Vuelve a analizar tus activos; los sistemas guardados conservan su fórmula."
+      },
+      {
+        "title": "Importar datos de MultiCharts y otros",
+        "text": "Lee fechas con el día delante y el volumen total, y pasa a UTC la hora del archivo. Si no la puede deducir, te avisa y la eliges tú."
+      },
+      {
+        "title": "Informe del Limpiador, corregido",
+        "text": "En el programa descargado el análisis se paraba al empezar. Ya crea el informe."
+      },
+      {
+        "title": "Datos de MetaTrader 5",
+        "text": "Reconoce la hora del bróker en índices, oro y petróleo, y quita las velas de 1 hora o diarias que MetaTrader mezcla en un archivo de 1 minuto."
+      },
       {
         "title": "Importar y analizar, de una vez",
-        "text": "Un solo botón limpia el archivo y lo analiza."
+        "text": "Un solo botón limpia el archivo y analiza todo el histórico. El Limpiador enseña en «Recientes» lo último que has importado."
       },
       {
-        "title": "No repite lo que ya tienes",
-        "text": "Avisa si el archivo ya está importado."
+        "title": "Avisa si ya tienes el archivo",
+        "text": "Antes de repetir una importación idéntica te lo dice y te lleva a la que ya tienes. Si la limpieza ha mejorado, te ofrece hacerla de nuevo."
       },
       {
-        "title": "Constructor y Resultados nuevos",
-        "text": "Toda la estrategia y sus operaciones, a la vista."
+        "title": "El histórico ampliado sustituye al antiguo",
+        "text": "Si importas el mismo activo con más fechas, comprueba que las contiene todas y manda el anterior a la Papelera. Lo que usan tus sistemas se queda."
+      },
+      {
+        "title": "Importar ocupa menos y ordena mejor",
+        "text": "Ya no deja copias de los datos. El nombre sale del archivo, no de la carpeta, y se guarda en futuros, acciones, cripto o forex según el tipo."
+      },
+      {
+        "title": "Más seguridad en todo el programa",
+        "text": "Tus claves de proveedores pasan al almacén cifrado de Windows, y la base de datos local estrena contraseña propia. Abrir un sistema de otra persona es más seguro."
+      },
+      {
+        "title": "Confirma tu correo una sola vez",
+        "text": "Las cuentas nuevas confirman su correo antes de entrar. Si ya tienes una licencia, no tienes que hacer nada."
+      },
+      {
+        "title": "Beta abierta: cuéntanos lo que veas",
+        "text": "El programa pasa de demo a beta. Escríbenos desde «Solicita un cambio o reporta un bug» las veces que quieras. También recuerda tu plataforma al exportar."
       }
     ],
     "v0.8.6": [
@@ -341,18 +443,18 @@
     ]
   },
   "fallbackRelease": {
-    "tag_name": "v0.8.6.2",
-    "html_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/tag/v0.8.6.2",
-    "published_at": "2026-12-31T15:07:59Z",
+    "tag_name": "v0.8.6.3",
+    "html_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/tag/v0.8.6.3",
+    "published_at": "2027-01-01T00:00:23Z",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
         "name": "QuantPowerBuilder_Windows_x64.zip",
         "state": "uploaded",
-        "size": 413587672,
-        "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.6.2/QuantPowerBuilder_Windows_x64.zip",
-        "digest": "sha256:2e1c217fb62467210f593d1aae5225d9680c73aa3977acc9ecfc6f46d907bf09"
+        "size": 417345590,
+        "browser_download_url": "https://github.com/ev1lmach1ne/quantpower-builder-demo/releases/download/v0.8.6.3/QuantPowerBuilder_Windows_x64.zip",
+        "digest": "sha256:f01c4a036c057df73ec4a76caa405a599b5e3079043ec75570d2add1ecb5af16"
       }
     ]
   },

@@ -180,8 +180,8 @@
       "title": "Elegir un proveedor de datos",
       "section": "Descargar datos",
       "url": "descargar/#fuentes",
-      "keywords": "proveedor yahoo binance ccxt dukascopy hyperliquid alpaca hf data library eodhd databento oanda fuentes datos mercado",
-      "description": "Yahoo, Binance, Dukascopy, Alpaca, EODHD, Databento y más."
+      "keywords": "proveedor yahoo binance ccxt histdata fxcm hyperliquid alpaca hf data library eodhd databento oanda fuentes datos mercado",
+      "description": "Yahoo, Binance, HistData, FXCM, Alpaca, EODHD, Databento y más."
     },
     {
       "title": "Configurar claves y probar la conexión",

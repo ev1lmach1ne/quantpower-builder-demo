@@ -53,7 +53,7 @@
       <h1>Descarga datos<br><span class="text-accent">con intención.</span></h1>
       <p class="lead">Elige la fuente, configura el acceso, localiza el activo y decide el rango y la temporalidad antes de gastar tiempo o crédito.</p>
       <div class="help-doc-meta" data-help-meta="descargar" aria-label="Versión de la aplicación y fecha de redacción">
-        <span><strong>Versión:</strong> <span data-software-version>v0.8.6.2</span></span>
+        <span><strong>Versión:</strong> <span data-software-version>v0.8.6.3</span></span>
         <span><strong>Redactada:</strong> <time data-guide-date datetime="2026-12-10">10 de diciembre de 2026</time></span>
       </div>
       <div class="help-search" role="search" aria-label="Buscar en la ayuda">
@@ -69,9 +69,10 @@
       <h2 id="fuentes">1. Elige una fuente</h2>
       <p>El selector <strong>Fuente</strong> reúne los proveedores integrados. El botón <strong>+ Añadir fuente</strong> añade conectores externos y contenedores de archivos.</p>
       <div class="help-table-wrap"><table><thead><tr><th>Fuente</th><th>Datos y límites</th><th>Acceso</th></tr></thead><tbody>
-        <tr><td><strong>Yahoo Finance</strong></td><td>Forex, metales, cripto, acciones, índices y ETFs. Intradía limitado: 1m durante 7 días, 5m/15m durante 60 días y 1h durante 730 días; el diario cubre el histórico disponible.</td><td>Sin clave</td></tr>
+        <tr><td><strong>Yahoo Finance</strong></td><td>Forex, metales, cripto, acciones, índices y ETFs. Intradía limitado: 1m durante 29 días, 5m/15m durante 60 días y 1h durante 730 días; el diario cubre el histórico disponible.</td><td>Sin clave</td></tr>
         <tr><td><strong>Binance (CCXT)</strong></td><td>Cripto spot en pares USDT. 1m, 5m y 15m desde el listado del par; 1h y superiores por API.</td><td>Sin clave</td></tr>
-        <tr><td><strong>Dukascopy</strong></td><td>Forex majors, XAUUSD, XAGUSD, BTCUSD y ETHUSD. Descarga ticks y los convierte en velas: puede tardar mucho en históricos largos.</td><td>Sin clave</td></tr>
+        <tr><td><strong>HistData</strong></td><td>66 divisas, metales, índices y petróleo en 1m; las demás temporalidades se calculan a partir de ellas. Cada activo tiene su fecha de inicio y de final, y los más recientes llegan con unas semanas de retraso.</td><td>Sin clave</td></tr>
+        <tr><td><strong>FXCM</strong></td><td>25 pares de divisas desde 2012, a partir de 1m. Le faltan algunas semanas: al terminar te dice cuáles.</td><td>Sin clave</td></tr>
         <tr><td><strong>Hyperliquid</strong></td><td>Perpetuos con un historial corto: alrededor de las últimas 5.000 velas por temporalidad. Útil para datos muy recientes.</td><td>Sin clave</td></tr>
         <tr><td><strong>Alpaca</strong></td><td>Acciones y ETFs de EE. UU. Velas de 1m a 1d; el inicio depende de la fecha de listado. Feed IEX o SIP según el plan.</td><td>API Key ID y Secret Key</td></tr>
         <tr><td><strong>HF Data Library</strong></td><td>Acciones y ETFs de EE. UU. desde 1m. Puede haber huecos; el backtest los conserva como advertencias. Descarga en sesión regular.</td><td>Registro, correo verificado y API key</td></tr>
@@ -104,7 +105,7 @@
       <ul>
         <li><strong>Databento</strong> permite trabajar con datos tick a tick y con velas derivadas.</li>
         <li><strong>Yahoo Finance, EODHD y Alpaca</strong> tienen límites de intradía distintos. El programa avisa cuando el rango supera lo disponible.</li>
-        <li><strong>Dukascopy</strong> convierte ticks en velas y puede tardar días en rangos de varias décadas.</li>
+        <li><strong>Dukascopy</strong> ya no está desde la v0.8.6.3: ha cerrado su descarga gratuita. Los datos que ya tengas siguen funcionando.</li>
         <li>Las temporalidades superiores que no ofrece la fuente se agregan a partir de una inferior, siempre que el proveedor lo permita.</li>
       </ul>
       <p>Si ya descargaste exactamente el mismo activo, rango y temporalidad, la aplicación te avisa antes de repetir la operación para que no pagues dos veces por los mismos datos.</p>
