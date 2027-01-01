@@ -109,14 +109,46 @@ export function textoHorario(zona, ahora = new Date()) {
     : salidas.map((s) => `los ${s.dia} a las ${s.hora}`).join(" y ");
 }
 
-const linea = document.getElementById("pasarela-horario");
-if (linea) {
-  const zona = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  if (zona) {
-    const codigo = pais(zona);
-    linea.querySelector("span").textContent = `Artículos nuevos ${textoHorario(zona)} (${codigo ? "hora de " + NOMBRES[codigo] : "tu hora"})`;
-    if (codigo) {
-      linea.insertAdjacentHTML("afterbegin", `<svg class="bandera" viewBox="0 0 30 20" role="img" aria-label="Bandera de ${NOMBRES[codigo]}">${BANDERAS[codigo]}</svg>`);
-    }
-  }
+// País elegido a mano cuando la zona horaria no lo dice (se recuerda en este navegador).
+const CLAVE = "qp-pais-horario";
+const ZONA_DE = (k) => (k === "AR" ? "America/Argentina/Buenos_Aires" : ZONAS[k].split(" ")[0]);
+const DETALLE = { US: " (Este)", CA: " (Este)", MX: " (centro)", BR: " (Brasilia)", ES: " (península)" };
+
+function guardado() {
+  try { const k = localStorage.getItem(CLAVE); return k in ZONAS ? k : undefined; } catch { return undefined; }
 }
+
+export function pintar(zona) {
+  const linea = document.getElementById("pasarela-horario");
+  if (!linea) return;
+  const detectado = zona ? pais(zona) : undefined;
+  const elegido = detectado ? undefined : guardado();
+  const codigo = detectado || elegido;
+  const zonaUsada = elegido ? ZONA_DE(elegido) : zona || ORIGEN;
+  const de = codigo ? "hora de " + NOMBRES[codigo] + (elegido ? DETALLE[elegido] || "" : "") : zona ? "tu hora" : "hora de España";
+  const texto = document.createElement("span");
+  texto.textContent = `Artículos nuevos ${textoHorario(zonaUsada)} (${de})`;
+  linea.replaceChildren(texto);
+  if (codigo) {
+    linea.insertAdjacentHTML("afterbegin", `<svg class="bandera" viewBox="0 0 30 20" role="img" aria-label="Bandera de ${NOMBRES[codigo]}">${BANDERAS[codigo]}</svg>`);
+  }
+  if (detectado) return;
+
+  const selector = document.createElement("select");
+  selector.className = "horario-pais";
+  selector.setAttribute("aria-label", "Cambiar al horario de tu país");
+  selector.add(new Option("Cambiar horario de tu país", ""));
+  Object.keys(ZONAS)
+    .sort((a, b) => NOMBRES[a].localeCompare(NOMBRES[b], "es"))
+    .forEach((k) => selector.add(new Option(NOMBRES[k], k, false, k === elegido)));
+  selector.addEventListener("change", () => {
+    try {
+      if (selector.value) localStorage.setItem(CLAVE, selector.value);
+      else localStorage.removeItem(CLAVE);
+    } catch { /* sin almacenamiento: la elección no se recuerda */ }
+    pintar(zona);
+  });
+  linea.append(selector);
+}
+
+pintar(Intl.DateTimeFormat().resolvedOptions().timeZone);

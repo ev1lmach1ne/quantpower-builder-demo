@@ -832,6 +832,8 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
 .articulos-pasarela { position: relative; z-index: 2; border-bottom: 1px solid #253a6080; background: linear-gradient(90deg, #4fc3f71f, #b38af614 60%, #4fc3f70d); }
 .pasarela-horario { display: flex; align-items: center; gap: 9px; margin-block: 0; padding-top: 9px; font-size: 12.5px; line-height: 1.4; color: var(--text-muted); }
 .pasarela-horario .bandera { flex: 0 0 auto; width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px #ffffff33; }
+.pasarela-horario { flex-wrap: wrap; }
+.horario-pais { max-width: 100%; padding: 3px 8px; border: 1px solid var(--border); border-radius: 8px; background: #141e30; color: var(--accent); font: inherit; cursor: pointer; }
 .pasarela-inner { display: flex; align-items: center; gap: 22px; min-height: 64px; }
 .pasarela-etiqueta { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; padding: 7px 12px; border-radius: 999px; background: var(--accent); color: var(--bg-deep); font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .pasarela-etiqueta .status-dot { background: var(--bg-deep); box-shadow: none; }
