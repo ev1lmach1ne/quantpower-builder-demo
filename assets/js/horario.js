@@ -118,11 +118,11 @@ function guardado() {
   try { const k = localStorage.getItem(CLAVE); return k in ZONAS ? k : undefined; } catch { return undefined; }
 }
 
-export function pintar(zona) {
+export function pintar(zona, forzado) {
   const linea = document.getElementById("pasarela-horario");
   if (!linea) return;
   const detectado = zona ? pais(zona) : undefined;
-  const elegido = detectado ? undefined : guardado();
+  const elegido = detectado ? undefined : forzado || guardado();
   const codigo = detectado || elegido;
   const zonaUsada = elegido ? ZONA_DE(elegido) : zona || ORIGEN;
   const de = codigo ? "hora de " + NOMBRES[codigo] + (elegido ? DETALLE[elegido] || "" : "") : zona ? "tu hora" : "hora de España";
@@ -134,21 +134,43 @@ export function pintar(zona) {
   }
   if (detectado) return;
 
-  const selector = document.createElement("select");
-  selector.className = "horario-pais";
-  selector.setAttribute("aria-label", "Cambiar al horario de tu país");
-  selector.add(new Option("Cambiar horario de tu país", ""));
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "horario-cambiar";
+  boton.textContent = "Cambiar horario de tu país";
+  boton.setAttribute("aria-expanded", "false");
+  boton.setAttribute("aria-controls", "horario-banderas");
+
+  const rejilla = document.createElement("div");
+  rejilla.id = "horario-banderas";
+  rejilla.className = "horario-banderas";
+  rejilla.hidden = true;
+  rejilla.setAttribute("role", "group");
+  rejilla.setAttribute("aria-label", "Elige tu país");
+  const mostrar = (abierta) => {
+    rejilla.hidden = !abierta;
+    boton.setAttribute("aria-expanded", String(abierta));
+  };
   Object.keys(ZONAS)
     .sort((a, b) => NOMBRES[a].localeCompare(NOMBRES[b], "es"))
-    .forEach((k) => selector.add(new Option(NOMBRES[k], k, false, k === elegido)));
-  selector.addEventListener("change", () => {
-    try {
-      if (selector.value) localStorage.setItem(CLAVE, selector.value);
-      else localStorage.removeItem(CLAVE);
-    } catch { /* sin almacenamiento: la elección no se recuerda */ }
-    pintar(zona);
-  });
-  linea.append(selector);
+    .forEach((k) => {
+      const opcion = document.createElement("button");
+      opcion.type = "button";
+      opcion.className = "horario-opcion";
+      opcion.title = NOMBRES[k];
+      opcion.setAttribute("aria-label", NOMBRES[k]);
+      opcion.setAttribute("aria-pressed", String(k === elegido));
+      opcion.innerHTML = `<svg class="bandera" viewBox="0 0 30 20" aria-hidden="true">${BANDERAS[k]}</svg>`;
+      opcion.addEventListener("click", () => {
+        try { localStorage.setItem(CLAVE, k); } catch { /* sin almacenamiento: la elección no se recuerda */ }
+        pintar(zona, k);
+        linea.querySelector(".horario-cambiar").focus();
+      });
+      rejilla.append(opcion);
+    });
+  boton.addEventListener("click", () => mostrar(rejilla.hidden));
+  rejilla.addEventListener("keydown", (e) => { if (e.key === "Escape") { mostrar(false); boton.focus(); } });
+  linea.append(boton, rejilla);
 }
 
 pintar(Intl.DateTimeFormat().resolvedOptions().timeZone);

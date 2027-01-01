@@ -834,7 +834,12 @@ code { font-family: var(--font-mono); font-size: 10px; line-height: 1.95; color:
 .pasarela-horario .bandera { flex: 0 0 auto; width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px #ffffff33; }
 .pasarela-horario { flex-wrap: wrap; }
 .pasarela-horario span { max-width: calc(100% - 31px); }
-.horario-pais { max-width: 100%; padding: 3px 8px; border: 1px solid var(--border); border-radius: 8px; background: #141e30; color: var(--accent); font: inherit; cursor: pointer; }
+.horario-cambiar { padding: 3px 9px; border: 1px solid var(--border); border-radius: 8px; background: #141e30; color: var(--accent); font: inherit; cursor: pointer; }
+.horario-banderas { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+.horario-banderas[hidden] { display: none; }
+.horario-opcion { display: grid; place-items: center; width: 38px; height: 30px; padding: 0; border: 1px solid transparent; border-radius: 7px; background: transparent; cursor: pointer; }
+.horario-opcion:hover, .horario-opcion:focus-visible, .horario-opcion[aria-pressed="true"] { border-color: var(--accent); background: #141e30; }
+.horario-opcion .bandera { width: 28px; height: 19px; }
 .pasarela-inner { display: flex; align-items: center; gap: 22px; min-height: 64px; }
 .pasarela-etiqueta { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; padding: 7px 12px; border-radius: 999px; background: var(--accent); color: var(--bg-deep); font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .pasarela-etiqueta .status-dot { background: var(--bg-deep); box-shadow: none; }
