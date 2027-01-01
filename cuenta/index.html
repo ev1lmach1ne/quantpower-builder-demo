@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../assets/css/mensajes.css?v=1">
   <script src="../assets/js/mensajes.js?v=1" defer></script>
   <script src="../assets/js/avatares.js?v=20261231-0862" defer></script>
-  <script src="../assets/js/cuenta.js?v=20270101-mensajes" defer></script>
+  <script src="../assets/js/cuenta.js?v=20270101-apodo" defer></script>
   <script type="module" src="../assets/js/discord.js"></script>
   <title>Cuenta — QuantPower Builder</title>
 </head>
@@ -310,6 +310,7 @@
             </div>
             <p class="cuenta-nota" id="perfil-pendiente" hidden>Tu cuenta es anterior a estos campos. Puedes completar aquí tu país de residencia; tu acceso y licencia se mantienen.</p>
             <form id="form-perfil" method="post" class="cuenta-form" novalidate>
+              <label>Apodo <small>(opcional)</small><input name="apodo" type="text" autocomplete="nickname" maxlength="30"></label>
               <label>Nombre<input name="nombre" type="text" autocomplete="name" maxlength="80"></label>
               <label>País de residencia<select name="residencia" required><option value="">Selecciona tu país</option></select></label>
               <label>Provincia, estado o región <small>(opcional)</small><select name="provincia_es" hidden><option value="">Selecciona tu provincia</option></select><input name="provincia" type="text" autocomplete="address-level1" maxlength="80"></label>

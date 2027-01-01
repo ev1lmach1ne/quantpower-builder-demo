@@ -212,10 +212,11 @@
   // Nada de una cuenta queda en la página para quien entre después en este equipo.
   const limpiarCuenta = () => {
     QPMensajes.limpiar();
-    for (const id of ['lista-facturas', 'lista-equipos', 'lic-datos', 'cuenta-email', 'cuenta-avatar', 'lic-estado',
+    for (const id of ['lista-facturas', 'lista-equipos', 'lic-datos', 'cuenta-email', 'titulo-cuenta', 'cuenta-avatar', 'lic-estado',
       'lic-nota', 'discord-estado', 'plan-resumen', 'tarjeta-info', 'cancelar-info']) {
       if ($(id)) $(id).replaceChildren();
     }
+    $('form-perfil').elements.apodo.defaultValue = '';
     $('vista-cuenta').querySelectorAll('form').forEach((f) => f.reset());
     $('vista-cuenta').querySelectorAll('.cuenta-estado').forEach((p) => { p.textContent = ''; });
   };
@@ -530,10 +531,17 @@
     }
   };
 
+  // Con apodo, la cabecera saluda con él; sin él, «Mi cuenta».
+  const pintarApodo = (apodo) => {
+    const acento = Object.assign(document.createElement('span'), { className: 'text-accent', textContent: apodo || 'cuenta' });
+    $('titulo-cuenta').replaceChildren(...(apodo ? [acento] : ['Mi ', acento]));
+  };
+
   const pintarPerfil = (p) => {
     $('correo-sin-confirmar').hidden = p.email_verificado !== false;
     $('cuenta-email').textContent = p.email;
     window.QPAvatares?.pintar(p.avatar, p.email);
+    pintarApodo(p.apodo);
     const discord = p.discord || {};
     $('btn-discord-vincular').hidden = Boolean(discord.vinculado);
     $('btn-discord-vincular').disabled = !discord.disponible;
@@ -586,7 +594,7 @@
     const f = $('form-perfil');
     $('perfil-pendiente').hidden = Boolean(p.residencia);
     try {
-      f.nombre.value = p.nombre || ''; f.empresa.value = p.empresa || ''; f.ciudad.value = p.ciudad || '';
+      f.apodo.value = f.apodo.defaultValue = p.apodo || ''; f.nombre.value = p.nombre || ''; f.empresa.value = p.empresa || ''; f.ciudad.value = p.ciudad || '';
       catalogoListo.then(() => {
         f.residencia.value = p.residencia || '';
         if (f.alternarProvincia) f.alternarProvincia();
@@ -627,6 +635,19 @@
     if (!$('seccion-mensajes').hidden) QPMensajes.abrir();
     cargarFacturas();
   };
+  // Al volver a la página se ponen al día el apodo y la foto, por si se han cambiado en el programa.
+  let apodoVisto = 0;
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || !sesion || $('vista-cuenta').hidden || $('dialogo-avatar').open || Date.now() - apodoVisto < 5000) return;
+    apodoVisto = Date.now();
+    try {
+      const p = await conToken('/api/cuenta/perfil'), campo = $('form-perfil').elements.apodo;
+      if ($('dialogo-avatar').open) return;
+      window.QPAvatares?.pintar(p.avatar, p.email);
+      pintarApodo(p.apodo);
+      if (campo.value === campo.defaultValue) campo.value = campo.defaultValue = p.apodo || '';   // sin pisar lo que se esté escribiendo
+    } catch (e) { /* se verá al recargar */ }
+  });
   const iniciar = (datos) => {
     guardarSesion({ token: datos.token, exp: datos.exp });
     if (volverASoporte()) return Promise.resolve();
@@ -824,11 +845,15 @@
     await exigirCatalogo();
     const residencia = String(f.get('residencia') || '');
     if (!residencia) throw new Error('Selecciona tu país de residencia.');
+    const apodo = String(f.get('apodo') || '').replace(/\s+/g, ' ').trim();
     await conToken('/api/cuenta/guardar', {
+      apodo,
       nombre: String(f.get('nombre')), empresa: String(f.get('empresa')),
       residencia, provincia: provinciaDe(f), ciudad: String(f.get('ciudad') || ''), origen: String(f.get('origen') || ''),
     });
     $('perfil-pendiente').hidden = true;
+    form.elements.apodo.value = form.elements.apodo.defaultValue = apodo;
+    pintarApodo(apodo);
     mensaje(form, 'Perfil guardado.', 'ok');
   });
 

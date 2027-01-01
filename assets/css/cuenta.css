@@ -60,7 +60,7 @@
   display: inline-block; margin-bottom: 4px; font-family: var(--font-mono); font-size: .68rem;
   letter-spacing: .09em; text-transform: uppercase; color: var(--accent);
 }
-.cuenta-identidad h1 { margin: 0; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -.02em; }
+.cuenta-identidad h1 { margin: 0; overflow-wrap: anywhere; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -.02em; }
 .cuenta-correo { margin: 5px 0 0; color: var(--text-muted); font-size: .9rem; overflow-wrap: anywhere; }
 .cuenta-aviso-global { margin-top: 6px; }
 
