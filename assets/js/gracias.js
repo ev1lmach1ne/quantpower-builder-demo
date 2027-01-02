@@ -36,7 +36,7 @@ function escena() {
 function mensaje(d) {
   const dlg = nodo("dialog", "gracias"); dlg.setAttribute("aria-labelledby", "gracias-titulo");
   const cuerpo = nodo("div", "gracias-texto"); const h = nodo("h2", "", "Gracias. "); h.id = "gracias-titulo"; h.append(nodo("span", "", "Las puertas están abiertas."));
-  cuerpo.append(h, nodo("p", "", "QuantPower Builder abre sus puertas con su primera versión estable, lista para trabajar cada día. Ha llegado hasta aquí gracias a quienes la habéis probado, habéis avisado de los fallos y habéis pedido mejoras."),
+  cuerpo.append(h, nodo("p", "", "QuantPower Builder abre sus puertas con su versión beta, la más estable hasta ahora. Ha llegado hasta aquí gracias a quienes la habéis probado, habéis avisado de los fallos y habéis pedido mejoras."),
     nodo("p", "gracias-oferta", "Para celebrarlo: hasta un 50 % más de tiempo, a mitad de precio"));
   const lista = nodo("ul", "gracias-planes");
   for (const [p, nombre] of PERIODOS) {
