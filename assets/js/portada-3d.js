@@ -240,10 +240,10 @@ export async function crearEscena(lienzo, { alFallar = () => {}, movil = false }
   const carpeta = new URL("../models/", import.meta.url);
   let modelos; let tex;
   try {
-    tex = await new TextureLoader().loadAsync(new URL("../images/portada/ojo.webp?v=20270101-0863", import.meta.url).href);
+    tex = await new TextureLoader().loadAsync(new URL("../images/portada/ojo.webp?v=20270102-0864", import.meta.url).href);
     modelos = await Promise.all([
-      cargarAnimal(new URL("toro-vivo.bin?v=20270101-0863", carpeta), ["#3f97e0", "#ffffff", "#0b3a52"]),
-      cargarAnimal(new URL("oso-vivo.bin?v=20270101-0863", carpeta), ["#d23a48", "#ffffff", "#4a0c06"]),
+      cargarAnimal(new URL("toro-vivo.bin?v=20270102-0864", carpeta), ["#3f97e0", "#ffffff", "#0b3a52"]),
+      cargarAnimal(new URL("oso-vivo.bin?v=20270102-0864", carpeta), ["#d23a48", "#ffffff", "#4a0c06"]),
     ]);
   } catch (error) { renderer.dispose(); throw error; }
 
